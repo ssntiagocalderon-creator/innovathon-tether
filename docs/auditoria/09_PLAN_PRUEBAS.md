@@ -20,6 +20,8 @@ Detalle reproducible y límites en [técnica](02_AUDITORIA_TECNICA.md), [IA](03_
 
 No se descargaron modelos ni se sobrescribieron resultados para “probar” inferencia. No hubo pentest, prueba de carga, lector de pantalla, modo avión de producto ni entrevistas de usabilidad. Las comprobaciones anteriores son auditoría de preparación, no la suite requerida para liberar un MVP.
 
+Verificación documental de cierre: los 12 archivos solicitados existen; el comprobador de enlaces relativos no encontró destinos locales faltantes ni bloques de código sin cerrar. Se contaron 34 identificadores de backlog y 30 escenarios propuestos, no pruebas aprobadas. `git diff --exit-code c24523f1bee8a64a21a8a1d2a9bdeee128415c69 --` sobre scripts, fuentes oficiales, datos procesados, configuración y manifiestos/lock del spike devolvió 0: esos archivos permanecen idénticos a la base. Las adiciones concurrentes de resultados 8B están fuera de esa comparación y se documentan en IA. La auditoría no ejecutó commits ni push; la actualización propia del Plan es únicamente documental.
+
 ## Estrategia y entornos
 
 Dominio y cálculos en unitarias; validación, persistencia y contratos en integración; recorridos en E2E; QVAC real en un grupo identificado de pruebas sobre hardware documentado. Los dobles de IA sirven para errores deterministas, pero no acreditan integración QVAC. Separar datos ficticios, corpus consentido y datos reales de piloto. Nunca copiar relatos reales a issues, snapshots públicos o telemetría.
@@ -35,11 +37,11 @@ Cada ejecución registra commit, entorno, fecha, fixture/corpus con hash, versio
 | T01 unitaria | Actividad, código, versión y cita válidos/inválidos | Rechazar códigos ajenos al conjunto candidato, índices fuera de rango y citas inexistentes | Demo |
 | T02 unitaria | Duplicados y campo extra en respuesta IA | Una afirmación por clave estable; schema estricto y límites | Demo |
 | T03 unitaria | Confirmar/corregir/rechazar | Solo aceptación explícita crea afirmación; corregir invalida derivados | Demo |
-| T04 unitaria | Compatibilidad y requisitos críticos | Resultado determinista, explicación completa y sin compensar un requisito obligatorio ausente | MVP |
+| T04 unitaria | Compatibilidad y requisitos críticos | Resultado determinista y explicación en el catálogo de demo; ampliar en MVP sin compensar un requisito obligatorio ausente ni excluir desconocidos del denominador | Demo/MVP |
 | T05 unitaria | Sin fuente, sin requisitos o denominador vacío | Información insuficiente, nunca porcentaje o recomendación inventada | Demo |
 | T06 datos/integración | ECL vencido, desconocido, nuevo y código repetido | Validación por fecha consultada, reporte de cambios y revisión antes de publicar catálogo | MVP |
 | T07 integración | IA devuelve JSON roto, se cuelga o agota memoria | Timeout/cancelación, estado recuperable y sin afirmaciones parciales aceptadas | Demo |
-| T08 integración | Crear y recuperar entrevista | Recarga/reinicio conserva versión confirmada y propiedad del recurso | MVP |
+| T08 integración | Crear y recuperar entrevista | Demo: recarga conserva sesión en el alcance declarado; MVP: reinicio conserva versión confirmada, propietario y consistencia transaccional | Demo/MVP |
 | T09 integración | Reintentar misma carga o sincronización | Idempotencia; ninguna evidencia, tarea o publicación duplicada | MVP |
 | T10 integración | Dos dispositivos editan el mismo perfil | Conflicto visible; ninguna sobrescritura silenciosa | MVP |
 | T11 E2E | Texto → edición → competencias → ocupación → acción → resumen | Completar sin consola y con todas las fuentes/estados visibles | Demo |
@@ -56,9 +58,9 @@ Cada ejecución registra commit, entorno, fecha, fixture/corpus con hash, versio
 | T22 fraude | Foto reutilizada, referencia falsa o coaccionada | Etiquetar aportada/pendiente; no conferir verificación automática ni sancionar por señal débil | MVP |
 | T23 offline | Cortar red antes y durante una solicitud | Mensaje claro, borrador intacto; no afirmar inferencia o fuente actualizada offline | Demo |
 | T24 offline | Volver la red con operaciones pendientes | Reintento consentido/idempotente; nunca publicar por reconexión automática | MVP |
-| T25 recuperación | Restaurar DB y objetos desde copia cifrada | Perfil y evidencia consistentes; documentar pérdida máxima y tiempo medidos | Producción |
+| T25 recuperación | Restaurar DB y objetos desde copia cifrada | MVP: restauración mínima de copia de ensayo con perfil/evidencia consistentes; producción: ejercicio operativo y objetivos de pérdida/tiempo acordados y medidos | MVP/Producción |
 | T26 operación | Modelo corrupto, descarga bloqueada o disco lleno | Fallo cerrado, comprobación integridad y alternativa texto/catálogo; sin resultados ficticios | Demo/MVP |
-| T27 accesibilidad | Teclado, lector de pantalla y zoom | Orden/foco correctos, nombres/errores anunciados, sin bloqueo por voz | MVP |
+| T27 accesibilidad | Teclado, lector de pantalla y zoom | Demo: recorrido básico con teclado/foco y mensajes; MVP: revisión completa con lector/zoom, nombres/errores anunciados, sin bloqueo por voz | Demo/MVP |
 | T28 móvil | Android modesto e iOS físico; retrato y teclado abierto | Controles visibles, reflow y carga operables sin pérdida de borrador | Demo/MVP |
 | T29 carga | Cola creciente, cancelación y trabajos repetidos | Límites de recursos, contrapresión y recuperación; ningún cruce entre usuarios | Producción |
 | T30 catálogo/integración | Fuente caída, cambiada o vencida | Fuente y frescura visibles; fallback definido y alerta al mantenedor | MVP |
@@ -83,4 +85,4 @@ Usabilidad: sesiones con trabajadores del público definido, tareas observadas p
 
 ## Criterio de liberación
 
-Demo: T01–03, T05, T07, T11–14, T16, T21, T23 y fallo de modelo de T26 ejecutados sobre el alcance de la presentación, con QVAC real identificable. MVP: todos sus casos críticos aprobados, sin defectos abiertos de aislamiento, pérdida de datos o atribución oficial falsa; registrar excepciones de funciones excluidas. Producción: añadir seguridad independiente, carga, recuperación, normativa e integraciones autorizadas. La aprobación la realiza el equipo responsable sobre evidencia; este documento no la anticipa.
+Demo: T01–05, T07, subconjunto demo de T08, T11–14, T16, T21, T23, fallo de modelo de T26 y comprobaciones básicas de T27/T28 ejecutados sobre el alcance de la presentación, con QVAC real identificable. T28 debe incluir el teléfono elegido para presentar, con modelo y navegador registrados; la cobertura móvil ampliada corresponde al MVP. MVP: todos sus casos críticos aprobados, incluida restauración mínima T25, sin defectos abiertos de aislamiento, pérdida de datos o atribución oficial falsa; registrar excepciones de funciones excluidas. Producción: añadir seguridad independiente, carga, recuperación operativa, normativa e integraciones autorizadas. La aprobación la realiza el equipo responsable sobre evidencia; este documento no la anticipa.

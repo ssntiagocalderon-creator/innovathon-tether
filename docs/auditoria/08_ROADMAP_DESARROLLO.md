@@ -25,7 +25,7 @@ Mantener D-002: antes del Open Day, investigación, evaluación, datos y diseño
 
 ## Nivel 1: prototipo demostrable
 
-Objetivo: un recorrido navegable real, no un conjunto de respuestas pregrabadas. Estimación inicial: **6–10 jornadas-persona**, distribuidas entre desarrollo, datos, diseño y verificación, con el alcance anterior. Riesgo alto de plazo si faltan desarrollo o equipo de inferencia disponibles.
+Objetivo: un recorrido navegable real, no un conjunto de respuestas pregrabadas. Estimación inicial para el alcance acotado: **10–16 jornadas-persona**. Desglose propuesto, no observado: ingeniería y flujo base 4–6; datos/compatibilidad/acción 3–4; diseño 1–2; verificación y ensayo 2–4; suma de mínimos 10 y de máximos 16. Son bloques agrupados que incluyen varias partidas del backlog, no tiempos para sumar de nuevo por tarea. La ventana oficial de cuatro días exige trabajo paralelo y suficiente dedicación; dos desarrolladores solos no cubren todo ese esfuerzo. Riesgo alto de plazo si faltan responsables de datos/UX/QA o equipo de inferencia disponible; recortar antes de prometer alcance.
 
 Criterios de salida:
 

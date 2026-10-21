@@ -2,6 +2,8 @@
 
 Fecha: 20-10-2026, zona America/Lima. Repositorio privado: `ssntiagocalderon-creator/innovathon-tether`. Corte auditado: `c24523f1bee8a64a21a8a1d2a9bdeee128415c69`, rama `main`; el SHA de GitHub coincidió con el checkout. Estado inicial limpio. Las referencias al Plan describen su versión 0.1 en ese corte; la actualización documental posterior no cambia la evidencia original.
 
+Durante la revisión, un proceso concurrente creó `1248b91cb4d417c6c8402b19e37f632eccdd766b`, actualizó el Plan a 0.2 e incorporó dos resultados 8B y parte de los documentos de auditoría en redacción. Esta auditoría no ejecutó ese commit ni esas inferencias y preservó sus cambios. El complemento 8B se distingue del corte inicial en [IA/QVAC](03_AUDITORIA_IA_QVAC.md); no se interpreta como validación controlada ni como ausencia de errores. La actualización del Plan que acompaña el cierre de auditoría es documental y conserva esa versión concurrente.
+
 ## Dictamen
 
 **Es una preparación de proyecto con experimentos reales de IA, todavía no una aplicación.** Conviene conservar el problema, el público y la orientación hacia certificación, y modificar significativamente el mecanismo que convierte relatos en competencias y la forma de comunicar confianza. No hay fundamento para declarar un prototipo navegable, un MVP funcional ni preparación para producción.

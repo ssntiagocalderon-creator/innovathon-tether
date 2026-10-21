@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.2 |
+| Versión | 0.3 |
 | Última actualización | 20-10-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 0: preparación** (antes del Open Day) |
@@ -252,6 +252,7 @@ Prueba desechable en `spike-qvac/`. Equipo de prueba: MacBook con Apple M5 y 16 
 - [x] Base de datos de estándares MTPE (20-10)
 - [x] Prueba técnica de QVAC: voz y relación con competencias (20-10)
 - [x] Repositorio y Plan de Proyecto (20-10)
+- [x] Auditoría integral documental del repositorio, IA, seguridad, UX y concurso; entregables en `docs/auditoria/` (20-10). Sin implementación de producto; recomendaciones pendientes de decisión del equipo.
 - [x] Resultado de Qwen3 8B y conclusión de la prueba (20-10)
 - [ ] Prueba con audio real de una persona (Santiago consigue a alguien)
 - [ ] Búsqueda a nivel de perfil para el recall y la ocupación puente (sección 7.2)
@@ -340,6 +341,7 @@ Equipo de 5, asignado en el Open Day. Roles propuestos (se ajustan con el equipo
 | D-006 | 20-10-2026 | QVAC en un backend Node.js, no en el navegador | QVAC no corre en el navegador; el reto pide un backend con QVAC | IA en el navegador |
 | D-007 | 20-10-2026 | No usar las descripciones del cuerpo del CNO 2015 extraídas del PDF | El PDF mezcla columnas y atribuiría tareas a la ocupación equivocada | Extraer igual y corregir a mano |
 | D-008 | 20-10-2026 | Para verificar la relación actividad-estándar en el backend se usa Qwen3 8B (o mayor), un par a la vez | Con 4B aprobó pares absurdos; con 8B, 0 falsos positivos en los 2 casos de prueba (sección 7). Medir con más casos antes de darlo por cerrado | Qwen3 4B; juzgar todos los candidatos en una sola consulta (v1) |
+| D-009 | 20-10-2026 | Registrar la auditoría solicitada como trabajo documental, sin modificar código fuente ni adoptar sus propuestas como implementación aprobada | El encargo autoriza inspección, pruebas no destructivas y documentos; separar evidencia, hipótesis y recomendaciones. Las decisiones D-001 a D-008 se preservan; las conclusiones de calidad de 8B siguen requiriendo evaluación controlada | Implementar automáticamente las recomendaciones o interpretar dos ejemplos como validación suficiente |
 
 ---
 
@@ -382,6 +384,11 @@ Fecha de consulta de todas las filas: **20-10-2026**. Fuentes:
 | C-23 | Usuarios de internet (6+ años) que acceden por celular I-2026 | 90,7 % | INEI-TIC | Sección "El 90,7 % de la población usuaria…" |
 | C-24 | Estándares vigentes que mencionan celulares o electrónica | 0 | MTPE-MATRIZ (**cálculo propio**) | Búsqueda de `celular` y `electr[oó]nic` en todos los campos de la matriz procesada |
 | C-25 | "7 de cada 10 trabajadores" sin certificados (afirmación del reto) | 7 de 10 | BASES | Sección "Reto"; coherente con C-01 |
+| C-26 | WER recalculado sobre transcripciones históricas, no nueva inferencia | Whisper Jhon 26/118 = 22,034 %; Rosa 5/94 = 5,319 %; Parakeet Jhon 6/118 = 5,085 %; Rosa 4/94 = 4,255 % | Cálculo auditor con guiones y JSON guardados | [03_AUDITORIA_IA_QVAC.md](docs/auditoria/03_AUDITORIA_IA_QVAC.md), sección Voz: distancia de edición/N; minúsculas, sin diacríticos/puntuación, sin normalizar números. Consulta 20-10-2026 |
+| C-27 | Recuentos y comprobaciones de preparación de la auditoría | 185 perfiles entre filas vigentes; 89 de 449 filas con CNO; 4 scripts JS y 2 Python pasan sintaxis; npm audit 0 avisos conocidos, 236 dependencias | Cálculos/ejecuciones de auditoría, fuente local y registro npm | [02_AUDITORIA_TECNICA.md](docs/auditoria/02_AUDITORIA_TECNICA.md), comprobaciones y metodología. No son pruebas de producto. Consulta 20-10-2026 |
+| C-28 | Calificaciones y estimaciones propuestas por la auditoría | Notas 0–10 por categoría; demo 10–16 jornadas-persona; MVP 4–6 semanas adicionales; producción 8–12 semanas técnicas adicionales | Juicio y estimación propios, no estadística ni plazo prometido | [01_DIAGNOSTICO_GENERAL.md](docs/auditoria/01_DIAGNOSTICO_GENERAL.md), escala; [08_ROADMAP_DESARROLLO.md](docs/auditoria/08_ROADMAP_DESARROLLO.md), desglose/supuestos. No incluye esperas institucionales. Fecha 20-10-2026 |
+| C-29 | Tamaños y umbrales iniciales del plan de pruebas, pendientes de adopción y ejecución | Corpus inicial 30 relatos; al menos 30 mediciones por configuración; piloto al menos 5 participantes; objetivos de calidad/latencia descritos en el plan | Metas propias de diseño, no resultados observados ni requisitos oficiales | [09_PLAN_PRUEBAS.md](docs/auditoria/09_PLAN_PRUEBAS.md), metodología, denominadores, limitaciones y objetivos provisionales. Fecha 20-10-2026 |
+| C-30 | Bandas incrementales de innovación y evidencia histórica adicional | Bandas S/M/L/XL y métricas/duplicados/tiempos del spike detallados por caso | Estimación propia / cálculo de artefactos conservados, respectivamente | [06_PROPUESTAS_INNOVACION.md](docs/auditoria/06_PROPUESTAS_INNOVACION.md), IN-E1; [03_AUDITORIA_IA_QVAC.md](docs/auditoria/03_AUDITORIA_IA_QVAC.md), casos y complemento 8B con hashes. No extrapolar a población. Fecha 20-10-2026 |
 
 ---
 
@@ -391,3 +398,14 @@ Fecha de consulta de todas las filas: **20-10-2026**. Fuentes:
 |---|---|---|---|
 | 0.1 | 20-10-2026 | Creación del plan: concurso, problema, solución propuesta, arquitectura, datos, resultados de la prueba técnica, plan de trabajo, riesgos, decisiones D-001 a D-007 y tabla de control C-01 a C-25 | Santiago Calderón (con Claude) |
 | 0.2 | 20-10-2026 | Resultado de la prueba con Qwen3 8B: 0 falsos positivos en 2 casos. Nueva decisión D-008. Hallazgos de recall y de la ocupación puente. Nuevas tareas (audio real, búsqueda por perfil). Carpeta de audios reales excluida de git (R9) | Santiago Calderón (con Claude) |
+| 0.3 | 20-10-2026 | Registro documental de auditoría integral: diagnóstico, técnica, IA/QVAC, seguridad/integraciones, UX, innovación, arquitectura propuesta, roadmap, pruebas, concurso, backlog y resumen. Nueva D-009 y control C-26 a C-30; se preserva la actualización 0.2 concurrente. Sin modificar código fuente ni ejecutar inferencia nueva | Codex, por encargo de Santiago Calderón |
+
+## 15. Auditoría integral y propuestas pendientes
+
+Punto de entrada: [Resumen ejecutivo](docs/auditoria/RESUMEN_EJECUTIVO.md). Corte principal auditado: `c24523f1bee8a64a21a8a1d2a9bdeee128415c69` (Plan 0.1). Durante la revisión, otro proceso creó `1248b91cb4d417c6c8402b19e37f632eccdd766b`, incorporando esta versión 0.2 previa, artefactos 8B y documentos de auditoría todavía en redacción; se preservaron. El complemento 8B fue leído, no ejecutado por la auditoría, y se distingue del corte principal.
+
+El dictamen recomienda mantener el problema y el concepto, modificar significativamente validación/compatibilidad/credibilidad y acotar el primer producto. El repositorio sigue siendo preparación con un spike, sin aplicación navegable. QVAC experimental existe; confirmación humana, persistencia de trabajador, evidencia privada, recomendaciones territoriales y pasaporte siguen requiriendo implementación.
+
+Advertencia metodológica del auditor sobre las cifras existentes: el 97 % es cobertura léxica, no precisión ASR; C-26 documenta WER bajo normalización explícita. La búsqueda de palabras sin coincidencia no acredita ausencia exhaustiva de estándares para un oficio. Dos artefactos 8B sin conjunto etiquetado no establecen una tasa de falsos positivos ni validación general. Estas observaciones no reescriben la historia experimental de 0.2 ni adoptan un cambio de modelo.
+
+Las propuestas de arquitectura, plazos, prioridades y umbrales de los documentos son recomendaciones para revisión del equipo. No se ha autorizado ni ejecutado implementación de producto. Los principios que deben decidirse primero son trazabilidad y corrección, semántica de niveles de evidencia, fuentes territoriales/formativas y límites de tratamiento de datos reales.

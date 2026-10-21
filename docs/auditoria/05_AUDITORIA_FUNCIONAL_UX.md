@@ -1,6 +1,6 @@
 # Auditoría funcional y de UX de Pasaporte de Oficio
 
-Fecha de corte: **20-10-2026**. Alcance: repositorio inspeccionado; revisión estática de código, resultados guardados y propuesta. La auditoría no modifica código ni datos. Referencias relativas a la raíz del repositorio. Los números de línea corresponden a esta revisión.
+Fecha de corte: **20-10-2026**. Alcance: repositorio inspeccionado; revisión estática de código, resultados guardados y propuesta. La auditoría no modifica código ni datos. Referencias relativas a la raíz del repositorio. Los números de línea del Plan corresponden a la versión 0.1 del commit base `c24523f1bee8a64a21a8a1d2a9bdeee128415c69`, antes de las actualizaciones concurrentes y del registro de auditoría; véase el alcance en 01.
 
 ## Dictamen y límites
 
