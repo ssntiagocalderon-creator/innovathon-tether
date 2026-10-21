@@ -100,19 +100,23 @@ try {
   const MAX_CANDIDATOS = 25;
   const lista = [...candidatos.entries()].sort((a, b) => b[1].score - a[1].score).slice(0, MAX_CANDIDATOS)
     .map(([c]) => textoEcl(porCodigo.get(c))).join('\n');
+  // La IA no escribe citas libres (las inventaba): señala qué actividades numeradas respaldan cada estándar
+  const numeradas = actividades.map((a, i) => `${i + 1}. ${a.actividad} ("${a.cita}")`).join('\n');
   const { competencias } = await cron('4_confirmacion', () => pedirJson(llm,
-    'Eres evaluador de competencias laborales del Ministerio de Trabajo del Perú. Recibes el relato de un trabajador y una lista de estándares oficiales. Devuelve SOLO los estándares que el relato respalda claramente, con la frase exacta del relato que lo prueba. Si el relato no lo respalda, no lo incluyas. Usa exactamente el código entre corchetes.',
-    `RELATO:\n${relato}\n\nESTÁNDARES CANDIDATOS:\n${lista}`,
+    'Eres evaluador de competencias laborales del Ministerio de Trabajo del Perú. Recibes las actividades que un trabajador dice realizar y una lista de estándares oficiales. Devuelve SOLO los estándares cuya función principal coincide con una o más actividades, indicando los números de esas actividades. Un estándar transversal (por ejemplo seguridad y salud en el trabajo) solo si alguna actividad lo menciona de forma explícita. Si ninguna actividad lo respalda directamente, no lo incluyas. Usa exactamente el código entre corchetes.',
+    `ACTIVIDADES DEL TRABAJADOR:\n${numeradas}\n\nESTÁNDARES CANDIDATOS:\n${lista}`,
     esquema('competencias', {
       type: 'object', additionalProperties: false, required: ['competencias'],
-      properties: { competencias: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['codigo_ecl', 'cita', 'confianza'],
-        properties: { codigo_ecl: { type: 'string' }, cita: { type: 'string' }, confianza: { type: 'string', enum: ['alta', 'media', 'baja'] } } } } },
+      properties: { competencias: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['codigo_ecl', 'actividades', 'confianza'],
+        properties: { codigo_ecl: { type: 'string' }, actividades: { type: 'array', items: { type: 'integer' } }, confianza: { type: 'string', enum: ['alta', 'media', 'baja'] } } } } },
     })));
   await unloadModel({ modelId: llm });
 
-  // Control contra invenciones: el código debe existir y la cita debe estar en el relato
-  const normal = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ñ ]/g, '');
-  const confirmadas = competencias.filter((c) => porCodigo.has(c.codigo_ecl) && normal(relato).includes(normal(c.cita).slice(0, 25)));
+  // Control contra invenciones: el código debe existir y apuntar a actividades reales; la cita sale del relato
+  const confirmadas = competencias
+    .map((c) => ({ ...c, actividades: [...new Set(c.actividades)].filter((n) => n >= 1 && n <= actividades.length) }))
+    .filter((c) => porCodigo.has(c.codigo_ecl) && c.actividades.length)
+    .map((c) => ({ ...c, cita: [...new Set(c.actividades.map((n) => actividades[n - 1].cita))].join(' / ') }));
   const descartadas = competencias.length - confirmadas.length;
 
   // 5. Cercanía a perfiles ocupacionales (cálculo directo sobre la matriz, sin IA)

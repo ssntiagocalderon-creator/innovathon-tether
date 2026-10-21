@@ -1,6 +1,14 @@
 # Instrucciones para agentes (Codex, Claude y otros)
 
-Proyecto de concurso universitario (Innovathon Ulima x Tether, octubre 2026). Lee `README.md` primero: ahí están el reto, las fechas y la rúbrica.
+Proyecto de concurso universitario (Innovathon Ulima x Tether, octubre 2026). Lee primero `PLAN_DE_PROYECTO.md`: es el documento maestro (reto, solución, arquitectura, decisiones, cifras y estado de tareas).
+
+## Mantener el Plan de Proyecto (obligatorio)
+
+Todo cambio relevante (idea, alcance, arquitectura, datos, cronograma, equipo, resultados de pruebas) se refleja en `PLAN_DE_PROYECTO.md` **en el mismo commit**:
+- subir la versión en el encabezado y agregar una fila en la **Bitácora de cambios**;
+- las decisiones nuevas van al **Registro de decisiones** (`D-xxx`) con fecha, motivo y alternativas descartadas;
+- cada cifra nueva lleva su código `[C-xx]` y su fila en la **Tabla de control de cifras** (fuente, enlace, ubicación exacta, fecha de consulta);
+- las tareas del Plan de trabajo se marcan `[x]` con la fecha de cierre.
 
 ## Reglas del equipo
 

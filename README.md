@@ -2,6 +2,8 @@
 
 Repositorio del equipo para la **Innovathon Ulima x Tether** (Innova Ulima, 23–30 de octubre de 2026).
 
+📋 **El documento maestro es [`PLAN_DE_PROYECTO.md`](PLAN_DE_PROYECTO.md)**: solución, arquitectura, plan de trabajo, decisiones, riesgos y tabla de control de cifras. Se actualiza con cada cambio.
+
 ## El reto
 
 > ¿Cómo podríamos ayudar a las personas a reconocer y traducir las competencias que ya tienen para que accedan a un mejor trabajo o se reinventen en ocupaciones afines?
@@ -53,7 +55,10 @@ Requisitos: Node.js ≥ 22.17 y unos 6 GB libres para modelos (se descargan solo
 cd spike-qvac
 npm install
 node voz.mjs audio/jhon.wav audio/rosa.wav            # compara Whisper vs Parakeet en español
-node competencias.mjs audio/rosa.wav                    # relato -> competencias oficiales MTPE
+node competencias.mjs audio/rosa.wav                    # v1: la IA juzga todos los candidatos a la vez
+node competencias_v2.mjs audio/jhon.wav                 # v2: sí/no por cada par actividad-estándar
 ```
+
+Resultados y conclusiones en la sección 7 del Plan de Proyecto.
 
 Los audios `audio/*.wav` son **personas ficticias** generadas con la voz sintética de macOS a partir de `audio/*.txt`.
