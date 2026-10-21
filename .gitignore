@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+*.log
+.env*
+# Modelos de QVAC: se descargan solos en ~/.qvac la primera vez que corre un script
+*.gguf
+*.bin
+spike-qvac/resultados/log-*.txt
