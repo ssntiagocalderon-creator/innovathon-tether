@@ -1,6 +1,6 @@
 // PRUEBA DESECHABLE: compara dos motores de voz a texto de QVAC con audios en español.
 // Uso: node voz.mjs audio/jhon.wav audio/rosa.wav
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import {
   loadModel, unloadModel, transcribe, close,
   WHISPER_SMALL_Q8_0, VAD_SILERO_5_1_2, PARAKEET_TDT_0_6B_V3_Q8_0,
@@ -55,7 +55,10 @@ try {
     }
     await unloadModel({ modelId });
   }
-  writeFileSync('resultados/voz.json', JSON.stringify(informe, null, 1));
+  // Audios reales: resultados a una carpeta excluida de git (D-017 del plan)
+  const carpeta = audios.some((a) => a.includes('/reales/')) ? 'audio/reales/resultados' : 'resultados';
+  mkdirSync(carpeta, { recursive: true });
+  writeFileSync(`${carpeta}/voz.json`, JSON.stringify(informe, null, 1));
   await close();
   process.exit(0);
 } catch (e) {

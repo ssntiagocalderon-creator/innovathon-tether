@@ -5,7 +5,7 @@
 //   4. La IA decide cuáles estándares sí están respaldados por el relato, citando la frase
 //   5. Cálculo (sin IA) de qué tan cerca está de cada perfil ocupacional
 // Uso: node competencias.mjs audio/rosa.wav [QWEN3_4B_INST_Q4_K_M | QWEN3_1_7B_INST_Q4]
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import * as sdk from '@qvac/sdk';
 const {
   loadModel, unloadModel, transcribe, completion, close,
@@ -147,8 +147,11 @@ try {
   }
   console.log('\n▸ TIEMPOS', tiempos);
 
+  // Audios reales: resultados a una carpeta excluida de git (D-017 del plan)
+  const carpeta = audio.includes('/reales/') ? 'audio/reales/resultados' : 'resultados';
+  mkdirSync(carpeta, { recursive: true });
   const nombre = audio.split('/').pop().replace('.wav', '');
-  writeFileSync(`resultados/${nombre}-${llmNombre}.json`, JSON.stringify({ audio, modelo: llmNombre, relato, actividades, habilidades_transversales, candidatos: Object.fromEntries(candidatos), competencias_ia: competencias, confirmadas, perfiles_cercanos: cercanos.slice(0, 5), tiempos }, null, 1));
+  writeFileSync(`${carpeta}/${nombre}-${llmNombre}.json`, JSON.stringify({ audio, modelo: llmNombre, relato, actividades, habilidades_transversales, candidatos: Object.fromEntries(candidatos), competencias_ia: competencias, confirmadas, perfiles_cercanos: cercanos.slice(0, 5), tiempos }, null, 1));
   await close();
   process.exit(0);
 } catch (e) {

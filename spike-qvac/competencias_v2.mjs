@@ -4,7 +4,7 @@
 //   - la IA responde sí/no para cada par actividad-estándar, con un prompt corto
 //   - si una actividad no calza con ningún estándar, se reporta el más cercano como "puente"
 // Uso: node competencias_v2.mjs audio/jhon.wav [QWEN3_4B_INST_Q4_K_M | QWEN3_1_7B_INST_Q4]
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import * as sdk from '@qvac/sdk';
 const {
   loadModel, unloadModel, transcribe, completion, close, ragIngest, ragSearch, ragListWorkspaces,
@@ -96,8 +96,11 @@ try {
     }
   }
   console.log(`\n▸ ${competencias.size} competencias oficiales distintas | tiempos`, tiempos, `| pares evaluados: ${pares.length}`);
+  // Audios reales: resultados a una carpeta excluida de git (D-017 del plan)
+  const carpeta = audio.includes('/reales/') ? 'audio/reales/resultados' : 'resultados';
+  mkdirSync(carpeta, { recursive: true });
   const nombre = audio.split('/').pop().replace('.wav', '');
-  writeFileSync(`resultados/v2-${nombre}-${llmNombre}.json`, JSON.stringify({ audio, modelo: llmNombre, relato, actividades, competencias: Object.fromEntries(competencias), tiempos }, null, 1));
+  writeFileSync(`${carpeta}/v2-${nombre}-${llmNombre}.json`, JSON.stringify({ audio, modelo: llmNombre, relato, actividades, competencias: Object.fromEntries(competencias), tiempos }, null, 1));
   await close();
   process.exit(0);
 } catch (e) {

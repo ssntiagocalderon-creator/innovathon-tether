@@ -21,7 +21,7 @@ Rúbrica: comprensión del reto 25 % · prototipo 25 % · creatividad 20 % · vi
 
 ## Idea de trabajo (provisional): "Pasaporte de Oficio"
 
-El trabajador **cuenta con su voz** lo que hace, la IA lo traduce a **competencias oficiales del MTPE**, el trabajador suma **pruebas** (fotos de su trabajo y confirmaciones de clientes), ve **qué tan cerca está de otros perfiles** con demanda en su región y recibe un **primer paso** que no le quita ingresos. Todo termina en un pasaporte con QR verificable. La idea final se define con el equipo en el Open Day.
+El trabajador **cuenta por voz o por escrito** lo que hace. La IA le **propone** competencias oficiales del MTPE, y él las **revisa y corrige**: nada se acepta sin su confirmación. Si su oficio no está en el catálogo, no se le fuerza a otro. Luego ve **opciones cercanas** con demanda en su región, sin porcentajes engañosos, y recibe un **primer paso verificable** que encaja con su horario y presupuesto. Todo termina en un **pasaporte con niveles de respaldo**: declarado, con material, con referencia o certificado oficialmente. La idea final se define con el equipo en el Open Day; el detalle está en la sección 4 del plan.
 
 ## Estructura
 

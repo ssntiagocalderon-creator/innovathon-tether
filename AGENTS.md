@@ -16,13 +16,14 @@ Todo cambio relevante (idea, alcance, arquitectura, datos, cronograma, equipo, r
 2. **`datos/fuentes/` no se edita.** Son los documentos oficiales tal como se descargaron. Los datos limpios salen de `datos/scripts/` hacia `datos/procesados/`.
 3. **`spike-qvac/` es desechable.** Sirve para aprender cómo se comporta QVAC; no se le agregan funciones de producto. El prototipo del concurso va en una carpeta nueva.
 4. **Privacidad por diseño.** La IA corre local con QVAC (`@qvac/sdk`); no se envían relatos ni datos de trabajadores a APIs externas.
-5. **Personas de ejemplo siempre ficticias** y marcadas como tales.
+5. **Personas de ejemplo siempre ficticias** y marcadas como tales. Los audios reales (solo con consentimiento) van en `spike-qvac/audio/reales/` y sus resultados en `spike-qvac/audio/reales/resultados/`, ambas excluidas de git. No se pegan relatos reales en issues, commits ni chats con asistentes.
 6. Idioma del proyecto: español (código, comentarios y textos de interfaz).
+7. **Commits solo con los archivos propios.** Codex y Claude pueden trabajar en paralelo en esta carpeta: se agregan rutas explícitas (`git add <ruta>`), nunca `git add -A`, y se revisa `git status` antes de cada commit.
 
 ## QVAC: lo que ya sabemos (SDK v0.22)
 
 - Corre en Node.js/Bare (Mac, Linux, Windows) y en Android/iOS vía Expo (solo dispositivo físico, no emulador). No corre en el navegador: el front web habla con un backend Node.
-- Voz a texto en español: `PARAKEET_TDT_0_6B_V3_Q8_0` (`modelType: 'parakeet-transcription'`) transcribió mejor y más rápido que `WHISPER_SMALL_Q8_0` en las pruebas (ver `spike-qvac/resultados/voz.json`).
+- Voz a texto en español: `PARAKEET_TDT_0_6B_V3_Q8_0` (`modelType: 'parakeet-transcription'`) transcribió mejor y más rápido que `WHISPER_SMALL_Q8_0` en las pruebas: 5,1 % y 4,3 % de error por palabra (WER), frente a 22,0 % y 5,3 % (C-26 del plan; `spike-qvac/resultados/voz.json`). La calidad de voz se mide con WER, no con "% de palabras del guion".
 - Búsqueda por significado: `EMBEDDINGGEMMA_300M_Q8_0` + `ragIngest`/`ragSearch` (base vectorial local incluida). Prefijos de EmbeddingGemma: documentos `title: ... | text: ...`, consultas `task: search result | query: ...`.
 - Salida estructurada: `completion({ responseFormat: { type: 'json_schema', json_schema: { name, schema } } })`. Con Qwen3 agregar `/no_think` al mensaje de sistema.
 - Docs: https://docs.qvac.tether.io (agregar `.md` a cualquier ruta para leerla en Markdown; índice en `/llms.txt`).
