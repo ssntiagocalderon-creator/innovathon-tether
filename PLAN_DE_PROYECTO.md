@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.1 |
+| Versión | 0.2 |
 | Última actualización | 20-10-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 0: preparación** (antes del Open Day) |
@@ -33,7 +33,7 @@ Este es el documento maestro del proyecto. Explica qué estamos construyendo, po
 **Lo que ya está hecho (Fase 0).**
 - Investigación del problema con fuentes oficiales.
 - Base de datos con los 449 estándares de competencia del MTPE.
-- Prueba técnica de QVAC: la voz a texto en español funciona muy bien. La relación automática con competencias oficiales **no es confiable** con modelos pequeños, lo que llevó a la decisión D-004: la IA propone y la persona confirma.
+- Prueba técnica de QVAC: la voz a texto en español funciona muy bien. Para relacionar el relato con competencias oficiales, un modelo de 4B **no es confiable**, mientras que uno de 8B no tuvo falsos positivos en los 2 casos de prueba (D-008). Igual se mantiene D-004: la IA propone y la persona confirma.
 
 ---
 
@@ -223,19 +223,23 @@ Prueba desechable en `spike-qvac/`. Equipo de prueba: MacBook con Apple M5 y 16 
 | Separar el relato en actividades (Qwen3 4B) | ✅ Actividades correctas con su cita; 10–25 s | Una cita mal asignada en el caso de Jhon |
 | Relación automática con estándares, v1 (juzga 25 candidatos a la vez) | ❌ Acierta lo central en Rosa (costura, corte), pero inventa competencias y citas; en otra corrida repitió y mezcló estándares sin relación; 77–82 s | `competencias.mjs` |
 | Relación automática con estándares, v2 (sí/no por par) | ❌ El modelo dice "sí" a pares absurdos ("enseño a mi sobrino" → niñera; "explico qué tiene el equipo" → operador de excavadora); 21 s | `competencias_v2.mjs` |
-| v2 con Qwen3 8B | ⏳ En curso | — |
+| Relación automática con estándares, v2 con Qwen3 8B | ✅ **0 falsos positivos** en los 2 casos. Rosa: 3 competencias del oficio correcto (costura de prendas, corte de piezas y tendido de tela; la última es discutible). Jhon: 0, que es lo correcto porque su oficio no tiene estándar. ~50–56 s por relato | `resultados/v2-*-QWEN3_8B_INST_Q4_K_M.json` |
+| Recall de la búsqueda | ⚠️ Solo propone lo que la búsqueda trae. "Saco los moldes" no recuperó el estándar de Trazador/Tizador, que sí existe | Mismo archivo |
+| "Ocupación puente" por similitud | ❌ Para Jhon sugiere extintores o luminotecnia en lugar de "Soporte técnico de computadoras y redes" | Mismo archivo |
 | Cobertura del catálogo | Hallazgo: 0 estándares de celulares o electrónica [C-24] | Lo más cercano para Jhon: "Soporte técnico de computadoras y redes" |
 
 ### 7.2 Conclusiones
 
 1. La **voz en español funciona** y es rápida. Falta probar con voces reales, ruido y acento peruano.
 2. La IA local **sí sirve para entender el relato** (separar actividades).
-3. La IA local pequeña **no sirve como juez** de qué competencias oficiales tiene alguien. De ahí sale D-004: la IA propone y la persona confirma.
-4. La búsqueda por significado **encuentra los estándares correctos cuando existen**, pero mezclados con ruido. Los puntajes de similitud (0,28–0,50) no permiten fijar un umbral confiable.
-5. **Siguiente experimento:**
-   - Filtrar primero por oficio o familia productiva (192 perfiles) y luego por estándar.
-   - Probar un modelo mayor en el backend.
-   - Armar un set de 10 relatos ficticios con la respuesta esperada para medir la precisión.
+3. **El tamaño del modelo importa.** Con 4B, la IA aprueba relaciones absurdas. Con 8B, verificando un par actividad-estándar a la vez, no aprobó ninguna incorrecta en los 2 casos (D-008). Son solo 2 casos ficticios: falta medirlo con más.
+4. Aun así se mantiene D-004 (la IA propone, la persona confirma): la persona confirma y el MTPE certifica.
+5. La búsqueda por significado **encuentra los estándares correctos cuando existen**, pero mezclados con ruido y **a veces se le escapan** (Trazador/Tizador). Los puntajes de similitud (0,28–0,54) no permiten fijar un umbral confiable.
+6. La "ocupación puente" **no se puede sacar de la similitud por actividad**. Hay que buscarla por perfil, usando el relato completo.
+7. **Siguientes experimentos:**
+   - Buscar a nivel de perfil (192) con el relato completo, tanto para mejorar el recall como para encontrar la ocupación puente.
+   - Armar un set de 10 relatos ficticios con la respuesta esperada para medir precisión y recall.
+   - Probar con audio real: al menos 1 persona grabada con consentimiento. El audio se guarda en `spike-qvac/audio/reales/`, que está excluido de git.
 
 ---
 
@@ -248,7 +252,9 @@ Prueba desechable en `spike-qvac/`. Equipo de prueba: MacBook con Apple M5 y 16 
 - [x] Base de datos de estándares MTPE (20-10)
 - [x] Prueba técnica de QVAC: voz y relación con competencias (20-10)
 - [x] Repositorio y Plan de Proyecto (20-10)
-- [ ] Resultado de Qwen3 8B y conclusión final de la prueba
+- [x] Resultado de Qwen3 8B y conclusión de la prueba (20-10)
+- [ ] Prueba con audio real de una persona (Santiago consigue a alguien)
+- [ ] Búsqueda a nivel de perfil para el recall y la ocupación puente (sección 7.2)
 - [ ] Confirmar inscripción (correo del 21-10)
 - [ ] Bocetos de las pantallas del flujo (4.2)
 - [ ] Casos de personas ficticias con datos reales (Rosa, Jhon y al menos uno rural/agrícola)
@@ -298,13 +304,13 @@ Equipo de 5, asignado en el Open Day. Roles propuestos (se ajustan con el equipo
 |---|---|---|---|
 | R1 | El equipo prefiere otra idea | Media / alto | Llevar la idea con datos, pero co-crear; la investigación y los datos sirven para cualquier variante |
 | R2 | Los insights del MTPE cambian el foco | Media / medio | No construir el producto antes del Open Day (D-002) |
-| R3 | La IA local se equivoca al relacionar competencias | **Alta (comprobado)** / alto | La persona confirma (D-004), filtro por oficio, modelo mayor en el backend, set de pruebas |
+| R3 | La IA local se equivoca al relacionar competencias | Alta con 4B (comprobado); baja con 8B en 2 casos / alto | Modelo de 8B en el backend (D-008), la persona confirma (D-004), búsqueda por perfil, set de pruebas |
 | R4 | Oficios sin estándar oficial | Alta (comprobado) / medio | Capa "ocupación puente" (D-005) y datos agregados para el MTPE |
 | R5 | Audio real con ruido, acento o lenguas originarias | Media / alto | Probar con voces reales; alternativa por texto; preguntar por quechua en el Open Day |
 | R6 | Poco tiempo de Santiago (clases, comité del 26-10) | Alta / medio | Adelantar la Fase 0 y repartir roles |
 | R7 | Que el jurado perciba una ventaja injusta por el trabajo previo | Baja / alto | Ser transparentes: se investigó y se probó la tecnología antes; el producto se construye en el concurso |
 | R8 | Que la maqueta de gob.pe se confunda con un sitio oficial | Baja / medio | Rotular siempre como "prototipo de concurso"; no publicarla como sitio real |
-| R9 | Usar datos personales reales | Baja / alto | Solo personas ficticias en pruebas; entrevistas con consentimiento y sin guardar audio |
+| R9 | Usar datos personales reales | Baja / alto | Personas ficticias en las pruebas. Audios reales solo con consentimiento, sin apellido, DNI ni dirección, guardados en `spike-qvac/audio/reales/` (excluido de git) y borrados al terminar |
 
 ---
 
@@ -333,6 +339,7 @@ Equipo de 5, asignado en el Open Day. Roles propuestos (se ajustan con el equipo
 | D-005 | 20-10-2026 | Dos capas: estándar oficial cuando existe; "ocupación puente" cuando el oficio no tiene estándar | El catálogo no cubre oficios como la reparación de celulares [C-24] | Mostrar solo estándares oficiales |
 | D-006 | 20-10-2026 | QVAC en un backend Node.js, no en el navegador | QVAC no corre en el navegador; el reto pide un backend con QVAC | IA en el navegador |
 | D-007 | 20-10-2026 | No usar las descripciones del cuerpo del CNO 2015 extraídas del PDF | El PDF mezcla columnas y atribuiría tareas a la ocupación equivocada | Extraer igual y corregir a mano |
+| D-008 | 20-10-2026 | Para verificar la relación actividad-estándar en el backend se usa Qwen3 8B (o mayor), un par a la vez | Con 4B aprobó pares absurdos; con 8B, 0 falsos positivos en los 2 casos de prueba (sección 7). Medir con más casos antes de darlo por cerrado | Qwen3 4B; juzgar todos los candidatos en una sola consulta (v1) |
 
 ---
 
@@ -383,3 +390,4 @@ Fecha de consulta de todas las filas: **20-10-2026**. Fuentes:
 | Versión | Fecha | Cambio | Autor |
 |---|---|---|---|
 | 0.1 | 20-10-2026 | Creación del plan: concurso, problema, solución propuesta, arquitectura, datos, resultados de la prueba técnica, plan de trabajo, riesgos, decisiones D-001 a D-007 y tabla de control C-01 a C-25 | Santiago Calderón (con Claude) |
+| 0.2 | 20-10-2026 | Resultado de la prueba con Qwen3 8B: 0 falsos positivos en 2 casos. Nueva decisión D-008. Hallazgos de recall y de la ocupación puente. Nuevas tareas (audio real, búsqueda por perfil). Carpeta de audios reales excluida de git (R9) | Santiago Calderón (con Claude) |
