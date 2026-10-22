@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.14 |
+| Versión | 0.15 |
 | Última actualización | 22-10-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 0: preparación** (antes del Open Day del 23-10) |
@@ -85,7 +85,7 @@ En el concurso es un prototipo, no un servicio oficial.
 - Segunda auditoría de Codex, sobre el plan v0.7 (sección 19.4).
 - Pitch de 1 minuto y hoja de una página para el Open Day (v0.10).
 
-**Lo que falta decidir.** Varias reglas de la Red están marcadas **por confirmar** en el registro de decisiones (sección 17): D-024, D-027 y D-028, la calificación de ida y vuelta en D-026 y la conexión con Empleos Perú en D-023.
+**Lo que falta decidir.** Varias reglas de la Red están marcadas **por confirmar** en el registro de decisiones (sección 17): D-024, D-027 y D-028, la calificación de ida y vuelta en D-026, la conexión con Empleos Perú en D-023 y, en D-034, que el trabajador también confirme a quien lo recibió.
 
 ---
 
@@ -237,7 +237,7 @@ Según el INEI, un trabajador independiente es informal cuando su negocio no est
 6. **Tu primer paso.** La app pregunta en lenguaje simple por horario, presupuesto y si la persona puede desplazarse, con las opciones "no sé" y "prefiero no decir". Solo recomienda opciones verificables que encajen (D-016): un curso de CAPACITA-T, un centro de certificación autorizado u otra fuente oficial. Según el MTPE, la evaluación para certificarse se hace principalmente en el propio puesto [C-11b]; las condiciones de cada centro (costo, lugar, horario) se verifican caso por caso. Si no hay ninguna opción compatible, se dice y se ofrece ajustar las condiciones.
 7. **Tu pasaporte.** Resume lo que la persona sabe hacer, con un **nivel de respaldo** para cada afirmación (sección 5.2). Es privado por defecto. Antes de compartir se muestra exactamente lo que verá el empleador ("recibo de lo compartido"), y compartir es voluntario (D-014). *Pendiente de diseño con el MTPE: cómo se valida un pasaporte compartido.*
 
-**Para entrar a la Red de oportunidades** (Parte 2) basta con verificar su identidad y tener al menos una competencia confirmada; las referencias previas son opcionales (D-029, D-030). Para prestar un servicio a una empresa o institución necesita, además, RUC; para postular a un empleo en planilla, no (sección 7).
+**Para entrar a la Red de oportunidades** (Parte 2) basta con registrar su DNI, el primer nivel de identidad (sección 6.4), y tener al menos una competencia confirmada; la selfie y las referencias previas son opcionales (D-029, D-030, D-034). Para prestar un servicio a una empresa o institución necesita, además, RUC; para postular a un empleo en planilla, no (sección 7).
 
 ### 5.2 Niveles de respaldo del pasaporte
 
@@ -269,12 +269,12 @@ No es una escala automática: subir una foto o recibir una referencia no convier
 
 ### 6.2 Flujo
 
-1. **Publicar.** Quien necesita algo lo describe con sus palabras, por voz o por escrito; por ejemplo, una empresa de confecciones escribe: "Buscamos costureras con experiencia en máquina recta". Con el mismo traductor de la Parte 1, la IA propone las competencias oficiales que se requieren (en este caso, costura de prendas de vestir), y quien publica las confirma o corrige (D-028). También indica la zona, las fechas, el tipo (servicio o empleo), el pago ofrecido o "a convenir" y si exige certificación.
+1. **Publicar.** Quien necesita algo lo describe con sus palabras, por voz o por escrito; por ejemplo, una empresa de confecciones escribe: "Buscamos costureras con experiencia en máquina recta". Con el mismo traductor de la Parte 1, la IA propone las competencias oficiales que se requieren (en este caso, costura de prendas de vestir), y quien publica las confirma o corrige (D-028). También indica la zona, las fechas, el tipo (servicio o empleo), el pago ofrecido o "a convenir", si exige certificación y, si quiere, un nivel mínimo de identidad (D-034).
 2. **Avisar.** La app avisa a los trabajadores que califican, según reglas visibles (sección 6.3). Ninguna IA elige ni ordena a las personas (D-025).
-3. **Postular.** Cada trabajador decide si postula. Recién entonces quien publica puede ver su pasaporte, con lo que el trabajador eligió mostrar (D-014).
+3. **Postular.** Cada trabajador decide si postula. Recién entonces quien publica puede ver su pasaporte, con lo que el trabajador eligió mostrar (D-014), además de su foto, su nombre completo, las zonas donde busca trabajo y su nivel de identidad. Todavía no ve su DNI (D-033).
 4. **Elegir.** Quien publica compara a los postulantes: sus competencias con el nivel de respaldo de cada una, su reputación en la Red (trabajos hechos, calificación y comentarios) y la zona. Puede filtrar "solo certificados" y elige a una o varias personas (sección 7.1).
-5. **Trabajar y pagar.** Las partes se coordinan. En la primera versión, el pago se hace fuera de la app (D-027): si es un servicio, el trabajador emite su recibo por honorarios cuando tiene RUC, que es obligatorio con empresas e instituciones (D-032); si es un empleo, la empresa lo pone en planilla.
-6. **Calificar.** Al terminar, quien publicó califica el trabajo: cumplimiento, calidad, puntualidad y trato. Se propone que el trabajador también califique a quien lo contrató: pago a tiempo y trato (D-026).
+5. **Confirmar, trabajar y pagar.** El trabajador confirma que va; antes de hacerlo, la app le avisa que quien lo contrató verá su número de DNI. Recién entonces quien contrata recibe sus datos de contacto y su DNI, que puede ver hasta que termina el trabajo (D-033). Al llegar, le pide su DNI físico y revisa que el nombre, la foto y el número coincidan con el perfil. Las partes se coordinan. En la primera versión, el pago se hace fuera de la app (D-027): si es un servicio, el trabajador emite su recibo por honorarios cuando tiene RUC, que es obligatorio con empresas e instituciones (D-032); si es un empleo, la empresa lo pone en planilla.
+6. **Calificar.** Al terminar, quien publicó califica el trabajo: cumplimiento, calidad, puntualidad y trato, y confirma si quien llegó era la persona del perfil (D-034). Se propone que el trabajador también califique a quien lo contrató: pago a tiempo y trato (D-026).
 7. **Volver al pasaporte.** La calificación entra al pasaporte del trabajador como **referencia de un trabajo real hecho en la Red**, con su fecha. Cuando suma referencias, la app le sugiere certificarse (Parte 1, paso 6).
 
 ### 6.3 A quién le llega un aviso
@@ -282,8 +282,8 @@ No es una escala automática: subir una foto o recibir una referencia no convier
 Un trabajador recibe el aviso de un pedido cuando se cumplen todas estas condiciones:
 
 - tiene **confirmadas** en su pasaporte las competencias que pide el pedido. Si el pedido no corresponde a ningún estándar oficial (por ejemplo, reparar celulares), se avisa a quienes **declararon esa actividad** fuera del catálogo, y así se indica (D-011);
-- pasó la **verificación de identidad** para entrar a la Red (sección 7.1);
-- está en la **zona** que eligió para trabajar;
+- registró su **DNI** para entrar a la Red y tiene el nivel de identidad que pide el pedido, si pide uno (sección 6.4, D-034);
+- busca trabajo en la **zona** del pedido; puede elegir varias (D-033);
 - tiene **RUC**, si el pedido es un servicio para una empresa o institución; para un empleo en planilla no se pide (D-032);
 - **activó los avisos** para ese tipo de trabajo.
 
@@ -291,7 +291,33 @@ Los avisos no exponen a nadie: quien publica solo ve a quienes deciden postular.
 
 ### 6.4 Confianza y seguridad
 
-- **Verificación de identidad de los dos lados:** el trabajador, para entrar a la Red; quien publica, para publicar, sobre todo si el servicio es en su casa. Cómo se verifica está pendiente (sección 16, pregunta 11).
+**Identidad por niveles (D-034).** Funciona como los niveles de respaldo del pasaporte: nadie queda fuera y cada nivel suma confianza.
+
+| Nivel | Cómo se logra | Qué muestra el perfil |
+|---|---|---|
+| **DNI registrado** | Toma una foto de su DNI y la IA lee su nombre y su número; el nombre del perfil sale del DNI | "DNI registrado" |
+| **Rostro verificado** | Una IA compara una selfie con la foto del DNI. Si no coincide, por ejemplo porque la foto tiene muchos años [C-42], se queda en el nivel anterior, sin bloqueo | "Rostro verificado" |
+| **Confirmado en persona** | Al calificar, cada cliente confirma que quien llegó era la persona del perfil. Si dice que no, se genera un reporte y lo revisa una persona | "Confirmado por N clientes" |
+
+- Para entrar a la Red basta el primer nivel. Quien publica ve el nivel y puede pedir uno mínimo; por ejemplo, "rostro verificado" para un trabajo dentro de su casa.
+- El DNI no se pide al registrarse: el pasaporte se puede armar sin él. Se pide para entrar a la Red y, del otro lado, para publicar.
+- Antes de la selfie, la app pide consentimiento por escrito, porque los datos biométricos son datos sensibles [C-41]. Las fotos se borran después de verificar y solo queda el resultado.
+- En el concurso, los dos primeros niveles funcionan de verdad: el LLM de QVAC que acepta imágenes lee el DNI (por probar, sección 12.2) y un modelo abierto compara los rostros en nuestro backend, porque QVAC no trae uno [C-43]. En la versión real, el rostro se compararía con RENIEC, que ofrece ese servicio a instituciones con convenio [C-40].
+- Se propone que el trabajador también confirme que lo recibió la persona que publicó el pedido (por confirmar, D-034).
+
+**Qué ve quien publica y cuándo (D-033).**
+
+| Momento | Qué ve |
+|---|---|
+| Cuando el trabajador postula | Foto, nombre completo, zonas donde busca trabajo, nivel de identidad, competencias con su respaldo y reputación. Sin DNI |
+| Cuando lo contrata y el trabajador confirma que va | Además, sus datos de contacto y su número de DNI, solo hasta que termina el trabajo. La app avisa al trabajador antes de que confirme, y solo lo ve un cliente que también registró su DNI |
+| Al llegar | Revisa el DNI físico (nombre, foto y número) y confirma en la app que es la persona del perfil |
+| Si es un empleo | La empresa le pide el DNI directamente para la planilla |
+
+Nunca se muestran la dirección ni la fecha de nacimiento. El DNI no aparece antes porque contratar en la app es solo un clic, ya que el pago se hace fuera (D-027), y alguien podría publicar pedidos falsos para juntar datos de trabajadores (R24).
+
+**Otras reglas:**
+
 - **Se califica el trabajo, no a la persona.** No se aceptan comentarios sobre edad, género, origen o apariencia: se pueden reportar y se retiran.
 - **Botón de reporte** de abusos, desde cualquiera de los dos lados.
 - **La app conecta, no emplea.** El acuerdo es entre las partes. La responsabilidad legal de la plataforma está por evaluar (R18).
@@ -304,9 +330,11 @@ Los avisos no exponen a nadie: quien publica solo ve a quienes deciden postular.
 
 **La idea de Santiago (D-029):** la reputación se gana trabajando, como los repartidores en las apps. Las referencias previas son opcionales: si el trabajador las tiene, suman desde el primer día. Reemplaza los niveles de acceso de D-021.
 
-**Para entrar a la Red** bastan dos cosas (D-030): identidad verificada, porque muchas veces el trabajador entra a la casa de alguien, y al menos una competencia confirmada en su pasaporte.
+**Para entrar a la Red** bastan dos cosas: su DNI registrado, que es el primer nivel de identidad (sección 6.4), y al menos una competencia confirmada en su pasaporte (D-030, ajustada por D-034). Los niveles más altos de identidad suman confianza, porque muchas veces el trabajador entra a la casa de alguien, pero no son obligatorios.
 
-**Qué ve quien publica en el perfil de cada postulante:**
+**Qué ve quien publica en el perfil de cada postulante** (sección 6.4, D-033):
+- foto, nombre completo y zonas donde busca trabajo;
+- nivel de identidad: DNI registrado, rostro verificado y cuántos clientes lo confirmaron en persona (D-034);
 - trabajos completados en la Red, en total y por oficio;
 - calificación promedio, con el número de calificaciones;
 - comentarios de clientes, con fecha y tipo de trabajo;
@@ -317,7 +345,8 @@ Los avisos no exponen a nadie: quien publica solo ve a quienes deciden postular.
 Ejemplo ficticio:
 
 ```
-Rosa · Juliaca                              ✔ Identidad verificada
+Rosa Mamani Quispe · Juliaca y alrededores       ✔ Rostro verificado
+Confirmada en persona por 18 clientes
 Costura de prendas · Corte de piezas
 ★ 4,8 (23 calificaciones) · 31 trabajos en la Red
 🏅 Certificada en costura de prendas (MTPE)
@@ -346,15 +375,15 @@ Costura de prendas · Corte de piezas
 **Rosa, costurera en Juliaca** (persona ficticia):
 
 1. Cuenta su trabajo en un minuto. La app le propone "costura de prendas de vestir" y "corte de piezas", y ella confirma.
-2. Verifica su identidad y entra a la Red. La referencia de una clienta de antes aparece como referencia externa.
+2. Registra su DNI, se toma una selfie que coincide con la foto del DNI y entra a la Red. La referencia de una clienta de antes aparece como referencia externa.
 3. Una vecina publica que necesita arreglos de ropa. La app avisa a las costureras de la zona; Rosa postula y la vecina la elige.
-4. Al terminar, la vecina la califica y deja un comentario. Su perfil suma su primer trabajo en la Red, y su pasaporte gana una referencia de un trabajo real.
+4. Cuando Rosa llega, la vecina revisa su DNI. Al terminar, la califica, deja un comentario y confirma que era la persona del perfil. Su perfil suma su primer trabajo en la Red, y su pasaporte gana una referencia de un trabajo real.
 5. Con cada trabajo bien calificado, Rosa construye su reputación, y la app le sugiere certificarse en costura de prendas de vestir.
 6. *Seis meses después*, ya certificada, ve que una empresa de confecciones busca costureras. Postula, la empresa revisa su pasaporte y la contrata en planilla.
 
 **Jhon, técnico de celulares** (persona ficticia). Su oficio no aparece en el catálogo oficial [C-24]. Igual entra a la Red como "Nuevo en la Red", con dos referencias externas de clientes, y recibe pedidos de reparación de celulares, marcados como actividad fuera del catálogo. Con cada trabajo va construyendo su reputación.
 
-**Un vecino que necesita un carpintero o un albañil** para un arreglo en su casa publica su pedido y elige entre trabajadores con identidad verificada y calificaciones de clientes reales.
+**Un vecino que necesita un carpintero o un albañil** para un arreglo en su casa publica su pedido, pide que tengan el rostro verificado y elige entre los postulantes mirando sus calificaciones de clientes reales. Cuando llega el trabajador, revisa su DNI.
 
 ---
 
@@ -365,6 +394,7 @@ Costura de prendas · Corte de piezas
 - **El pasaporte sirve para algo hoy.** La Red convierte el perfil en trabajo, y cada trabajo en una referencia (D-020, D-026).
 - **Reputación que se gana trabajando,** como en las apps de reparto, pero con un camino hacia la certificación y la formalidad (D-029).
 - **Formalidad por dos lados.** Competencias certificadas por el MTPE y trabajo registrado: con RUC si trabaja por su cuenta, en planilla si lo contratan (D-022, D-032).
+- **Identidad sin trabas.** Basta el DNI para empezar; la selfie y la confirmación de cada cliente suman confianza, y nadie queda fuera por una foto antigua (D-034).
 - **El mismo traductor para los dos lados.** El trabajador y quien publica hablan con sus palabras; la IA lo traduce a competencias oficiales y las personas confirman (D-028).
 - **Voz o texto, sin formularios largos.** Pensada para quien no escribe mucho ni conoce términos técnicos (D-013).
 - **La persona corrige a la IA.** Ve de dónde sale cada propuesta y, si la corrige, todo lo que dependía de ella se ajusta solo (D-012).
@@ -388,6 +418,7 @@ Costura de prendas · Corte de piezas
 - **No procesa pagos** en la primera versión, tampoco con USDT (D-027).
 - **No elige ni ordena candidatos con IA.** Elige quien publica (D-025).
 - **No es una app de cachuelos informales.** Empuja hacia la certificación y la formalización; exige RUC para servicios a empresas e instituciones (D-032).
+- **No expone el DNI.** Solo lo ve quien ya contrató, y hasta que termina el trabajo (D-033).
 
 ### 8.3 Cómo responde a las bases del reto
 
@@ -407,7 +438,7 @@ Costura de prendas · Corte de piezas
 | Comprensión del reto (25 %) | Datos oficiales verificados; formalidad entendida como dos cosas distintas, según el INEI [C-34] [C-35]; indicio de que el catálogo no cubre oficios comunes como la reparación de celulares [C-24]; insights del Open Day |
 | Prototipo (25 %) | Propuesta: la Parte 1 funcionando con QVAC (voz o texto, corrección y pasaporte) y la Parte 2 navegable con datos simulados y rotulados. Se decide con el equipo |
 | Creatividad (20 %) | Círculo virtuoso trabajo → referencia → certificación; el mismo traductor para los dos lados; formalidad por dos lados; corrección en cascada; derecho a no encajar |
-| Viabilidad (20 %) | Se apoya en lo que ya existe: certificación (más de 400 centros autorizados [C-33]), recibo por honorarios de SUNAT [C-36] y Empleos Perú; arranque con demanda institucional (D-024); IA local factible (sección 12) |
+| Viabilidad (20 %) | Se apoya en lo que ya existe: certificación (más de 400 centros autorizados [C-33]), recibo por honorarios de SUNAT [C-36], Empleos Perú y, en la versión real, la verificación facial de RENIEC [C-40]; arranque con demanda institucional (D-024); IA local factible (sección 12) |
 | Storytelling (10 %) | La historia de Rosa de punta a punta y el caso de Jhon (sección 7.3) |
 
 ---
@@ -445,15 +476,17 @@ Son ideas, no decisiones. Las cuatro primeras vienen de la auditoría (`docs/aud
    ├─ Voz a texto: Parakeet TDT 0.6B v3
    ├─ Relato o pedido → actividades → competencias propuestas: Qwen3 (4B o mayor)
    ├─ Búsqueda por significado: EmbeddingGemma 300M + base vectorial local de QVAC
-   └─ Reglas sin IA: cercanía a perfiles, filtros del primer paso, entrada a la Red y a quién avisar
+   ├─ Identidad: lectura del DNI con el LLM de QVAC que acepta imágenes (por probar) + comparación de rostros con un modelo abierto
+   └─ Reglas sin IA: cercanía a perfiles, filtros del primer paso, entrada a la Red, niveles de identidad y a quién avisar
         │
         ▼
 [Datos oficiales]  Estándares MTPE · Demanda ocupacional (EDO) · CAPACITA-T · Centros de certificación
-[Por acordar]      Verificación de identidad · SUNAT · Empleos Perú · Notificaciones
+[Por acordar]      RENIEC (verificación facial) · SUNAT · Empleos Perú · Notificaciones
 ```
 
 - **La IA es la misma en las dos partes:** traduce a competencias oficiales lo que dicen las personas, sean trabajadores o quienes publican. A quién avisar, cómo filtrar y cómo ordenar se decide con reglas visibles, sin IA (D-025).
-- **Integraciones externas** (identidad, SUNAT, Empleos Perú, notificaciones): en el concurso se simulan y se rotulan como simuladas. En un piloto real dependen de acuerdos con cada institución (sección 16).
+- **Integraciones externas** (RENIEC, SUNAT, Empleos Perú, notificaciones): en el concurso se simulan y se rotulan como simuladas. En un piloto real dependen de acuerdos con cada institución (sección 16).
+- **Identidad (D-034):** QVAC no trae un modelo de reconocimiento facial [C-43], así que la comparación de rostros usa un modelo abierto que corre en el mismo backend, sin nube de terceros. Las fotos se borran después de verificar y solo queda el resultado.
 - **Notificaciones:** canal por definir (en la app o por SMS). Se evitan canales que entreguen datos de las personas a terceros.
 - **Por qué backend y no navegador:** QVAC corre en Node.js/Bare y en Android/iOS (Expo, solo dispositivo físico), pero no en el navegador (D-006). El reto pide justamente un backend con QVAC.
 - **App móvil:** posible en una fase posterior. En el celular correría la parte liviana (voz). La parte pesada iría al backend.
@@ -474,6 +507,7 @@ Son ideas, no decisiones. Las cuatro primeras vienen de la auditoría (`docs/aud
 | Centros de certificación autorizados | ⏳ Pendiente | — | [Directorio "Certifícate" del MTPE](https://mtpe.trabajo.gob.pe/certificatuscompetencias/certificate/). Hay más de 400 centros [C-33]. Curar los del oficio y territorio de la demo, verificando autorización, costo, lugar y contacto |
 | Cursos gratuitos CAPACITA-T | ⏳ Pendiente | — | [Catálogo oficial del MTPE](https://capacitacionlaboral.trabajo.gob.pe/cursos/). Un certificado de curso no equivale a una certificación de competencias |
 | Pedidos, trabajadores y calificaciones para la demo de la Red | ⏳ Pendiente | — | Datos **simulados** y rotulados como tales, con personas e instituciones ficticias |
+| Fotos de DNI y selfies para probar la identidad | ⏳ Pendiente | — | Solo de integrantes del equipo, con su consentimiento por escrito, fuera de git y borradas después de la prueba (R9, R25) |
 
 Reglas: `datos/fuentes/` no se edita; todo lo procesado sale de `datos/scripts/`.
 
@@ -514,6 +548,7 @@ La calidad de la voz a texto se mide con la **tasa de error por palabra (WER)**:
    - Armar un set de relatos ficticios con la respuesta esperada para medir precisión, recall y omisiones: 10 como mínimo; la auditoría sugiere 30 [C-29].
    - En la próxima iteración de la prueba, medir la voz con WER (D-018) y renombrar `confirmadas` como `propuestas`.
    - Probar con audio real: al menos 1 persona grabada con consentimiento. El audio va en `spike-qvac/audio/reales/` y sus resultados en `spike-qvac/audio/reales/resultados/`, ambas excluidas de git (D-017).
+   - Probar si el LLM de QVAC que acepta imágenes lee bien el nombre, el número y la fecha de emisión de un DNI, y medir cómo afecta la antigüedad de la foto a la comparación de rostros, con fotos del equipo y su consentimiento (D-034, R23).
 
 ---
 
@@ -562,7 +597,7 @@ La calidad de la voz a texto se mide con la **tasa de error por palabra (WER)**:
 *Propuesta; el reparto final se decide con el equipo (D-019).*
 - [ ] 26-10: estructura del prototipo + backend QVAC mínimo (⚠️ Santiago tiene el comité de Pampa Verde ese día)
 - [ ] 27-10: Parte 1 completa (voz o texto → revisión y corrección → competencias → opciones cercanas → primer paso → pasaporte)
-- [ ] 28-10: Parte 2 con datos simulados (publicar → avisar → postular → elegir → calificar → referencia en el pasaporte) + pruebas con usuarios reales (al menos 3 personas)
+- [ ] 28-10: Parte 2 con datos simulados (publicar → avisar → postular → elegir → confirmar → calificar → referencia en el pasaporte) e identidad por niveles (D-034) + pruebas con usuarios reales (al menos 3 personas)
 - [ ] 29-10: pitch, ensayo con cronómetro (3 min) y respuestas a preguntas probables
 
 ### Fase 4: Demo Day (vie 30-10)
@@ -602,7 +637,7 @@ Equipo de 5, asignado en el Open Day. Roles propuestos (se ajustan con el equipo
 | R10 | Prometer más de lo que la solución hace: certificación, integración oficial, vacantes o porcentajes | Media / alto | Niveles de respaldo (D-014), sin porcentajes (D-015), primer paso solo verificable (D-016) y rótulo de prototipo (R8) |
 | R11 | Intentar cumplir en 4 días exigencias de un producto real (seguridad, accesibilidad, pruebas automáticas) y no llegar al Demo Day | Media / alto | Las recomendaciones de construcción se revisan después del Open Day (D-019). En el concurso se muestran como ruta a producción, sin construirlas |
 | R12 | La Red arranca vacía: sin pedidos no llegan trabajadores, y sin trabajadores no llegan pedidos | Alta / alto | Empezar con demanda institucional (D-024), un oficio y una región; entrada sin exigir referencias ni certificación, para que haya trabajadores desde el inicio (D-029) |
-| R13 | Inseguridad en servicios a domicilio | Media / alto | Verificación de identidad de los dos lados, calificaciones y botón de reporte (sección 6.4) |
+| R13 | Inseguridad en servicios a domicilio | Media / alto | Identidad por niveles y revisión del DNI al llegar (D-033, D-034), calificaciones y botón de reporte (sección 6.4) |
 | R14 | Sesgos o discriminación al elegir o al calificar | Media / alto | La IA no elige ni ordena (D-025); se califica el trabajo, no a la persona; criterios visibles; reportes |
 | R15 | Que la Red se vea como una app de cachuelos que mantiene la informalidad | Media / alto | Formalidad por dos lados (D-022) y empleos en planilla (D-023) |
 | R16 | Temor al RUC y a los impuestos (hipótesis) | Media / medio | Explicación simple y paso a paso; obligatorio solo para servicios a empresas e instituciones, nunca para empleos (D-032); validarlo con trabajadores |
@@ -612,6 +647,9 @@ Equipo de 5, asignado en el Open Day. Roles propuestos (se ajustan con el equipo
 | R20 | Los nuevos no consiguen su primer trabajo porque quien publica elige siempre a los de más estrellas | Alta / alto | Postulantes por orden de llegada, etiqueta "Nuevo en la Red" y referencias externas visibles (D-030) |
 | R21 | Reseñas falsas, calificaciones infladas o comentarios injustos | Media / medio | Solo califica quien contrató por la Red, el trabajador puede responder y hay revisión humana antes de cualquier sanción (D-030) |
 | R22 | Que Santiago no esté entre los 60 admitidos (se inscribió el último día) | Media / alto | Consultar a Innova Ulima, preguntar por lista de espera y asistir al Open Day; plan B: Ideathon RAEE-CICLA (cierra el 29-10) o la siguiente Innovathon, reutilizando este plan |
+| R23 | Fotos antiguas del DNI: la comparación de rostros puede fallar, y desde los 60 años el DNI no caduca [C-42] | Alta, sin medir / medio | Identidad por niveles: si no coincide, no bloquea; queda como "DNI registrado" y suma confirmaciones de clientes (D-034). Medir el efecto con fotos del equipo (sección 12.2) |
+| R24 | Que alguien publique pedidos falsos para juntar nombres, fotos y DNI de trabajadores | Media / alto | El DNI se muestra solo cuando los dos aceptaron, con aviso previo al trabajador, a un cliente con DNI registrado y hasta que termina el trabajo (D-033); botón de reporte |
+| R25 | Tratar datos biométricos, que la ley considera sensibles [C-41] | Media / alto | Consentimiento por escrito antes de la selfie; comparación en nuestro backend, sin nube de terceros; fotos borradas después de verificar; en las pruebas, solo fotos del equipo con su consentimiento (R9) |
 
 ---
 
@@ -628,10 +666,11 @@ Equipo de 5, asignado en el Open Day. Roles propuestos (se ajustan con el equipo
 8. ¿El MTPE puede compartir, en formato de datos, el catálogo de cursos y de centros de certificación por región?
 9. ¿Cuánto tarda y cuánto cuesta certificarse en un centro autorizado?
 10. ¿Al MTPE le interesaría una red de servicios con trabajadores verificados, o prefiere enfocarse en vacantes formales de Empleos Perú?
-11. ¿Es posible verificar la identidad de las personas (por ejemplo, con RENIEC o ID GOB.PE) en un piloto?
+11. RENIEC ofrece a instituciones un servicio de verificación facial con convenio [C-40]. ¿El MTPE ya lo usa, o podría usarlo en un piloto?
 12. ¿Se podría enlazar con SUNAT para guiar la obtención del RUC y la emisión del recibo por honorarios?
 13. Para los mentores: ¿qué responsabilidad tendría la plataforma si un servicio sale mal?
 14. ¿Un centro de certificación aceptaría como prueba de experiencia las constancias o calificaciones de trabajos hechos en la Red? Hoy la experiencia se acredita con contratos, constancias o declaración jurada [C-38].
+15. Para Tether: ¿QVAC tiene, o tendrá, un modelo para comparar rostros o leer documentos? Hoy no trae reconocimiento facial [C-43].
 
 **Insights del Open Day:** *(completar el 23-10)*
 
@@ -667,20 +706,22 @@ Equipo de 5, asignado en el Open Day. Roles propuestos (se ajustan con el equipo
 | D-022 | 22-10-2026 | Formalización en el camino: la app guía para sacar RUC y emitir el recibo por honorarios electrónico. Es obligatorio para postular a pedidos de empresas e instituciones y recomendado para pedidos de personas | Según el INEI, un independiente sin registro en SUNAT es informal aunque esté certificado [C-34] [C-35]. Las empresas e instituciones suelen pedir comprobante | No tocar la formalización tributaria; exigir RUC a todos | Santiago aprobó la idea de un trabajo independiente formal (22-10) · vigente. La regla de obligatoriedad fue **reemplazada por D-032** (22-10) |
 | D-023 | 22-10-2026 | Dos tipos de oportunidades: **servicios puntuales** (tipo freelance, con recibo por honorarios) y **empleos** (en planilla, conectados con Empleos Perú) | Los servicios dan ingresos mientras se avanza; los empleos son el destino formal que busca el MTPE | Solo servicios puntuales; solo empleos | Claude (propuesta), confirmada por Santiago con sus ejemplos (22-10) · vigente. La conexión con Empleos Perú sigue como propuesta · **por confirmar** |
 | D-024 | 22-10-2026 | Publican personas y, sobre todo, empresas e instituciones (talleres, colegios, municipalidades). Para arrancar se prioriza la demanda institucional | Publica pedidos más grandes y recurrentes, está más cerca del empleo formal y ayuda a que la Red no arranque vacía (R12) | Solo hogares; solo empresas | Claude (propuesta) · **por confirmar** |
-| D-025 | 22-10-2026 | Elige quien publica. La IA no elige ni ordena candidatos: la app avisa según reglas visibles (competencias confirmadas, nivel de acceso, zona y RUC cuando corresponde). *v0.13: los niveles de acceso de D-021 ya no existen; en su lugar cuenta la entrada a la Red de D-030.* | Aplica el principio de D-004 (la IA propone, las personas deciden) y evita sesgos y decisiones automáticas sobre quién consigue trabajo, terreno que la auditoría señala como delicado | Ordenar candidatos con IA | Santiago (quien publica elige) y Claude (reglas sin IA) · vigente |
+| D-025 | 22-10-2026 | Elige quien publica. La IA no elige ni ordena candidatos: la app avisa según reglas visibles (competencias confirmadas, nivel de acceso, zona y RUC cuando corresponde). *v0.13: los niveles de acceso de D-021 ya no existen; en su lugar cuentan la entrada a la Red de D-030 y el nivel de identidad que pida el pedido (D-034, v0.15).* | Aplica el principio de D-004 (la IA propone, las personas deciden) y evita sesgos y decisiones automáticas sobre quién consigue trabajo, terreno que la auditoría señala como delicado | Ordenar candidatos con IA | Santiago (quien publica elige) y Claude (reglas sin IA) · vigente |
 | D-026 | 22-10-2026 | Al terminar un trabajo, quien publicó lo califica y esa calificación entra al pasaporte como referencia de un trabajo real. Se califica el trabajo, no a la persona. Además, el trabajador califica a quien lo contrató | Construye el historial laboral que hoy no tienen los informales (círculo virtuoso) y protege también al trabajador | Calificaciones sin vínculo con el pasaporte; calificar solo al trabajador | Santiago (calificaciones y opiniones) y Claude (vínculo con el pasaporte) · vigente. La calificación de ida y vuelta es propuesta de Claude · **por confirmar** |
 | D-027 | 22-10-2026 | Sin pagos dentro de la app en la primera versión, tampoco con USDT | Los pagos suman complejidad, riesgos y regulación, y no son lo que evalúa el reto | Pagos protegidos en la app; pagos en USDT | Claude (propuesta) · **por confirmar** |
 | D-028 | 22-10-2026 | Publicar un pedido usa el mismo "traductor" de la Parte 1: quien publica lo describe con sus palabras, la IA propone las competencias oficiales requeridas y quien publica las confirma | Permite avisar por competencias oficiales sin que nadie tenga que conocer el catálogo, y reutiliza la misma tecnología | Formulario con una lista de oficios | Claude (propuesta) · **por confirmar** |
 | D-029 | 22-10-2026 | La reputación en la Red se construye trabajando: cantidad de trabajos completados, calificaciones y comentarios de los clientes, como los repartidores en las apps. Las referencias previas son opcionales: si el trabajador las tiene, suman desde el primer día. Reemplaza los niveles de acceso de D-021 | Exigir referencias o certificación para entrar dejaba fuera justamente a quien más necesita empezar. La reputación ganada en trabajos reales es el historial que hoy no tienen los informales | Niveles de acceso con referencias obligatorias (D-021); solo personas certificadas | Santiago (22-10) · vigente |
-| D-030 | 22-10-2026 | Reglas de entrada y reputación: para entrar bastan identidad verificada y al menos una competencia confirmada; solo califica quien contrató por la Red; se califica el trabajo, no a la persona; el trabajador puede responder; nadie es expulsado automáticamente por una calificación baja; los postulantes se muestran por orden de llegada, con la etiqueta "Nuevo en la Red"; la certificación suma una insignia y los empleos quedan abiertos a todos, con filtro "solo certificados" | A diferencia de las apps de reparto, aquí elige quien publica: sin estas reglas, los nuevos no conseguirían su primer trabajo y la reputación podría ser injusta o falsa (R20, R21) | Ordenar por estrellas; permitir calificar sin un trabajo hecho en la Red; expulsión automática | Claude (propuesta), confirmada por Santiago (22-10) · vigente |
+| D-030 | 22-10-2026 | Reglas de entrada y reputación: para entrar bastan identidad verificada y al menos una competencia confirmada; solo califica quien contrató por la Red; se califica el trabajo, no a la persona; el trabajador puede responder; nadie es expulsado automáticamente por una calificación baja; los postulantes se muestran por orden de llegada, con la etiqueta "Nuevo en la Red"; la certificación suma una insignia y los empleos quedan abiertos a todos, con filtro "solo certificados" | A diferencia de las apps de reparto, aquí elige quien publica: sin estas reglas, los nuevos no conseguirían su primer trabajo y la reputación podría ser injusta o falsa (R20, R21) | Ordenar por estrellas; permitir calificar sin un trabajo hecho en la Red; expulsión automática | Claude (propuesta), confirmada por Santiago (22-10) · vigente. La exigencia de identidad verificada para entrar fue **reemplazada por D-034** (22-10) |
 | D-031 | 22-10-2026 | Los ejemplos de oportunidades son empresas que buscan personal (por ejemplo, una empresa de confecciones que necesita costureras) y vecinos que necesitan un servicio en su casa (albañilería, carpintería, reparar un celular). Se retira el ejemplo del colegio que encarga uniformes | Reflejan mejor los dos tipos de oportunidad (empleo y servicio) y evitan un caso de producción y venta de bienes que la auditoría de Codex (AP-02) señaló como ambiguo en lo tributario | Colegio que encarga uniformes como ejemplo central | Santiago (22-10) · vigente |
 | D-032 | 22-10-2026 | Regla del RUC: obligatorio para prestar servicios a empresas e instituciones; recomendado para servicios a personas; no se pide para postular a un empleo en planilla | Quien solo trabaja como dependiente no debe inscribirse en el RUC, salvo excepciones puntuales [C-37]. Exigirlo según quién publica habría excluido a quienes postulan a un empleo (hallazgo AP-01 de la auditoría de Codex) | RUC obligatorio para todo pedido de empresas e instituciones (regla anterior de D-022) | Santiago, sobre propuesta de Claude (22-10) · vigente |
+| D-033 | 22-10-2026 | Qué ve quien publica, según el momento: al postular, foto, nombre completo, zonas donde el trabajador busca trabajo, nivel de identidad, competencias y reputación, sin DNI; cuando lo contrata y el trabajador confirma que va, además sus datos de contacto y su número de DNI, solo hasta que termina el trabajo; al llegar, quien contrata revisa el DNI físico y confirma en la app que es la persona del perfil; si es un empleo, la empresa pide el DNI directamente. Nunca se muestran la dirección ni la fecha de nacimiento | Quien contrata necesita saber a quién recibe, pero el DNI a la vista de todos los que reciben una postulación facilitaría la suplantación y la recolección de datos (R24). La ley pide que los datos sean adecuados, relevantes y no excesivos para su finalidad [C-41]. Como contratar en la app es solo un clic (D-027), el DNI aparece cuando los dos aceptaron, con aviso previo al trabajador y solo para un cliente que también registró su DNI | DNI visible en el perfil; mostrar solo los últimos 3 dígitos del DNI; mostrar dónde vive el trabajador | Santiago (nombre completo, zonas donde busca trabajo, DNI solo al contratar y revisión al llegar) y Claude (sin DNI antes de contratar y las salvaguardas), 22-10 · vigente |
+| D-034 | 22-10-2026 | Identidad por niveles de respaldo, sin bloquear la entrada: **DNI registrado** (foto del DNI; la IA lee el nombre y el número, y el nombre del perfil sale del DNI), **rostro verificado** (una IA compara una selfie con la foto del DNI; si no coincide, la persona se queda en el nivel anterior) y **confirmado en persona** (al calificar, cada cliente confirma que quien llegó era la persona del perfil; si dice que no, se reporta y lo revisa una persona). Para entrar a la Red basta el primer nivel; quien publica ve el nivel y puede pedir uno mínimo. Consentimiento por escrito antes de la selfie y fotos borradas después de verificar. En la versión real, el rostro se compara con RENIEC | Muchas fotos del DNI tienen años, y desde los 60 el DNI no caduca [C-42]: exigir que el rostro coincida habría dejado fuera a muchas personas. Los datos biométricos son sensibles y su consentimiento debe darse por escrito [C-41]. El servicio de RENIEC requiere convenio y se paga por consulta [C-40], así que no se puede usar en el concurso. La exigencia de identidad verificada de D-030 se reemplaza por el primer nivel | Selfie contra la foto del DNI como filtro obligatorio; videollamada con una persona cuando el rostro no coincide (Santiago la descartó: "una traba gigante"); solo RENIEC; verificación simulada | Claude (niveles) y Santiago (revisión del DNI al llegar), confirmada por Santiago (22-10) · vigente. Que el trabajador también confirme a quien lo recibió es propuesta de Claude · **por confirmar** |
 
 ---
 
 ## 18. Tabla de control de cifras
 
-Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C-39 (**22-10-2026**). Fuentes:
+Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C-43 (**22-10-2026**). Fuentes:
 - **INEI-EPEN:** INEI, *Comportamiento de los indicadores del mercado laboral a nivel nacional y en 27 ciudades, enero-diciembre 2025* (informe técnico, febrero 2026). <https://m.inei.gob.pe/media/MenuRecursivo/boletines/01-informe-tecnico-empleo-nacional.pdf>
 - **MTPE-EDO:** MTPE-DISEL, *Demanda ocupacional en Perú* (EDO al 2026, 26-01-2026). <https://cdn.www.gob.pe/uploads/document/file/9787299/7490464-peru_informe-edo-al-2026-26-01-2026.pdf>
 - **MTPE-CERT:** MTPE, nota de prensa del 02-04-2023. <https://www.gob.pe/institucion/mtpe/noticias/737109-mtpe-cerca-de-60-mil-personas-certificaron-formalmente-sus-competencias-laborales-en-el-pais>
@@ -694,6 +735,10 @@ Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C
 - **SUNAT-RUC:** SUNAT, Reglamento de la Ley del RUC (Resolución de Superintendencia N.° 210-2004/SUNAT), texto consolidado con modificaciones hasta 2024. <https://www.sunat.gob.pe/legislacion/superin/2004/210-2004.pdf>
 - **MTPE-CCL:** MTPE, portal "Certificación de Competencias Laborales", página "¿Qué es?" (sin fecha visible). <https://mtpe.trabajo.gob.pe/certificatuscompetencias/que-es/>
 - **IMPULSA-CCL:** gob.pe, servicio "Solicitar la certificación de competencias laborales" del programa Impulsa Perú (último cambio: 16-01-2022). <https://www.gob.pe/10203-solicitar-la-certificacion-de-competencias-laborales>
+- **RENIEC-FACIAL:** gob.pe, servicio "Solicitar acceso al servicio de verificación de identidad de personas en Reniec", opción "Utilizar web service biométrico facial" (último cambio: 24-09-2021). <https://www.gob.pe/13551-solicitar-acceso-al-servicio-de-verificacion-de-identidad-de-personas-en-reniec-utilizar-web-service-biometrico-facial>
+- **LEY-29733:** Ley N.° 29733, Ley de Protección de Datos Personales, texto con concordancias publicado por el MINSA. <https://www.minsa.gob.pe/Recursos/OGTI/SINADEF/Ley-29733.pdf>
+- **RENIEC-60:** RENIEC, nota del 26-08-2026 sobre los DNI que no caducan. <https://identidad.reniec.gob.pe/b/mas-de-5-3-millones-de-ciudadanos-de-60-anos-a-mas-cuentan-con-dni-que-no-caduca>
+- **QVAC-DOCS:** Tether, documentación de QVAC (SDK v0.22), índice para agentes. <https://docs.qvac.tether.io/llms.txt>
 
 | ID | Cifra | Valor | Fuente | Ubicación en la fuente |
 |---|---|---|---|---|
@@ -737,6 +782,10 @@ Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C
 | C-37 | Las personas naturales que perciben exclusivamente rentas de quinta categoría (trabajo dependiente) no deben inscribirse en el RUC, salvo excepciones puntuales | (cualitativo) | SUNAT-RUC | Artículo 3, encabezado (modificado en 2024) e inciso a) (vigente desde el 1.6.2017). Excepciones: tener otro motivo de inscripción del artículo 2, o ser extranjero domiciliado en los casos que el inciso señala |
 | C-38 | Requisitos para certificarse: ser mayor de edad (18 años a más) y tener más de 6 meses de experiencia laboral en un estándar aprobado por el MTPE, acreditada con contratos, constancias y/o declaración jurada. Luego, la persona pasa por un proceso de evaluación | (cualitativo) | MTPE-CCL | Párrafo que empieza "Quienes accedan a este proceso deben cumplir los siguientes requisitos" y párrafo "Este procedimiento consiste en…". La página no indica costo, duración ni vigencia del certificado |
 | C-39 | El servicio gratuito de certificación del programa Impulsa Perú figura como "inhabilitado desde el 1 de enero de 2021" | (cualitativo) | IMPULSA-CCL | Aviso bajo el título. La página, con último cambio del 16-01-2022, pedía DNI, 18 años a más, estar desempleado, subempleado o en riesgo de perder el empleo, estudios hasta superior incompleta y experiencia en el perfil |
+| C-40 | Servicio de RENIEC para instituciones o empresas que necesitan saber si la imagen de un rostro corresponde al titular de un DNI: requiere un convenio de suministro de información; el programa pide el DNI, captura el rostro y responde si corresponde o no | S/ 0,70 por consulta | RENIEC-FACIAL | Secciones "Utilizar web service biométrico facial", "Requisitos" y "Antes de iniciar, debes saber". La página tiene como último cambio el 24-09-2021 |
+| C-41 | Ley 29733: los datos biométricos que por sí mismos identifican al titular son datos sensibles; el consentimiento para tratar datos sensibles debe darse por escrito; todo tratamiento debe ser adecuado, relevante y no excesivo a su finalidad | (cualitativo) | LEY-29733 | Artículo 2, numeral 5; artículo 13, numeral 13.6; artículo 7 |
+| C-42 | Quienes tienen 60 años o más cuentan con un DNI sin fecha de caducidad y no necesitan renovarlo solo por su antigüedad | (cualitativo) | RENIEC-60 | Párrafo que empieza "De acuerdo con la Ley N.° 30490" |
+| C-43 | Componentes de IA de QVAC: LLM con soporte de imágenes, embeddings, voz a texto (Parakeet y Whisper), traducción, texto a voz y generación de imágenes y de música. No incluye reconocimiento facial ni un componente específico para leer documentos | (cualitativo) | QVAC-DOCS | Sección "Ecosystem / Addons" del índice |
 
 ---
 
@@ -811,3 +860,4 @@ Este registro únicamente documenta la revisión solicitada. No modifica las dec
 | 0.12 | 22-10-2026 | Regla del RUC ajustada por Santiago (D-032, que reemplaza la regla de obligatoriedad de D-022): obligatorio para servicios a empresas e instituciones, recomendado para servicios a personas y no se pide para empleos en planilla. Atiende el hallazgo AP-01 de la auditoría de Codex. Nueva fuente C-37 (Reglamento del RUC). Se actualizan las secciones 1, 4.3, 5.1, 6.1, 6.3, 7.2, 8.2 y 15, y el README | Santiago Calderón (con Claude) |
 | 0.13 | 22-10-2026 | Revisión de vigencia del plan pedida por Santiago. Se alinean con D-032 las secciones 1, 6.1, 6.2 y 8.1; la arquitectura (sección 10) y D-025 dejan de citar los niveles de acceso de D-021; el resumen suma lo hecho entre v0.6 y v0.12; la nota de la sección 6 y R19 reconocen la auditoría del plan v0.7, y la sección 19.4 suma el seguimiento de sus hallazgos. Datos oficiales sobre la certificación en la sección 3.2 (C-38 y C-39), nueva pregunta 14 y nueva tarea en la Fase 1. En el README, la prueba técnica remite a la sección 12 y la estructura incluye `docs/` | Santiago Calderón (con Claude) |
 | 0.14 | 22-10-2026 | Hoja de una página (versión 4): se agrega "Cómo funciona, paso a paso", el recorrido del trabajador en 7 pasos para presentarlo al equipo en el Open Day. El paso de la certificación se marca como fuera de la app, con los requisitos del Ministerio (C-38). En la versión 3 (22-10), la frase de formalidad de la hoja ya se había alineado con D-032 | Santiago Calderón (con Claude) |
+| 0.15 | 22-10-2026 | Identidad y datos visibles, decididos por Santiago con Claude. Qué ve quien publica según el momento, con el DNI solo cuando ya contrató y revisado al llegar (D-033). Identidad por niveles de respaldo (DNI registrado, rostro verificado y confirmado en persona) que no bloquea la entrada a la Red (D-034, que reemplaza la exigencia de identidad verificada de D-030). Nuevas fuentes C-40 a C-43 (RENIEC, Ley 29733 y QVAC), riesgos R23 a R25 y pregunta 15; cambia la pregunta 11. Se actualizan las secciones 1, 5.1, 6.2, 6.3, 6.4, 7.1, 7.3, 8.1, 8.2, 8.4, 10, 11, 12.2, 13, 15, 16 y 17, y la hoja de una página (versión 5) | Santiago Calderón (con Claude) |
