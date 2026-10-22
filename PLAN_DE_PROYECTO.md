@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.8 |
+| Versión | 0.9 |
 | Última actualización | 22-10-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 0: preparación** (antes del Open Day del 23-10) |
@@ -536,7 +536,7 @@ La calidad de la voz a texto se mide con la **tasa de error por palabra (WER)**:
 - [ ] Curar de 3 a 5 primeros pasos verificables (cursos CAPACITA-T y centros autorizados) para los oficios de Rosa y Jhon
 - [ ] Pitch de 1 minuto de la idea para presentarla al equipo en el Open Day, con la historia de la sección 7.3
 - [ ] Confirmar las decisiones marcadas "por confirmar" (sección 17)
-- [ ] Auditoría de la versión vigente, que incluye la Red de oportunidades (sección 19.3)
+- [x] Auditoría del plan vigente v0.7, incluida la Red de oportunidades y la formalización (22-10). [Informe y acciones propuestas](docs/auditoria/12_AUDITORIA_PLAN_PROYECTO.md); registro en sección 19.4. No implica implementación ni adopción automática de recomendaciones.
 
 ### Fase 1: Open Day (vie 23-10)
 - [ ] Escuchar los insights del MTPE y anotarlos en este plan (sección 16)
@@ -602,7 +602,7 @@ Equipo de 5, asignado en el Open Day. Roles propuestos (se ajustan con el equipo
 | R16 | Temor al RUC y a los impuestos (hipótesis) | Media / medio | Explicación simple y paso a paso; obligatorio solo para pedidos de empresas e instituciones; validarlo con trabajadores |
 | R17 | La Red duplica el alcance del prototipo para 4 días | Alta / alto | Parte 2 con datos simulados y rotulados; lo que se construye se decide con el equipo (D-019, R11) |
 | R18 | Responsabilidad legal de la plataforma si un servicio sale mal | Media / alto | La app conecta y no emplea; términos claros; consultarlo con mentores (sección 16, pregunta 13) |
-| R19 | La auditoría del 20-10 no evaluó la Red de oportunidades | Alta / medio | Nueva auditoría de la versión vigente antes del desarrollo (sección 19.3) |
+| R19 | La auditoría del 20-10 no evaluó la Red de oportunidades | Revisión realizada el 22-10 / medio | Auditoría del plan v0.7 completada (sección 19.4). Los hallazgos de reglas, reputación y operación siguen pendientes de decisión y resolución; la revisión no acredita un piloto seguro |
 | R20 | Los nuevos no consiguen su primer trabajo porque quien publica elige siempre a los de más estrellas | Alta / alto | Postulantes por orden de llegada, etiqueta "Nuevo en la Red" y referencias externas visibles (D-030) |
 | R21 | Reseñas falsas, calificaciones infladas o comentarios injustos | Media / medio | Solo califica quien contrató por la Red, el trabajador puede responder y hay revisión humana antes de cualquier sanción (D-030) |
 | R22 | Que Santiago no esté entre los 60 admitidos (se inscribió el último día) | Media / alto | Consultar a Innova Ulima, preguntar por lista de espera y asistir al Open Day; plan B: Ideathon RAEE-CICLA (cierra el 29-10) o la siguiente Innovathon, reutilizando este plan |
@@ -761,10 +761,18 @@ Santiago revisó la auditoría con Claude y decidió pasar al plan **las mejoras
 | Posponer los datos agregados para el MTPE | 08 | ↔️ Matizada: no se construyen, pero se mencionan en el pitch como potencial futuro (sección 8.1) |
 | Exigencias de producto real (accesibilidad WCAG, Ley 29733, integración continua, SBOM, mediciones repetidas) | 04, 05, 09 | ↔️ Matizada: son correctas para un producto; en el concurso se muestran como ruta a producción, sin construirlas (R11) |
 
-### 19.3 Lo que falta auditar
+### 19.3 Alcance adicional identificado para auditar
 
-- La **Red de oportunidades** (Parte 2), sus reglas (D-020 a D-030) y la formalización no existían cuando se hizo la auditoría del 20-10. Conviene auditar la versión vigente antes del desarrollo (R19).
-- Puntos que esa auditoría debería mirar: el arranque en frío de la Red, el sistema de reputación (D-029, D-030), la seguridad en servicios a domicilio, los sesgos al elegir y al calificar, la responsabilidad legal de la plataforma, la privacidad de quienes publican y de quienes postulan, y el encaje con lo que espera el MTPE.
+- La **Red de oportunidades** (Parte 2), sus reglas (D-020 a D-030) y la formalización no existían cuando se hizo la auditoría del 20-10. Se solicitó revisar la versión vigente antes del desarrollo (R19); esa revisión del plan se completó el 22-10 (sección 19.4).
+- El alcance adicional incluye el arranque en frío de la Red, el sistema de reputación (D-029, D-030), la seguridad en servicios a domicilio, los sesgos al elegir o calificar, la responsabilidad de la plataforma, la privacidad de quienes publican y postulan, y el encaje con el reto. La implementación futura seguirá necesitando sus propias pruebas.
+
+### 19.4 Auditoría del plan v0.7 (22-10-2026)
+
+Informe: [Auditoría del Plan de Proyecto](docs/auditoria/12_AUDITORIA_PLAN_PROYECTO.md). Corte auditado: `3375c46825a77a4bbd4ee04dcd12b19892c3a61b`. La revisión comenzó con v0.5 e incorporó los cambios concurrentes de v0.6/v0.7: no se reportan como vigentes las restricciones de referencias/certificación que D-029/D-030 ya reemplazaron.
+
+El dictamen recomienda mantener las dos partes aprobadas y precisar reglas de formalización, elegibilidad, reputación e historial, junto con una entrega y comprobaciones mínimas para el concurso. Los hallazgos AP-01 a AP-12 separan hechos, riesgos y recomendaciones con acciones y criterios de aceptación. Distinguen un prototipo simulado de un piloto con contratación o datos reales.
+
+Este registro únicamente documenta la revisión solicitada. No modifica las decisiones de producto D-020/D-029/D-030, no confirma las propuestas pendientes ni autoriza implementación. No hubo cambios de código fuente, inferencia nueva, contratación real o contacto con terceros. Las recomendaciones deben revisarse con Santiago o el equipo según D-019 y las reglas del documento.
 
 ---
 
@@ -779,4 +787,5 @@ Santiago revisó la auditoría con Claude y decidió pasar al plan **las mejoras
 | 0.5 | 22-10-2026 | **Nuevo concepto y reestructuración.** La app pasa a tener dos partes, Mi pasaporte y Red de oportunidades (D-020), con acceso por niveles, formalización por dos lados, dos tipos de oportunidades, quién publica, elección sin IA, calificaciones que vuelven al pasaporte, sin pagos en la app y el mismo traductor para los pedidos (D-021 a D-028; varias por confirmar). El documento se reorganiza en cuatro partes con índice: las secciones se renumeran, las referencias internas se actualizan y los IDs no cambian. El registro de decisiones suma la columna "Quién y estado". Nuevas fuentes C-34 a C-36 (INEI y SUNAT), riesgos R12 a R19 y preguntas 9 a 13 | Santiago Calderón (con Claude) |
 | 0.6 | 22-10-2026 | Modelo de reputación de la Red: idea de Santiago de acumular trabajos, calificaciones y comentarios, como en las apps de reparto, con referencias opcionales (D-029, que reemplaza D-021). Reglas de entrada y reputación propuestas por Claude, por confirmar (D-030). Se actualizan las secciones 1, 5.1, 6.2, 6.3, 7.1, 7.3, 8.1 y 19.3; nuevos riesgos R20 y R21 | Santiago Calderón (con Claude) |
 | 0.7 | 22-10-2026 | Santiago confirma las reglas de entrada y reputación: D-030 pasa a vigente. Se actualizan las secciones 1, 5.1 y 7.1 | Santiago Calderón (con Claude) |
-| 0.8 | 22-10-2026 | Estado de la inscripción: el registro llegó (confirmación de Zoho del 20-10), pero no se encontró el anuncio de confirmados del 21-10. Se corrige el cronograma: las bases no indican por qué medio se anuncia (antes decía "Correo", sin fuente). Nuevo riesgo R22 | Santiago Calderón (con Claude) |
+| 0.8 | 22-10-2026 | Registro documental de la auditoría del plan v0.7 y la Red de oportunidades: informe `12_AUDITORIA_PLAN_PROYECTO.md`, sección 19.4, tarea de auditoría cerrada y R19 actualizado. Se preservan las decisiones aprobadas; hallazgos y recomendaciones pendientes de revisión, sin cambios de código ni adopción automática | Codex, por encargo de Santiago Calderón |
+| 0.9 | 22-10-2026 | Estado de la inscripción: el registro llegó (confirmación de Zoho del 20-10), pero no se encontró el anuncio de confirmados del 21-10. Se corrige el cronograma: las bases no indican por qué medio se anuncia (antes decía "Correo", sin fuente). Nuevo riesgo R22. *Este cambio se subió primero como v0.8 (commit 86fcc06) y, por error de Claude, sobrescribió el registro de la auditoría de Codex (v0.8), que se restauró sin cambios a partir del historial de la sesión de Codex* | Santiago Calderón (con Claude) |
