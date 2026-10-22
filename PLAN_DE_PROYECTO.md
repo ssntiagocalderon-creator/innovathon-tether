@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.9 |
+| Versión | 0.10 |
 | Última actualización | 22-10-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 0: preparación** (antes del Open Day del 23-10) |
@@ -534,7 +534,7 @@ La calidad de la voz a texto se mide con la **tasa de error por palabra (WER)**:
 - [ ] Casos de personas ficticias con datos reales (Rosa, Jhon y al menos uno rural/agrícola)
 - [ ] Demanda ocupacional del territorio de la demo (informe EDO 2026 regional)
 - [ ] Curar de 3 a 5 primeros pasos verificables (cursos CAPACITA-T y centros autorizados) para los oficios de Rosa y Jhon
-- [ ] Pitch de 1 minuto de la idea para presentarla al equipo en el Open Day, con la historia de la sección 7.3
+- [x] Pitch de 1 minuto para presentar la idea al equipo en el Open Day (22-10): [guion](docs/pitch/pitch_open_day.md) y hoja de una página para el celular (página privada en claude.ai; el enlace está en el guion)
 - [ ] Confirmar las decisiones marcadas "por confirmar" (sección 17)
 - [x] Auditoría del plan vigente v0.7, incluida la Red de oportunidades y la formalización (22-10). [Informe y acciones propuestas](docs/auditoria/12_AUDITORIA_PLAN_PROYECTO.md); registro en sección 19.4. No implica implementación ni adopción automática de recomendaciones.
 
@@ -789,3 +789,4 @@ Este registro únicamente documenta la revisión solicitada. No modifica las dec
 | 0.7 | 22-10-2026 | Santiago confirma las reglas de entrada y reputación: D-030 pasa a vigente. Se actualizan las secciones 1, 5.1 y 7.1 | Santiago Calderón (con Claude) |
 | 0.8 | 22-10-2026 | Registro documental de la auditoría del plan v0.7 y la Red de oportunidades: informe `12_AUDITORIA_PLAN_PROYECTO.md`, sección 19.4, tarea de auditoría cerrada y R19 actualizado. Se preservan las decisiones aprobadas; hallazgos y recomendaciones pendientes de revisión, sin cambios de código ni adopción automática | Codex, por encargo de Santiago Calderón |
 | 0.9 | 22-10-2026 | Estado de la inscripción: el registro llegó (confirmación de Zoho del 20-10), pero no se encontró el anuncio de confirmados del 21-10. Se corrige el cronograma: las bases no indican por qué medio se anuncia (antes decía "Correo", sin fuente). Nuevo riesgo R22. *Este cambio se subió primero como v0.8 (commit 86fcc06) y, por error de Claude, sobrescribió el registro de la auditoría de Codex (v0.8), que se restauró sin cambios a partir del historial de la sesión de Codex* | Santiago Calderón (con Claude) |
+| 0.10 | 22-10-2026 | Pitch de 1 minuto para el Open Day: guion en `docs/pitch/pitch_open_day.md` y hoja de una página para el celular. Tarea de la Fase 0 cerrada | Santiago Calderón (con Claude) |
