@@ -35,6 +35,9 @@ datos/
   fuentes/       documentos oficiales descargados tal cual (no editar)
   procesados/    datos limpios generados por los scripts
   scripts/       conversión de fuentes a datos procesados (solo librería estándar de Python)
+docs/
+  auditoria/     auditorías de Codex (20-10 y 22-10)
+  pitch/         guion del pitch de 1 minuto para el Open Day
 spike-qvac/      prueba técnica DESECHABLE de QVAC (no es el producto)
 ```
 
@@ -64,6 +67,6 @@ node competencias.mjs audio/rosa.wav                    # v1: la IA juzga todos 
 node competencias_v2.mjs audio/jhon.wav                 # v2: sí/no por cada par actividad-estándar
 ```
 
-Resultados y conclusiones en la sección 7 del Plan de Proyecto.
+Resultados y conclusiones en la sección 12 del Plan de Proyecto.
 
 Los audios `audio/*.wav` son **personas ficticias** generadas con la voz sintética de macOS a partir de `audio/*.txt`.

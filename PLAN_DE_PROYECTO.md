@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.12 |
+| Versión | 0.13 |
 | Última actualización | 22-10-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 0: preparación** (antes del Open Day del 23-10) |
@@ -71,7 +71,7 @@ Reglas para mantenerlo:
 1. **Mi pasaporte, para el trabajador.** Cuenta lo que sabe hacer, por voz o por escrito; la IA le propone competencias oficiales y él las confirma o corrige. Arma un pasaporte con niveles de respaldo y recibe un primer paso verificable hacia la certificación oficial.
 2. **Red de oportunidades, para quien necesita un servicio o personal.** Personas, empresas e instituciones publican lo que necesitan; la app avisa a los trabajadores que califican; los interesados postulan, y quien publica elige a una o varias personas mirando sus pasaportes y opiniones. Al terminar, el trabajo se califica, y esa calificación vuelve al pasaporte como referencia: con cada trabajo, el trabajador acumula reputación (trabajos hechos, calificaciones y comentarios), como los repartidores en las apps.
 
-**La idea central:** *el trabajo que haces hoy se convierte en la prueba que te faltaba.* Cada trabajo conseguido en la Red suma una referencia; las referencias respaldan la certificación, y la certificación abre mejores oportunidades. En el camino, la app ayuda a formalizarse por dos lados: competencias certificadas por el MTPE y trabajo registrado ante SUNAT [C-34] [C-35] [C-36]. Así responde a lo que piden las bases: avanzar *"sin empezar de cero ni dejar de generar ingresos mientras lo logra"*.
+**La idea central:** *el trabajo que haces hoy se convierte en la prueba que te faltaba.* Cada trabajo conseguido en la Red suma una referencia; las referencias respaldan la certificación, y la certificación abre mejores oportunidades. En el camino, la app ayuda a formalizarse por dos lados: competencias certificadas por el MTPE y trabajo registrado, con RUC si trabaja por su cuenta o en planilla si lo contratan [C-34] [C-35] [C-36] (D-032). Así responde a lo que piden las bases: avanzar *"sin empezar de cero ni dejar de generar ingresos mientras lo logra"*.
 
 En el concurso es un prototipo, no un servicio oficial.
 
@@ -81,6 +81,9 @@ En el concurso es un prototipo, no un servicio oficial.
 - Prueba técnica de QVAC. La voz a texto en español funciona: Parakeet tuvo 4,3 % y 5,1 % de error por palabra en audio sintético [C-26]. Relacionar el relato con competencias oficiales no es confiable con un modelo de 4B. Con 8B no se vieron aprobaciones absurdas en 2 casos, pero sin un set de prueba con respuestas correctas es solo una hipótesis (D-010).
 - Auditoría integral hecha por Codex (`docs/auditoria/`) y revisada en la v0.4: se adoptaron sus mejoras a la idea y sus correcciones de rigor (sección 19.2).
 - Concepto de dos partes y reorganización de este plan (v0.5).
+- Reputación que se gana trabajando y reglas de entrada a la Red (v0.6 y v0.7), ejemplos de pedidos (v0.11) y regla del RUC (v0.12).
+- Segunda auditoría de Codex, sobre el plan v0.7 (sección 19.4).
+- Pitch de 1 minuto y hoja de una página para el Open Day (v0.10).
 
 **Lo que falta decidir.** Varias reglas de la Red están marcadas **por confirmar** en el registro de decisiones (sección 17): D-024, D-027 y D-028, la calificación de ida y vuelta en D-026 y la conexión con Empleos Perú en D-023.
 
@@ -149,6 +152,7 @@ Requisitos que piden las bases:
 ### 3.2 La brecha de reconocimiento
 
 - El MTPE ya certifica competencias laborales. Según el Ministerio, la evaluación se hace **principalmente en el propio puesto de trabajo** [C-11b], y hay más de **400 centros de certificación autorizados** [C-33].
+- **Qué pide hoy la certificación:** ser mayor de edad y tener más de 6 meses de experiencia en un estándar aprobado por el MTPE, acreditada con contratos, constancias o una declaración jurada; con eso, la persona pasa por una evaluación [C-38]. Las páginas del MTPE no indican costo ni duración (sección 16, pregunta 9), y el servicio gratuito que daba el programa Impulsa Perú figura como inhabilitado desde 2021 [C-39].
 - Pero llega a poca gente. Entre 2010 y abril de 2023 se certificaron **59 415 personas** [C-11]: menos de 1 por cada 200 trabajadores informales de hoy [C-13]. Es una comparación de orden de magnitud, porque las cifras son de años distintos. En los seis meses previos a mayo de 2026 se certificaron más de **4500** [C-31].
 - Cuando llega, funciona: según el MTPE, el **63 %** de esas personas se insertó en el sector formal el mismo mes de su acreditación [C-32]. Es un dato declarado por el Ministerio; la nota no publica la metodología.
 - El catálogo tiene **434 estándares vigentes** en 185 perfiles ocupacionales, concentrados en manufactura y construcción [C-12]. **Hay oficios informales comunes que no aparecen:** ninguno de los 449 estándares menciona celulares ni electrónica en su texto [C-24]. Es un indicio y no una prueba exhaustiva: una búsqueda de palabras no garantiza que no exista un estándar equivalente con otro nombre.
@@ -250,7 +254,7 @@ No es una escala automática: subir una foto o recibir una referencia no convier
 
 ## 6. Parte 2: Red de oportunidades
 
-> Las reglas de esta parte son nuevas (v0.5). Varias están **por confirmar** (sección 17) y la auditoría del 20-10 no las evaluó (sección 19.3).
+> Las reglas de esta parte son nuevas (v0.5). Varias están **por confirmar** (sección 17). La auditoría del 20-10 no las evaluó (sección 19.3); la del plan v0.7 sí, y sus hallazgos se siguen en la sección 19.4.
 
 ### 6.1 Quién publica y qué se publica
 
@@ -260,7 +264,7 @@ No es una escala automática: subir una foto o recibir una referencia no convier
 
 | Tipo | Ejemplo | Relación entre las partes | Cómo se formaliza |
 |---|---|---|---|
-| **Servicio puntual** (tipo freelance) | "Necesito un carpintero para arreglar la puerta de mi casa" | El trabajador presta el servicio por su cuenta | Recibo por honorarios electrónico [C-36] |
+| **Servicio puntual** (tipo freelance) | "Necesito un carpintero para arreglar la puerta de mi casa" | El trabajador presta el servicio por su cuenta | RUC y recibo por honorarios electrónico [C-36]: obligatorio si el servicio es para una empresa o institución, recomendado si es para una persona (D-032) |
 | **Empleo** | "Empresa de confecciones busca costureras con experiencia" | La empresa contrata al trabajador | En planilla, con seguridad social [C-34]; no se pide RUC [C-37]; se conecta con Empleos Perú |
 
 ### 6.2 Flujo
@@ -269,7 +273,7 @@ No es una escala automática: subir una foto o recibir una referencia no convier
 2. **Avisar.** La app avisa a los trabajadores que califican, según reglas visibles (sección 6.3). Ninguna IA elige ni ordena a las personas (D-025).
 3. **Postular.** Cada trabajador decide si postula. Recién entonces quien publica puede ver su pasaporte, con lo que el trabajador eligió mostrar (D-014).
 4. **Elegir.** Quien publica compara a los postulantes: sus competencias con el nivel de respaldo de cada una, su reputación en la Red (trabajos hechos, calificación y comentarios) y la zona. Puede filtrar "solo certificados" y elige a una o varias personas (sección 7.1).
-5. **Trabajar y pagar.** Las partes se coordinan. En la primera versión, el pago se hace fuera de la app (D-027): si es un servicio, el trabajador emite su recibo por honorarios; si es un empleo, la empresa lo pone en planilla.
+5. **Trabajar y pagar.** Las partes se coordinan. En la primera versión, el pago se hace fuera de la app (D-027): si es un servicio, el trabajador emite su recibo por honorarios cuando tiene RUC, que es obligatorio con empresas e instituciones (D-032); si es un empleo, la empresa lo pone en planilla.
 6. **Calificar.** Al terminar, quien publicó califica el trabajo: cumplimiento, calidad, puntualidad y trato. Se propone que el trabajador también califique a quien lo contrató: pago a tiempo y trato (D-026).
 7. **Volver al pasaporte.** La calificación entra al pasaporte del trabajador como **referencia de un trabajo real hecho en la Red**, con su fecha. Cuando suma referencias, la app le sugiere certificarse (Parte 1, paso 6).
 
@@ -360,7 +364,7 @@ Costura de prendas · Corte de piezas
 
 - **El pasaporte sirve para algo hoy.** La Red convierte el perfil en trabajo, y cada trabajo en una referencia (D-020, D-026).
 - **Reputación que se gana trabajando,** como en las apps de reparto, pero con un camino hacia la certificación y la formalidad (D-029).
-- **Formalidad por dos lados.** Competencias certificadas por el MTPE y trabajo registrado ante SUNAT (D-022).
+- **Formalidad por dos lados.** Competencias certificadas por el MTPE y trabajo registrado: con RUC si trabaja por su cuenta, en planilla si lo contratan (D-022, D-032).
 - **El mismo traductor para los dos lados.** El trabajador y quien publica hablan con sus palabras; la IA lo traduce a competencias oficiales y las personas confirman (D-028).
 - **Voz o texto, sin formularios largos.** Pensada para quien no escribe mucho ni conoce términos técnicos (D-013).
 - **La persona corrige a la IA.** Ve de dónde sale cada propuesta y, si la corrige, todo lo que dependía de ella se ajusta solo (D-012).
@@ -441,7 +445,7 @@ Son ideas, no decisiones. Las cuatro primeras vienen de la auditoría (`docs/aud
    ├─ Voz a texto: Parakeet TDT 0.6B v3
    ├─ Relato o pedido → actividades → competencias propuestas: Qwen3 (4B o mayor)
    ├─ Búsqueda por significado: EmbeddingGemma 300M + base vectorial local de QVAC
-   └─ Reglas sin IA: cercanía a perfiles, filtros del primer paso, niveles de acceso y a quién avisar
+   └─ Reglas sin IA: cercanía a perfiles, filtros del primer paso, entrada a la Red y a quién avisar
         │
         ▼
 [Datos oficiales]  Estándares MTPE · Demanda ocupacional (EDO) · CAPACITA-T · Centros de certificación
@@ -545,7 +549,7 @@ La calidad de la voz a texto se mide con la **tasa de error por palabra (WER)**:
 - [ ] Hacer las preguntas abiertas (sección 16)
 - [ ] Presentar la idea al equipo y decidir juntos (registrar como decisión)
 - [ ] Presentar al equipo las dos partes de la app y las decisiones por confirmar (sección 17)
-- [ ] Revisar con el equipo las recomendaciones pendientes de la auditoría (sección 19.2) y registrar cuáles se adoptan
+- [ ] Revisar con el equipo las recomendaciones pendientes de la auditoría (sección 19.2) y los hallazgos AP-02 a AP-12 de la auditoría del plan (sección 19.4), y registrar cuáles se adoptan
 - [ ] Repartir roles (sección 14) e invitar al equipo al repositorio
 
 ### Fase 2: Workshops (sáb 24-10)
@@ -604,7 +608,7 @@ Equipo de 5, asignado en el Open Day. Roles propuestos (se ajustan con el equipo
 | R16 | Temor al RUC y a los impuestos (hipótesis) | Media / medio | Explicación simple y paso a paso; obligatorio solo para servicios a empresas e instituciones, nunca para empleos (D-032); validarlo con trabajadores |
 | R17 | La Red duplica el alcance del prototipo para 4 días | Alta / alto | Parte 2 con datos simulados y rotulados; lo que se construye se decide con el equipo (D-019, R11) |
 | R18 | Responsabilidad legal de la plataforma si un servicio sale mal | Media / alto | La app conecta y no emplea; términos claros; consultarlo con mentores (sección 16, pregunta 13) |
-| R19 | La auditoría del 20-10 no evaluó la Red de oportunidades | Revisión realizada el 22-10 / medio | Auditoría del plan v0.7 completada (sección 19.4). Los hallazgos de reglas, reputación y operación siguen pendientes de decisión y resolución; la revisión no acredita un piloto seguro |
+| R19 | La auditoría del 20-10 no evaluó la Red de oportunidades | Revisión realizada el 22-10 / medio | Auditoría del plan v0.7 completada (sección 19.4). AP-01 ya se atendió (D-032); los demás hallazgos de reglas, reputación y operación siguen pendientes de decisión y resolución; la revisión no acredita un piloto seguro |
 | R20 | Los nuevos no consiguen su primer trabajo porque quien publica elige siempre a los de más estrellas | Alta / alto | Postulantes por orden de llegada, etiqueta "Nuevo en la Red" y referencias externas visibles (D-030) |
 | R21 | Reseñas falsas, calificaciones infladas o comentarios injustos | Media / medio | Solo califica quien contrató por la Red, el trabajador puede responder y hay revisión humana antes de cualquier sanción (D-030) |
 | R22 | Que Santiago no esté entre los 60 admitidos (se inscribió el último día) | Media / alto | Consultar a Innova Ulima, preguntar por lista de espera y asistir al Open Day; plan B: Ideathon RAEE-CICLA (cierra el 29-10) o la siguiente Innovathon, reutilizando este plan |
@@ -627,6 +631,7 @@ Equipo de 5, asignado en el Open Day. Roles propuestos (se ajustan con el equipo
 11. ¿Es posible verificar la identidad de las personas (por ejemplo, con RENIEC o ID GOB.PE) en un piloto?
 12. ¿Se podría enlazar con SUNAT para guiar la obtención del RUC y la emisión del recibo por honorarios?
 13. Para los mentores: ¿qué responsabilidad tendría la plataforma si un servicio sale mal?
+14. ¿Un centro de certificación aceptaría como prueba de experiencia las constancias o calificaciones de trabajos hechos en la Red? Hoy la experiencia se acredita con contratos, constancias o declaración jurada [C-38].
 
 **Insights del Open Day:** *(completar el 23-10)*
 
@@ -662,7 +667,7 @@ Equipo de 5, asignado en el Open Day. Roles propuestos (se ajustan con el equipo
 | D-022 | 22-10-2026 | Formalización en el camino: la app guía para sacar RUC y emitir el recibo por honorarios electrónico. Es obligatorio para postular a pedidos de empresas e instituciones y recomendado para pedidos de personas | Según el INEI, un independiente sin registro en SUNAT es informal aunque esté certificado [C-34] [C-35]. Las empresas e instituciones suelen pedir comprobante | No tocar la formalización tributaria; exigir RUC a todos | Santiago aprobó la idea de un trabajo independiente formal (22-10) · vigente. La regla de obligatoriedad fue **reemplazada por D-032** (22-10) |
 | D-023 | 22-10-2026 | Dos tipos de oportunidades: **servicios puntuales** (tipo freelance, con recibo por honorarios) y **empleos** (en planilla, conectados con Empleos Perú) | Los servicios dan ingresos mientras se avanza; los empleos son el destino formal que busca el MTPE | Solo servicios puntuales; solo empleos | Claude (propuesta), confirmada por Santiago con sus ejemplos (22-10) · vigente. La conexión con Empleos Perú sigue como propuesta · **por confirmar** |
 | D-024 | 22-10-2026 | Publican personas y, sobre todo, empresas e instituciones (talleres, colegios, municipalidades). Para arrancar se prioriza la demanda institucional | Publica pedidos más grandes y recurrentes, está más cerca del empleo formal y ayuda a que la Red no arranque vacía (R12) | Solo hogares; solo empresas | Claude (propuesta) · **por confirmar** |
-| D-025 | 22-10-2026 | Elige quien publica. La IA no elige ni ordena candidatos: la app avisa según reglas visibles (competencias confirmadas, nivel de acceso, zona y RUC cuando corresponde) | Aplica el principio de D-004 (la IA propone, las personas deciden) y evita sesgos y decisiones automáticas sobre quién consigue trabajo, terreno que la auditoría señala como delicado | Ordenar candidatos con IA | Santiago (quien publica elige) y Claude (reglas sin IA) · vigente |
+| D-025 | 22-10-2026 | Elige quien publica. La IA no elige ni ordena candidatos: la app avisa según reglas visibles (competencias confirmadas, nivel de acceso, zona y RUC cuando corresponde). *v0.13: los niveles de acceso de D-021 ya no existen; en su lugar cuenta la entrada a la Red de D-030.* | Aplica el principio de D-004 (la IA propone, las personas deciden) y evita sesgos y decisiones automáticas sobre quién consigue trabajo, terreno que la auditoría señala como delicado | Ordenar candidatos con IA | Santiago (quien publica elige) y Claude (reglas sin IA) · vigente |
 | D-026 | 22-10-2026 | Al terminar un trabajo, quien publicó lo califica y esa calificación entra al pasaporte como referencia de un trabajo real. Se califica el trabajo, no a la persona. Además, el trabajador califica a quien lo contrató | Construye el historial laboral que hoy no tienen los informales (círculo virtuoso) y protege también al trabajador | Calificaciones sin vínculo con el pasaporte; calificar solo al trabajador | Santiago (calificaciones y opiniones) y Claude (vínculo con el pasaporte) · vigente. La calificación de ida y vuelta es propuesta de Claude · **por confirmar** |
 | D-027 | 22-10-2026 | Sin pagos dentro de la app en la primera versión, tampoco con USDT | Los pagos suman complejidad, riesgos y regulación, y no son lo que evalúa el reto | Pagos protegidos en la app; pagos en USDT | Claude (propuesta) · **por confirmar** |
 | D-028 | 22-10-2026 | Publicar un pedido usa el mismo "traductor" de la Parte 1: quien publica lo describe con sus palabras, la IA propone las competencias oficiales requeridas y quien publica las confirma | Permite avisar por competencias oficiales sin que nadie tenga que conocer el catálogo, y reutiliza la misma tecnología | Formulario con una lista de oficios | Claude (propuesta) · **por confirmar** |
@@ -675,7 +680,7 @@ Equipo de 5, asignado en el Open Day. Roles propuestos (se ajustan con el equipo
 
 ## 18. Tabla de control de cifras
 
-Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C-37 (**22-10-2026**). Fuentes:
+Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C-39 (**22-10-2026**). Fuentes:
 - **INEI-EPEN:** INEI, *Comportamiento de los indicadores del mercado laboral a nivel nacional y en 27 ciudades, enero-diciembre 2025* (informe técnico, febrero 2026). <https://m.inei.gob.pe/media/MenuRecursivo/boletines/01-informe-tecnico-empleo-nacional.pdf>
 - **MTPE-EDO:** MTPE-DISEL, *Demanda ocupacional en Perú* (EDO al 2026, 26-01-2026). <https://cdn.www.gob.pe/uploads/document/file/9787299/7490464-peru_informe-edo-al-2026-26-01-2026.pdf>
 - **MTPE-CERT:** MTPE, nota de prensa del 02-04-2023. <https://www.gob.pe/institucion/mtpe/noticias/737109-mtpe-cerca-de-60-mil-personas-certificaron-formalmente-sus-competencias-laborales-en-el-pais>
@@ -687,6 +692,8 @@ Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C
 - **INEI-CSEI:** INEI, Cuenta Satélite de la Economía Informal (serie 2007-2019), capítulo II "La informalidad en la economía nacional". <https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1764/cap02.pdf>
 - **SUNAT-RHE:** SUNAT, folleto "Pasos para emitir recibo por honorarios electrónico". <https://personas.sunat.gob.pe/sites/default/files/inline-files/Recibo_honorarios.pdf>
 - **SUNAT-RUC:** SUNAT, Reglamento de la Ley del RUC (Resolución de Superintendencia N.° 210-2004/SUNAT), texto consolidado con modificaciones hasta 2024. <https://www.sunat.gob.pe/legislacion/superin/2004/210-2004.pdf>
+- **MTPE-CCL:** MTPE, portal "Certificación de Competencias Laborales", página "¿Qué es?" (sin fecha visible). <https://mtpe.trabajo.gob.pe/certificatuscompetencias/que-es/>
+- **IMPULSA-CCL:** gob.pe, servicio "Solicitar la certificación de competencias laborales" del programa Impulsa Perú (último cambio: 16-01-2022). <https://www.gob.pe/10203-solicitar-la-certificacion-de-competencias-laborales>
 
 | ID | Cifra | Valor | Fuente | Ubicación en la fuente |
 |---|---|---|---|---|
@@ -728,6 +735,8 @@ Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C
 | C-35 | Definición de sector informal (INEI): unidades productivas no constituidas en sociedad del sector hogares que no están registradas en la administración tributaria (SUNAT) | (cualitativo) | INEI-CSEI | Capítulo II, sección 2.1 "El sector informal" |
 | C-36 | El recibo por honorarios electrónico se emite en el portal de SUNAT con Clave SOL; los pagos recibidos se registran en el portal o en la APP Personas | (cualitativo) | SUNAT-RHE | Pasos para emitir el recibo y nota final del folleto |
 | C-37 | Las personas naturales que perciben exclusivamente rentas de quinta categoría (trabajo dependiente) no deben inscribirse en el RUC, salvo excepciones puntuales | (cualitativo) | SUNAT-RUC | Artículo 3, encabezado (modificado en 2024) e inciso a) (vigente desde el 1.6.2017). Excepciones: tener otro motivo de inscripción del artículo 2, o ser extranjero domiciliado en los casos que el inciso señala |
+| C-38 | Requisitos para certificarse: ser mayor de edad (18 años a más) y tener más de 6 meses de experiencia laboral en un estándar aprobado por el MTPE, acreditada con contratos, constancias y/o declaración jurada. Luego, la persona pasa por un proceso de evaluación | (cualitativo) | MTPE-CCL | Párrafo que empieza "Quienes accedan a este proceso deben cumplir los siguientes requisitos" y párrafo "Este procedimiento consiste en…". La página no indica costo, duración ni vigencia del certificado |
+| C-39 | El servicio gratuito de certificación del programa Impulsa Perú figura como "inhabilitado desde el 1 de enero de 2021" | (cualitativo) | IMPULSA-CCL | Aviso bajo el título. La página, con último cambio del 16-01-2022, pedía DNI, 18 años a más, estar desempleado, subempleado o en riesgo de perder el empleo, estudios hasta superior incompleta y experiencia en el perfil |
 
 ---
 
@@ -780,6 +789,8 @@ El dictamen recomienda mantener las dos partes aprobadas y precisar reglas de fo
 
 Este registro únicamente documenta la revisión solicitada. No modifica las decisiones de producto D-020/D-029/D-030, no confirma las propuestas pendientes ni autoriza implementación. No hubo cambios de código fuente, inferencia nueva, contratación real o contacto con terceros. Las recomendaciones deben revisarse con Santiago o el equipo según D-019 y las reglas del documento.
 
+**Seguimiento de los hallazgos** (v0.13, 22-10-2026): AP-01 se atendió con D-032 (v0.12). AP-02 se atendió en parte: D-031 retiró el ejemplo del colegio que encarga uniformes, pero falta orientar según el tipo de actividad (empleo dependiente, servicio personal o actividad empresarial). AP-03 a AP-12 siguen pendientes de revisión con Santiago o el equipo (sección 13, Fase 1).
+
 ---
 
 ## 20. Bitácora de cambios
@@ -798,3 +809,4 @@ Este registro únicamente documenta la revisión solicitada. No modifica las dec
 | 0.10 | 22-10-2026 | Pitch de 1 minuto para el Open Day: guion en `docs/pitch/pitch_open_day.md` y hoja de una página para el celular. Tarea de la Fase 0 cerrada | Santiago Calderón (con Claude) |
 | 0.11 | 22-10-2026 | Ejemplos de la Red ajustados por Santiago: empresas que buscan personal y vecinos que necesitan un servicio en su casa (D-031). D-023 queda confirmada en sus dos tipos; la conexión con Empleos Perú sigue por confirmar. Se actualizan las secciones 1, 5.2, 6.1, 6.2, 7.1, 7.3, 9 y 14, el guion y la hoja | Santiago Calderón (con Claude) |
 | 0.12 | 22-10-2026 | Regla del RUC ajustada por Santiago (D-032, que reemplaza la regla de obligatoriedad de D-022): obligatorio para servicios a empresas e instituciones, recomendado para servicios a personas y no se pide para empleos en planilla. Atiende el hallazgo AP-01 de la auditoría de Codex. Nueva fuente C-37 (Reglamento del RUC). Se actualizan las secciones 1, 4.3, 5.1, 6.1, 6.3, 7.2, 8.2 y 15, y el README | Santiago Calderón (con Claude) |
+| 0.13 | 22-10-2026 | Revisión de vigencia del plan pedida por Santiago. Se alinean con D-032 las secciones 1, 6.1, 6.2 y 8.1; la arquitectura (sección 10) y D-025 dejan de citar los niveles de acceso de D-021; el resumen suma lo hecho entre v0.6 y v0.12; la nota de la sección 6 y R19 reconocen la auditoría del plan v0.7, y la sección 19.4 suma el seguimiento de sus hallazgos. Datos oficiales sobre la certificación en la sección 3.2 (C-38 y C-39), nueva pregunta 14 y nueva tarea en la Fase 1. En el README, la prueba técnica remite a la sección 12 y la estructura incluye `docs/` | Santiago Calderón (con Claude) |
