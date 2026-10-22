@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.10 |
+| Versión | 0.11 |
 | Última actualización | 22-10-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 0: preparación** (antes del Open Day del 23-10) |
@@ -82,7 +82,7 @@ En el concurso es un prototipo, no un servicio oficial.
 - Auditoría integral hecha por Codex (`docs/auditoria/`) y revisada en la v0.4: se adoptaron sus mejoras a la idea y sus correcciones de rigor (sección 19.2).
 - Concepto de dos partes y reorganización de este plan (v0.5).
 
-**Lo que falta decidir.** Varias reglas de la Red están marcadas **por confirmar** en el registro de decisiones (sección 17): D-023, D-024, D-027 y D-028, la regla de obligatoriedad del RUC en D-022 y la calificación de ida y vuelta en D-026.
+**Lo que falta decidir.** Varias reglas de la Red están marcadas **por confirmar** en el registro de decisiones (sección 17): D-024, D-027 y D-028, la regla de obligatoriedad del RUC en D-022, la calificación de ida y vuelta en D-026 y la conexión con Empleos Perú en D-023.
 
 ---
 
@@ -240,7 +240,7 @@ Según el INEI, un trabajador independiente es informal cuando su negocio no est
 | Nivel | Qué significa | Ejemplo |
 |---|---|---|
 | **Declarado** | La persona dice que lo hace y lo confirmó en la app | "Corto piezas de tela siguiendo un molde" |
-| **Con material aportado** | Además subió fotos o documentos. Su autenticidad no está verificada | Fotos de uniformes que confeccionó |
+| **Con material aportado** | Además subió fotos o documentos. Su autenticidad no está verificada | Fotos de prendas que confeccionó |
 | **Con referencia** | Un cliente o jefe lo confirmó; se indica quién y cómo | Confirmación de la dueña de un taller |
 | **Certificado oficialmente** | Lo certificó un centro autorizado por el MTPE y se puede verificar en la fuente oficial | Certificado de competencia laboral en costura |
 
@@ -254,18 +254,18 @@ No es una escala automática: subir una foto o recibir una referencia no convier
 
 ### 6.1 Quién publica y qué se publica
 
-**Quién publica (D-024, por confirmar).** Personas que necesitan algo puntual en su casa (arreglar un celular, coser uniformes) y, sobre todo, empresas e instituciones: talleres, colegios y municipalidades. Para arrancar se prioriza la demanda institucional, porque publica pedidos más grandes y recurrentes, está más cerca del empleo formal y suele necesitar comprobante.
+**Quién publica (D-024, por confirmar).** Personas que necesitan un servicio en su casa (albañilería, carpintería, reparar un celular) y, sobre todo, empresas e instituciones que buscan personal, como una empresa de confecciones que necesita costureras (D-031). Para arrancar se prioriza la demanda institucional, porque publica pedidos más grandes y recurrentes, está más cerca del empleo formal y suele necesitar comprobante.
 
-**Qué se publica (D-023, por confirmar).**
+**Qué se publica (D-023).**
 
 | Tipo | Ejemplo | Relación entre las partes | Cómo se formaliza |
 |---|---|---|---|
-| **Servicio puntual** (tipo freelance) | "Necesitamos uniformes para tres aulas" | El trabajador presta el servicio por su cuenta | Recibo por honorarios electrónico [C-36] |
-| **Empleo** | "Taller de confecciones busca operaria de costura" | La empresa contrata al trabajador | En planilla, con seguridad social [C-34]; se conecta con Empleos Perú |
+| **Servicio puntual** (tipo freelance) | "Necesito un carpintero para arreglar la puerta de mi casa" | El trabajador presta el servicio por su cuenta | Recibo por honorarios electrónico [C-36] |
+| **Empleo** | "Empresa de confecciones busca costureras con experiencia" | La empresa contrata al trabajador | En planilla, con seguridad social [C-34]; se conecta con Empleos Perú |
 
 ### 6.2 Flujo
 
-1. **Publicar.** Quien necesita algo lo describe con sus palabras, por voz o por escrito: "Necesito una costurera para hacer los uniformes del colegio". Con el mismo traductor de la Parte 1, la IA propone las competencias oficiales que se requieren (costura de prendas, corte de piezas), y quien publica las confirma o corrige (D-028). También indica la zona, las fechas, el tipo (servicio o empleo), el pago ofrecido o "a convenir" y si exige certificación.
+1. **Publicar.** Quien necesita algo lo describe con sus palabras, por voz o por escrito; por ejemplo, una empresa de confecciones escribe: "Buscamos costureras con experiencia en máquina recta". Con el mismo traductor de la Parte 1, la IA propone las competencias oficiales que se requieren (en este caso, costura de prendas de vestir), y quien publica las confirma o corrige (D-028). También indica la zona, las fechas, el tipo (servicio o empleo), el pago ofrecido o "a convenir" y si exige certificación.
 2. **Avisar.** La app avisa a los trabajadores que califican, según reglas visibles (sección 6.3). Ninguna IA elige ni ordena a las personas (D-025).
 3. **Postular.** Cada trabajador decide si postula. Recién entonces quien publica puede ver su pasaporte, con lo que el trabajador eligió mostrar (D-014).
 4. **Elegir.** Quien publica compara a los postulantes: sus competencias con el nivel de respaldo de cada una, su reputación en la Red (trabajos hechos, calificación y comentarios) y la zona. Puede filtrar "solo certificados" y elige a una o varias personas (sección 7.1).
@@ -317,7 +317,7 @@ Rosa · Juliaca                              ✔ Identidad verificada
 Costura de prendas · Corte de piezas
 ★ 4,8 (23 calificaciones) · 31 trabajos en la Red
 🏅 Certificada en costura de prendas (MTPE)
-"Entregó los uniformes a tiempo y bien terminados" — Colegio, marzo
+"Hizo los arreglos a tiempo y con muy buen acabado" — Vecina, marzo
 ```
 
 **Reglas para que la reputación sea justa (D-030):**
@@ -343,12 +343,14 @@ Costura de prendas · Corte de piezas
 
 1. Cuenta su trabajo en un minuto. La app le propone "costura de prendas de vestir" y "corte de piezas", y ella confirma.
 2. Verifica su identidad y entra a la Red. La referencia de una clienta de antes aparece como referencia externa.
-3. Un colegio de Juliaca publica: "Necesitamos uniformes para tres aulas". La app avisa a las costureras de la zona con esas competencias.
-4. Rosa postula, el colegio revisa su pasaporte y la elige. Rosa emite su recibo por honorarios.
-5. El colegio la califica y deja un comentario. Su perfil suma su primer trabajo en la Red, y su pasaporte gana una referencia de un trabajo real.
-6. *Seis meses después*, con muchos trabajos bien calificados, Rosa se certifica y un taller de confecciones la contrata en planilla.
+3. Una vecina publica que necesita arreglos de ropa. La app avisa a las costureras de la zona; Rosa postula y la vecina la elige.
+4. Al terminar, la vecina la califica y deja un comentario. Su perfil suma su primer trabajo en la Red, y su pasaporte gana una referencia de un trabajo real.
+5. Con cada trabajo bien calificado, Rosa construye su reputación, y la app le sugiere certificarse en costura de prendas de vestir.
+6. *Seis meses después*, ya certificada, ve que una empresa de confecciones busca costureras. Postula, la empresa revisa su pasaporte y la contrata en planilla.
 
 **Jhon, técnico de celulares** (persona ficticia). Su oficio no aparece en el catálogo oficial [C-24]. Igual entra a la Red como "Nuevo en la Red", con dos referencias externas de clientes, y recibe pedidos de reparación de celulares, marcados como actividad fuera del catálogo. Con cada trabajo va construyendo su reputación.
+
+**Un vecino que necesita un carpintero o un albañil** para un arreglo en su casa publica su pedido y elige entre trabajadores con identidad verificada y calificaciones de clientes reales.
 
 ---
 
@@ -416,7 +418,7 @@ Son ideas, no decisiones. Las cuatro primeras vienen de la auditoría (`docs/aud
 - **Microevaluaciones prácticas.** Situaciones concretas del oficio para que la persona vea qué le conviene practicar. Requieren rúbricas de especialistas y nunca certifican.
 - **Pagos protegidos dentro de la app.** El dinero se libera cuando el trabajo se confirma. Suma confianza, pero también complejidad y regulación; no va en la primera versión (D-027).
 - **Equipos para pedidos grandes.** Varias costureras se juntan para un pedido grande, cada una con su pasaporte.
-- **Pedidos recurrentes.** Instituciones que publican el mismo pedido cada temporada, por ejemplo uniformes al inicio de cada año escolar.
+- **Pedidos recurrentes.** Empresas que publican el mismo pedido cada temporada, por ejemplo una empresa de confecciones que busca personal en temporada alta.
 
 ---
 
@@ -576,7 +578,7 @@ Equipo de 5, asignado en el Open Day. Roles propuestos (se ajustan con el equipo
 | Diseño UX | Pantallas, pruebas con usuarios | por definir |
 | Investigación de usuario | Entrevistas con trabajadores reales | por definir |
 | Pitch y storytelling | Guion, diapositivas, ensayo | por definir |
-| Alianzas y demanda | Quién publica en la Red (colegios, talleres, municipalidades) y qué gana con ello | por definir |
+| Alianzas y demanda | Quién publica en la Red (empresas, talleres, vecinos) y qué gana con ello | por definir |
 
 ---
 
@@ -658,7 +660,7 @@ Equipo de 5, asignado en el Open Day. Roles propuestos (se ajustan con el equipo
 | D-020 | 22-10-2026 | La app tiene dos partes conectadas: **Mi pasaporte** (inscripción, perfil, respaldos, certificación y formalización) y **Red de oportunidades** (quien necesita un servicio o personal publica un pedido, la app avisa a quienes califican, ellos postulan y quien publica elige a una o varias personas) | El pasaporte solo no genera ingresos y nadie lo usa "del otro lado". La Red le da uso inmediato y responde a las bases: avanzar "sin dejar de generar ingresos mientras lo logra" | Solo el pasaporte (v0.4) | Santiago (idea suya, 22-10) · vigente |
 | D-021 | 22-10-2026 | Acceso a la Red por niveles: **declarado** (todavía no aparece), **verificado** con identidad y al menos una referencia (servicios puntuales, "en camino a certificarse") y **certificado** (destacado y también empleos). Quien publica puede filtrar "solo certificados" | Mantiene la certificación como gran premio sin dejar fuera a quien aún no se certifica ni a oficios sin estándar (D-011). Con solo certificados, la Red arrancaría casi vacía [C-31] | Solo personas certificadas (planteamiento inicial de Santiago); acceso libre | Claude (propuesta) · **reemplazada por D-029** (22-10) |
 | D-022 | 22-10-2026 | Formalización en el camino: la app guía para sacar RUC y emitir el recibo por honorarios electrónico. Es obligatorio para postular a pedidos de empresas e instituciones y recomendado para pedidos de personas | Según el INEI, un independiente sin registro en SUNAT es informal aunque esté certificado [C-34] [C-35]. Las empresas e instituciones suelen pedir comprobante | No tocar la formalización tributaria; exigir RUC a todos | Santiago aprobó la idea de un trabajo independiente formal (22-10) · vigente. La regla de obligatoriedad es propuesta de Claude · **por confirmar** |
-| D-023 | 22-10-2026 | Dos tipos de oportunidades: **servicios puntuales** (tipo freelance, con recibo por honorarios) y **empleos** (en planilla, conectados con Empleos Perú) | Los servicios dan ingresos mientras se avanza; los empleos son el destino formal que busca el MTPE | Solo servicios puntuales; solo empleos | Claude (propuesta) · **por confirmar** |
+| D-023 | 22-10-2026 | Dos tipos de oportunidades: **servicios puntuales** (tipo freelance, con recibo por honorarios) y **empleos** (en planilla, conectados con Empleos Perú) | Los servicios dan ingresos mientras se avanza; los empleos son el destino formal que busca el MTPE | Solo servicios puntuales; solo empleos | Claude (propuesta), confirmada por Santiago con sus ejemplos (22-10) · vigente. La conexión con Empleos Perú sigue como propuesta · **por confirmar** |
 | D-024 | 22-10-2026 | Publican personas y, sobre todo, empresas e instituciones (talleres, colegios, municipalidades). Para arrancar se prioriza la demanda institucional | Publica pedidos más grandes y recurrentes, está más cerca del empleo formal y ayuda a que la Red no arranque vacía (R12) | Solo hogares; solo empresas | Claude (propuesta) · **por confirmar** |
 | D-025 | 22-10-2026 | Elige quien publica. La IA no elige ni ordena candidatos: la app avisa según reglas visibles (competencias confirmadas, nivel de acceso, zona y RUC cuando corresponde) | Aplica el principio de D-004 (la IA propone, las personas deciden) y evita sesgos y decisiones automáticas sobre quién consigue trabajo, terreno que la auditoría señala como delicado | Ordenar candidatos con IA | Santiago (quien publica elige) y Claude (reglas sin IA) · vigente |
 | D-026 | 22-10-2026 | Al terminar un trabajo, quien publicó lo califica y esa calificación entra al pasaporte como referencia de un trabajo real. Se califica el trabajo, no a la persona. Además, el trabajador califica a quien lo contrató | Construye el historial laboral que hoy no tienen los informales (círculo virtuoso) y protege también al trabajador | Calificaciones sin vínculo con el pasaporte; calificar solo al trabajador | Santiago (calificaciones y opiniones) y Claude (vínculo con el pasaporte) · vigente. La calificación de ida y vuelta es propuesta de Claude · **por confirmar** |
@@ -666,6 +668,7 @@ Equipo de 5, asignado en el Open Day. Roles propuestos (se ajustan con el equipo
 | D-028 | 22-10-2026 | Publicar un pedido usa el mismo "traductor" de la Parte 1: quien publica lo describe con sus palabras, la IA propone las competencias oficiales requeridas y quien publica las confirma | Permite avisar por competencias oficiales sin que nadie tenga que conocer el catálogo, y reutiliza la misma tecnología | Formulario con una lista de oficios | Claude (propuesta) · **por confirmar** |
 | D-029 | 22-10-2026 | La reputación en la Red se construye trabajando: cantidad de trabajos completados, calificaciones y comentarios de los clientes, como los repartidores en las apps. Las referencias previas son opcionales: si el trabajador las tiene, suman desde el primer día. Reemplaza los niveles de acceso de D-021 | Exigir referencias o certificación para entrar dejaba fuera justamente a quien más necesita empezar. La reputación ganada en trabajos reales es el historial que hoy no tienen los informales | Niveles de acceso con referencias obligatorias (D-021); solo personas certificadas | Santiago (22-10) · vigente |
 | D-030 | 22-10-2026 | Reglas de entrada y reputación: para entrar bastan identidad verificada y al menos una competencia confirmada; solo califica quien contrató por la Red; se califica el trabajo, no a la persona; el trabajador puede responder; nadie es expulsado automáticamente por una calificación baja; los postulantes se muestran por orden de llegada, con la etiqueta "Nuevo en la Red"; la certificación suma una insignia y los empleos quedan abiertos a todos, con filtro "solo certificados" | A diferencia de las apps de reparto, aquí elige quien publica: sin estas reglas, los nuevos no conseguirían su primer trabajo y la reputación podría ser injusta o falsa (R20, R21) | Ordenar por estrellas; permitir calificar sin un trabajo hecho en la Red; expulsión automática | Claude (propuesta), confirmada por Santiago (22-10) · vigente |
+| D-031 | 22-10-2026 | Los ejemplos de oportunidades son empresas que buscan personal (por ejemplo, una empresa de confecciones que necesita costureras) y vecinos que necesitan un servicio en su casa (albañilería, carpintería, reparar un celular). Se retira el ejemplo del colegio que encarga uniformes | Reflejan mejor los dos tipos de oportunidad (empleo y servicio) y evitan un caso de producción y venta de bienes que la auditoría de Codex (AP-02) señaló como ambiguo en lo tributario | Colegio que encarga uniformes como ejemplo central | Santiago (22-10) · vigente |
 
 ---
 
@@ -790,3 +793,4 @@ Este registro únicamente documenta la revisión solicitada. No modifica las dec
 | 0.8 | 22-10-2026 | Registro documental de la auditoría del plan v0.7 y la Red de oportunidades: informe `12_AUDITORIA_PLAN_PROYECTO.md`, sección 19.4, tarea de auditoría cerrada y R19 actualizado. Se preservan las decisiones aprobadas; hallazgos y recomendaciones pendientes de revisión, sin cambios de código ni adopción automática | Codex, por encargo de Santiago Calderón |
 | 0.9 | 22-10-2026 | Estado de la inscripción: el registro llegó (confirmación de Zoho del 20-10), pero no se encontró el anuncio de confirmados del 21-10. Se corrige el cronograma: las bases no indican por qué medio se anuncia (antes decía "Correo", sin fuente). Nuevo riesgo R22. *Este cambio se subió primero como v0.8 (commit 86fcc06) y, por error de Claude, sobrescribió el registro de la auditoría de Codex (v0.8), que se restauró sin cambios a partir del historial de la sesión de Codex* | Santiago Calderón (con Claude) |
 | 0.10 | 22-10-2026 | Pitch de 1 minuto para el Open Day: guion en `docs/pitch/pitch_open_day.md` y hoja de una página para el celular. Tarea de la Fase 0 cerrada | Santiago Calderón (con Claude) |
+| 0.11 | 22-10-2026 | Ejemplos de la Red ajustados por Santiago: empresas que buscan personal y vecinos que necesitan un servicio en su casa (D-031). D-023 queda confirmada en sus dos tipos; la conexión con Empleos Perú sigue por confirmar. Se actualizan las secciones 1, 5.2, 6.1, 6.2, 7.1, 7.3, 9 y 14, el guion y la hoja | Santiago Calderón (con Claude) |

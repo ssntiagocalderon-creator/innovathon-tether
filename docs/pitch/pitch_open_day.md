@@ -9,8 +9,8 @@ Sirve para presentar la propuesta a los compañeros de equipo cuando se formen l
 | Tiempo | Qué decir |
 |---|---|
 | 0:00–0:10 | En el Perú, 7 de cada 10 trabajadores son informales [C-01]. Saben hacer su oficio, como coser, arreglar celulares o cocinar, pero no lo pueden demostrar. Y sin pruebas, cambiar de trabajo es empezar de cero. |
-| 0:10–0:30 | Les propongo una app de dos partes. En la primera, el trabajador cuenta por voz lo que hace; la IA lo traduce a las competencias oficiales del Ministerio y él confirma. En la segunda, colegios, talleres o vecinos publican lo que necesitan y la app avisa a quienes saben hacerlo. Imaginen a Rosa, costurera en Juliaca: un colegio publica que necesita uniformes y ella postula. |
-| 0:30–0:45 | Funciona como las apps de reparto: cada trabajo suma calificaciones y comentarios. Pero esa reputación la lleva a certificarse y a formalizarse. El trabajo que haces hoy se convierte en la prueba que te faltaba. |
+| 0:10–0:30 | Propongo una app de dos partes. En la primera, el trabajador cuenta por voz lo que hace; la IA lo traduce a las competencias oficiales del Ministerio y él confirma. En la segunda, una empresa que busca costureras o un vecino que necesita un carpintero publica su pedido, y la app avisa a quienes saben hacerlo. |
+| 0:30–0:45 | Funciona como las apps de reparto: cada trabajo suma calificaciones y comentarios, pero aquí esa reputación lleva a certificarse y a formalizarse. Rosa, costurera en Juliaca, gana reputación con los arreglos que hace a sus vecinos, se certifica y una empresa de confecciones la contrata. El trabajo que haces hoy se convierte en la prueba que te faltaba. |
 | 0:45–0:55 | Ya tengo datos oficiales del INEI y del Ministerio, y probé la IA de Tether que pide el reto: entiende la voz en español [C-26]. |
 | 0:55–1:00 | ¿Qué le cambiarían ustedes? |
 
