@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.13 |
+| Versión | 0.14 |
 | Última actualización | 22-10-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 0: preparación** (antes del Open Day del 23-10) |
@@ -810,3 +810,4 @@ Este registro únicamente documenta la revisión solicitada. No modifica las dec
 | 0.11 | 22-10-2026 | Ejemplos de la Red ajustados por Santiago: empresas que buscan personal y vecinos que necesitan un servicio en su casa (D-031). D-023 queda confirmada en sus dos tipos; la conexión con Empleos Perú sigue por confirmar. Se actualizan las secciones 1, 5.2, 6.1, 6.2, 7.1, 7.3, 9 y 14, el guion y la hoja | Santiago Calderón (con Claude) |
 | 0.12 | 22-10-2026 | Regla del RUC ajustada por Santiago (D-032, que reemplaza la regla de obligatoriedad de D-022): obligatorio para servicios a empresas e instituciones, recomendado para servicios a personas y no se pide para empleos en planilla. Atiende el hallazgo AP-01 de la auditoría de Codex. Nueva fuente C-37 (Reglamento del RUC). Se actualizan las secciones 1, 4.3, 5.1, 6.1, 6.3, 7.2, 8.2 y 15, y el README | Santiago Calderón (con Claude) |
 | 0.13 | 22-10-2026 | Revisión de vigencia del plan pedida por Santiago. Se alinean con D-032 las secciones 1, 6.1, 6.2 y 8.1; la arquitectura (sección 10) y D-025 dejan de citar los niveles de acceso de D-021; el resumen suma lo hecho entre v0.6 y v0.12; la nota de la sección 6 y R19 reconocen la auditoría del plan v0.7, y la sección 19.4 suma el seguimiento de sus hallazgos. Datos oficiales sobre la certificación en la sección 3.2 (C-38 y C-39), nueva pregunta 14 y nueva tarea en la Fase 1. En el README, la prueba técnica remite a la sección 12 y la estructura incluye `docs/` | Santiago Calderón (con Claude) |
+| 0.14 | 22-10-2026 | Hoja de una página (versión 4): se agrega "Cómo funciona, paso a paso", el recorrido del trabajador en 7 pasos para presentarlo al equipo en el Open Day. El paso de la certificación se marca como fuera de la app, con los requisitos del Ministerio (C-38). En la versión 3 (22-10), la frase de formalidad de la hoja ya se había alineado con D-032 | Santiago Calderón (con Claude) |
