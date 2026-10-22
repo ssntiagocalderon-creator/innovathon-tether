@@ -26,7 +26,7 @@ Una app con **dos partes conectadas**:
 1. **Mi pasaporte**, para el trabajador. Cuenta por voz o por escrito lo que hace; la IA le **propone** competencias oficiales del MTPE y él las **revisa y corrige**. Arma un **pasaporte con niveles de respaldo** (declarado, con material, con referencia o certificado oficialmente) y recibe un **primer paso verificable** hacia la certificación.
 2. **Red de oportunidades**, para quien necesita un servicio o personal. Personas, empresas e instituciones publican un pedido; la app avisa a los trabajadores que califican; ellos postulan y quien publica elige. Al terminar, la calificación vuelve al pasaporte como referencia.
 
-*El trabajo que haces hoy se convierte en la prueba que te faltaba.* En el camino, la app ayuda a formalizarse por dos lados: competencias certificadas (MTPE) y trabajo registrado (RUC y recibo por honorarios). La idea final se define con el equipo en el Open Day; el detalle está en la Parte II del plan.
+*El trabajo que haces hoy se convierte en la prueba que te faltaba.* En el camino, la app ayuda a formalizarse por dos lados: competencias certificadas (MTPE) y trabajo registrado (RUC y recibo por honorarios cuando trabaja por su cuenta; planilla cuando lo contratan como empleado). La idea final se define con el equipo en el Open Day; el detalle está en la Parte II del plan.
 
 ## Estructura
 
