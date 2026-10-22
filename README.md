@@ -21,7 +21,12 @@ Rúbrica: comprensión del reto 25 % · prototipo 25 % · creatividad 20 % · vi
 
 ## Idea de trabajo (provisional): "Pasaporte de Oficio"
 
-El trabajador **cuenta por voz o por escrito** lo que hace. La IA le **propone** competencias oficiales del MTPE, y él las **revisa y corrige**: nada se acepta sin su confirmación. Si su oficio no está en el catálogo, no se le fuerza a otro. Luego ve **opciones cercanas** con demanda en su región, sin porcentajes engañosos, y recibe un **primer paso verificable** que encaja con su horario y presupuesto. Todo termina en un **pasaporte con niveles de respaldo**: declarado, con material, con referencia o certificado oficialmente. La idea final se define con el equipo en el Open Day; el detalle está en la sección 4 del plan.
+Una app con **dos partes conectadas**:
+
+1. **Mi pasaporte**, para el trabajador. Cuenta por voz o por escrito lo que hace; la IA le **propone** competencias oficiales del MTPE y él las **revisa y corrige**. Arma un **pasaporte con niveles de respaldo** (declarado, con material, con referencia o certificado oficialmente) y recibe un **primer paso verificable** hacia la certificación.
+2. **Red de oportunidades**, para quien necesita un servicio o personal. Personas, empresas e instituciones publican un pedido; la app avisa a los trabajadores que califican; ellos postulan y quien publica elige. Al terminar, la calificación vuelve al pasaporte como referencia.
+
+*El trabajo que haces hoy se convierte en la prueba que te faltaba.* En el camino, la app ayuda a formalizarse por dos lados: competencias certificadas (MTPE) y trabajo registrado (RUC y recibo por honorarios). La idea final se define con el equipo en el Open Day; el detalle está en la Parte II del plan.
 
 ## Estructura
 

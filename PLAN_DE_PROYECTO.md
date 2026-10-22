@@ -2,40 +2,87 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.4 |
-| Última actualización | 21-10-2026 |
+| Versión | 0.5 |
+| Última actualización | 22-10-2026 |
 | Responsable del documento | Santiago Calderón |
-| Estado del proyecto | **Fase 0: preparación** (antes del Open Day) |
+| Estado del proyecto | **Fase 0: preparación** (antes del Open Day del 23-10) |
 | Repositorio | `ssntiagocalderon-creator/innovathon-tether` (privado) |
 
-## Cómo usar este documento
+## Cómo leer y auditar este documento
 
-Este es el documento maestro del proyecto. Explica qué estamos construyendo, por qué y cómo, y deja rastro de cada cambio para poder auditarlo.
+Este es el documento maestro del proyecto: explica qué construimos, por qué y cómo, y deja rastro de cada cambio para poder auditarlo. Tiene cuatro partes:
 
-- **Se actualiza con cada cambio relevante** (idea, alcance, arquitectura, datos, cronograma, equipo). Cada actualización sube la versión y agrega una línea en la [Bitácora de cambios](#14-bitácora-de-cambios).
-- **Toda decisión** queda en el [Registro de decisiones](#12-registro-de-decisiones) con su fecha, su motivo y lo que se descartó.
-- **Toda cifra** que se use en el pitch, el prototipo o este documento tiene un código `[C-xx]` que remite a la [Tabla de control de cifras](#13-tabla-de-control-de-cifras), con fuente, enlace, ubicación exacta y fecha de consulta. No se agregan cifras sin fila en esa tabla.
-- Las tareas del [Plan de trabajo](#8-plan-de-trabajo) se marcan `[x]` al cerrarse, indicando la fecha.
+- **Parte I. Qué y por qué:** el concurso y el problema.
+- **Parte II. La solución:** las dos partes de la app y cómo se conectan.
+- **Parte III. Cómo lo haremos:** arquitectura, datos, prueba técnica, plan de trabajo, equipo, riesgos y preguntas abiertas.
+- **Parte IV. Control y auditoría:** decisiones, cifras, auditorías y bitácora.
+
+Reglas para mantenerlo:
+
+- **Se actualiza con cada cambio relevante.** Cada actualización sube la versión y agrega una fila en la [bitácora de cambios](#20-bitácora-de-cambios).
+- **Toda decisión** va al [registro de decisiones](#17-registro-de-decisiones) con su fecha, su motivo, las alternativas descartadas, quién la tomó y su estado. Las marcadas **por confirmar** no se implementan hasta que Santiago o el equipo las confirmen.
+- **Toda cifra o dato** que se use en el pitch, el prototipo o este documento lleva un código `[C-xx]` que remite a la [tabla de control de cifras](#18-tabla-de-control-de-cifras), con fuente, enlace, ubicación exacta y fecha de consulta.
+- Las tareas del [plan de trabajo](#13-plan-de-trabajo) se marcan `[x]` al cerrarse, con su fecha.
+- Los identificadores (`D-xxx`, `C-xx`, `R-xx`) nunca se reutilizan ni se renumeran.
+
+### Índice
+
+**Parte I. Qué y por qué**
+1. [Resumen ejecutivo](#1-resumen-ejecutivo)
+2. [El concurso](#2-el-concurso)
+3. [El problema](#3-el-problema)
+
+**Parte II. La solución**
+
+4. [La solución en una página](#4-la-solución-en-una-página)
+5. [Parte 1: Mi pasaporte](#5-parte-1-mi-pasaporte)
+6. [Parte 2: Red de oportunidades](#6-parte-2-red-de-oportunidades)
+7. [Cómo se conectan las dos partes](#7-cómo-se-conectan-las-dos-partes)
+8. [Qué la hace distinta, sus límites y su encaje con el reto](#8-qué-la-hace-distinta-sus-límites-y-su-encaje-con-el-reto)
+9. [Ideas complementarias (para evaluar con el equipo)](#9-ideas-complementarias-para-evaluar-con-el-equipo)
+
+**Parte III. Cómo lo haremos**
+
+10. [Arquitectura técnica (propuesta)](#10-arquitectura-técnica-propuesta)
+11. [Datos](#11-datos)
+12. [Prueba técnica de QVAC (Fase 0)](#12-prueba-técnica-de-qvac-fase-0)
+13. [Plan de trabajo](#13-plan-de-trabajo)
+14. [Equipo y roles](#14-equipo-y-roles)
+15. [Riesgos y mitigaciones](#15-riesgos-y-mitigaciones)
+16. [Preguntas abiertas e insights del Open Day](#16-preguntas-abiertas-e-insights-del-open-day)
+
+**Parte IV. Control y auditoría**
+
+17. [Registro de decisiones](#17-registro-de-decisiones)
+18. [Tabla de control de cifras](#18-tabla-de-control-de-cifras)
+19. [Auditorías](#19-auditorías)
+20. [Bitácora de cambios](#20-bitácora-de-cambios)
 
 ---
+
+# Parte I. Qué y por qué
 
 ## 1. Resumen ejecutivo
 
 **El problema.** 7 de cada 10 trabajadores peruanos tienen empleo informal [C-01]. Aprendieron su oficio en la práctica, sin certificados, y no saben nombrar lo que saben hacer ni demostrarlo a un empleador. El Estado ya certifica competencias, evaluando a la persona principalmente en su propio puesto [C-11b], pero llega a muy poca gente: 59 415 certificados entre 2010 y abril de 2023 [C-11] y más de 4500 en los seis meses previos a mayo de 2026 [C-31], frente a unos 12,3 millones de trabajadores informales [C-10].
 
-**La propuesta (provisional): "Pasaporte de Oficio".** Es un módulo para el portal de empleo de gob.pe con IA que corre en infraestructura propia (QVAC de Tether), de modo que los datos del trabajador no salen del ecosistema usuario/Ministerio. En el concurso es un prototipo, no un servicio oficial. El trabajador:
-1. **Cuenta lo que hace**, por voz o por escrito.
-2. **Revisa y corrige** las competencias oficiales que la IA le propone. Nada se acepta sin su confirmación, y cada propuesta muestra de qué frase suya salió.
-3. **No se le fuerza a encajar.** Si su oficio no está en el catálogo oficial, se le dice y se conserva lo que sabe hacer.
-4. **Ve opciones cercanas:** qué ya hace, qué le falta y si hay demanda en su región, sin porcentajes engañosos.
-5. **Recibe un primer paso verificable** que encaja con su horario y presupuesto: un curso o la certificación oficial del MTPE.
-6. **Arma su pasaporte** con niveles de respaldo: lo que declaró, lo que tiene fotos o referencias y lo certificado oficialmente.
+**La propuesta (provisional): "Pasaporte de Oficio".** Es una app para el portal de empleo de gob.pe, con IA que corre en infraestructura propia (QVAC de Tether), formada por **dos partes conectadas**:
+
+1. **Mi pasaporte, para el trabajador.** Cuenta lo que sabe hacer, por voz o por escrito; la IA le propone competencias oficiales y él las confirma o corrige. Arma un pasaporte con niveles de respaldo y recibe un primer paso verificable hacia la certificación oficial.
+2. **Red de oportunidades, para quien necesita un servicio o personal.** Personas, empresas e instituciones publican lo que necesitan; la app avisa a los trabajadores que califican; los interesados postulan, y quien publica elige a una o varias personas mirando sus pasaportes y opiniones. Al terminar, el trabajo se califica, y esa calificación vuelve al pasaporte como referencia.
+
+**La idea central:** *el trabajo que haces hoy se convierte en la prueba que te faltaba.* Cada trabajo conseguido en la Red suma una referencia; las referencias respaldan la certificación, y la certificación abre mejores oportunidades. En el camino, la app ayuda a formalizarse por dos lados: competencias certificadas por el MTPE y trabajo registrado ante SUNAT [C-34] [C-35] [C-36]. Así responde a lo que piden las bases: avanzar *"sin empezar de cero ni dejar de generar ingresos mientras lo logra"*.
+
+En el concurso es un prototipo, no un servicio oficial.
 
 **Lo que ya está hecho (Fase 0).**
 - Investigación del problema con fuentes oficiales.
 - Base de datos con los 449 estándares de competencia del MTPE.
 - Prueba técnica de QVAC. La voz a texto en español funciona: Parakeet tuvo 4,3 % y 5,1 % de error por palabra en audio sintético [C-26]. Relacionar el relato con competencias oficiales no es confiable con un modelo de 4B. Con 8B no se vieron aprobaciones absurdas en 2 casos, pero sin un set de prueba con respuestas correctas es solo una hipótesis (D-010).
-- Auditoría integral hecha por Codex (`docs/auditoria/`) y revisada en la v0.4: se adoptaron sus mejoras a la idea y sus correcciones de rigor (sección 15.1).
+- Auditoría integral hecha por Codex (`docs/auditoria/`) y revisada en la v0.4: se adoptaron sus mejoras a la idea y sus correcciones de rigor (sección 19.2).
+- Concepto de dos partes y reorganización de este plan (v0.5).
+
+**Lo que falta decidir.** Varias reglas de la Red están marcadas **por confirmar** en el registro de decisiones (sección 17): D-021, D-023, D-024, D-027 y D-028, la regla de obligatoriedad del RUC en D-022 y la calificación de ida y vuelta en D-026.
 
 ---
 
@@ -127,19 +174,51 @@ El trabajador informal **sí tiene** lo que piden las empresas (experiencia, res
 
 ---
 
-## 4. La solución propuesta: "Pasaporte de Oficio" (provisional)
+# Parte II. La solución
 
-> El nombre y el alcance final se deciden con el equipo en el Open Day. Esta sección describe la propuesta que llevamos.
+## 4. La solución en una página
 
-### 4.1 Usuarios
+### 4.1 Las dos partes
 
-| Usuario | Qué necesita |
-|---|---|
-| **Trabajador informal** (usuario principal) | Saber qué sabe hacer en lenguaje oficial, qué trabajos mejores tiene cerca y cómo llegar a ellos sin dejar de ganar |
-| **Empleador** | Confiar en lo que el postulante dice que sabe hacer |
-| **MTPE / centros de certificación** | Que más gente llegue a certificarse. A futuro, saber qué oficios no tienen estándar (potencial; no se construye en el concurso) |
+| | Parte 1: Mi pasaporte | Parte 2: Red de oportunidades |
+|---|---|---|
+| **Para quién** | El trabajador | Quien necesita un servicio o personal: personas, empresas e instituciones |
+| **Qué resuelve** | Nombrar, respaldar y certificar lo que sabe hacer | Conseguir trabajo hoy, mientras avanza |
+| **Qué hace la IA** | Traduce el relato a competencias oficiales; la persona confirma | Traduce el pedido a competencias oficiales; quien publica confirma |
+| **Resultado** | Un pasaporte con niveles de respaldo | Trabajos hechos y calificados, que vuelven al pasaporte como referencias |
 
-### 4.2 Flujo
+### 4.2 El círculo virtuoso
+
+```
+Mi pasaporte ──► acceso a la Red ──► trabajos ──► calificaciones
+     ▲                                                  │
+     │                                                  ▼
+mejores oportunidades ◄── certificación ◄── referencias en el pasaporte
+```
+
+Cada vuelta deja algo que hoy el trabajador informal no tiene: un historial de trabajos reales, con referencias, que lo acerca a la certificación y a mejores empleos.
+
+### 4.3 Formalidad por dos lados
+
+Según el INEI, un trabajador independiente es informal cuando su negocio no está registrado en SUNAT, aunque esté certificado [C-34] [C-35]. Certificarse y formalizarse son cosas distintas, y la app acompaña las dos:
+
+| Formalidad | Qué demuestra | Quién la da | Qué hace la app |
+|---|---|---|---|
+| **De competencias** | Que sabe hacer el trabajo | El MTPE, con más de 400 centros autorizados [C-33] | Lo prepara y lo lleva a certificarse (Parte 1, paso 6) |
+| **Del trabajo** | Que su trabajo está registrado | SUNAT, con RUC y recibo por honorarios, si es independiente [C-36]; la planilla con seguridad social, si es empleado [C-34] | Lo guía para sacar su RUC y emitir su recibo; se propone que sea obligatorio para pedidos de empresas e instituciones (D-022, regla por confirmar) |
+
+### 4.4 Qué gana cada actor
+
+- **El trabajador:** ingresos mientras avanza, un historial que hoy no tiene y un camino claro hacia la certificación y la formalidad.
+- **Quien publica** (persona, empresa o institución): encuentra a alguien confiable, con competencias y referencias que puede revisar antes de elegir.
+- **El Ministerio de Trabajo:** más personas llegan a su certificación y a empleos formales. A futuro, de forma agregada y anónima, podría ver qué oficios se piden y cuáles no tienen estándar. Esto no se construye en el concurso.
+- **Tether:** su IA (QVAC) resuelve un problema público en los dos lados de la app, cuidando los datos de las personas.
+
+---
+
+## 5. Parte 1: Mi pasaporte
+
+### 5.1 Flujo
 
 1. **Cuéntame tu chamba.** El trabajador cuenta con sus palabras lo que hace ("arreglo celulares, cambio pantallas…"), **por voz o por escrito**, con las mismas funciones en ambos casos (D-013). Luego revisa lo que la app entendió y puede corregirlo antes de seguir.
 2. **Esto es lo que sabes hacer.** La IA separa el relato en actividades y **propone** los estándares oficiales del MTPE que podrían corresponder, como preguntas simples: "¿Cortas piezas de tela siguiendo un molde?". La persona responde *Sí, lo hago*, *A veces o con ayuda*, *No* o *No estoy seguro*, y nada viene marcado de antemano (D-004). Cada propuesta muestra la frase del relato de la que salió. Si la persona corrige o borra esa frase, desaparece todo lo que dependía de ella: **corrección en cascada** (D-012).
@@ -152,9 +231,11 @@ El trabajador informal **sí tiene** lo que piden las empresas (experiencia, res
 
    No hay porcentajes de compatibilidad ni mensajes de "perfil completo".
 6. **Tu primer paso.** La app pregunta en lenguaje simple por horario, presupuesto y si la persona puede desplazarse, con las opciones "no sé" y "prefiero no decir". Solo recomienda opciones verificables que encajen (D-016): un curso de CAPACITA-T, un centro de certificación autorizado u otra fuente oficial. Según el MTPE, la evaluación para certificarse se hace principalmente en el propio puesto [C-11b]; las condiciones de cada centro (costo, lugar, horario) se verifican caso por caso. Si no hay ninguna opción compatible, se dice y se ofrece ajustar las condiciones.
-7. **Tu pasaporte.** Resume lo que la persona sabe hacer, con un **nivel de respaldo** para cada afirmación (sección 4.3). Es privado por defecto. Antes de compartir se muestra exactamente lo que verá el empleador ("recibo de lo compartido"), y compartir es voluntario (D-014). *Pendiente de diseño con el MTPE: cómo se valida un pasaporte compartido.*
+7. **Tu pasaporte.** Resume lo que la persona sabe hacer, con un **nivel de respaldo** para cada afirmación (sección 5.2). Es privado por defecto. Antes de compartir se muestra exactamente lo que verá el empleador ("recibo de lo compartido"), y compartir es voluntario (D-014). *Pendiente de diseño con el MTPE: cómo se valida un pasaporte compartido.*
 
-### 4.3 Niveles de respaldo del pasaporte
+**Para entrar a la Red de oportunidades** (Parte 2), el trabajador verifica su identidad y suma al menos una referencia. Para postular a pedidos de empresas e instituciones necesita, además, RUC (sección 7).
+
+### 5.2 Niveles de respaldo del pasaporte
 
 | Nivel | Qué significa | Ejemplo |
 |---|---|---|
@@ -165,8 +246,94 @@ El trabajador informal **sí tiene** lo que piden las empresas (experiencia, res
 
 No es una escala automática: subir una foto o recibir una referencia no convierte una habilidad en "certificada". Ninguna afirmación dice "certificado por IA".
 
-### 4.4 Qué la hace distinta
+---
 
+## 6. Parte 2: Red de oportunidades
+
+> Las reglas de esta parte son nuevas (v0.5). Varias están **por confirmar** (sección 17) y la auditoría del 20-10 no las evaluó (sección 19.3).
+
+### 6.1 Quién publica y qué se publica
+
+**Quién publica (D-024, por confirmar).** Personas que necesitan algo puntual en su casa (arreglar un celular, coser uniformes) y, sobre todo, empresas e instituciones: talleres, colegios y municipalidades. Para arrancar se prioriza la demanda institucional, porque publica pedidos más grandes y recurrentes, está más cerca del empleo formal y suele necesitar comprobante.
+
+**Qué se publica (D-023, por confirmar).**
+
+| Tipo | Ejemplo | Relación entre las partes | Cómo se formaliza |
+|---|---|---|---|
+| **Servicio puntual** (tipo freelance) | "Necesitamos uniformes para tres aulas" | El trabajador presta el servicio por su cuenta | Recibo por honorarios electrónico [C-36] |
+| **Empleo** | "Taller de confecciones busca operaria de costura" | La empresa contrata al trabajador | En planilla, con seguridad social [C-34]; se conecta con Empleos Perú |
+
+### 6.2 Flujo
+
+1. **Publicar.** Quien necesita algo lo describe con sus palabras, por voz o por escrito: "Necesito una costurera para hacer los uniformes del colegio". Con el mismo traductor de la Parte 1, la IA propone las competencias oficiales que se requieren (costura de prendas, corte de piezas), y quien publica las confirma o corrige (D-028). También indica la zona, las fechas, el tipo (servicio o empleo), el pago ofrecido o "a convenir" y si exige certificación.
+2. **Avisar.** La app avisa a los trabajadores que califican, según reglas visibles (sección 6.3). Ninguna IA elige ni ordena a las personas (D-025).
+3. **Postular.** Cada trabajador decide si postula. Recién entonces quien publica puede ver su pasaporte, con lo que el trabajador eligió mostrar (D-014).
+4. **Elegir.** Quien publica compara a los postulantes: sus competencias con el nivel de respaldo de cada una, las opiniones de trabajos anteriores y la zona. Puede filtrar "solo certificados" y elige a una o varias personas.
+5. **Trabajar y pagar.** Las partes se coordinan. En la primera versión, el pago se hace fuera de la app (D-027): si es un servicio, el trabajador emite su recibo por honorarios; si es un empleo, la empresa lo pone en planilla.
+6. **Calificar.** Al terminar, quien publicó califica el trabajo: cumplimiento, calidad, puntualidad y trato. Se propone que el trabajador también califique a quien lo contrató: pago a tiempo y trato (D-026).
+7. **Volver al pasaporte.** La calificación entra al pasaporte del trabajador como **referencia de un trabajo real hecho en la Red**, con su fecha. Cuando suma referencias, la app le sugiere certificarse (Parte 1, paso 6).
+
+### 6.3 A quién le llega un aviso
+
+Un trabajador recibe el aviso de un pedido cuando se cumplen todas estas condiciones:
+
+- tiene **confirmadas** en su pasaporte las competencias que pide el pedido. Si el pedido no corresponde a ningún estándar oficial (por ejemplo, reparar celulares), se avisa a quienes **declararon esa actividad** fuera del catálogo, y así se indica (D-011);
+- su **nivel de acceso** le permite ese tipo de pedido (sección 7.1);
+- está en la **zona** que eligió para trabajar;
+- tiene **RUC**, si el pedido es de una empresa o institución (D-022);
+- **activó los avisos** para ese tipo de trabajo.
+
+Los avisos no exponen a nadie: quien publica solo ve a quienes deciden postular.
+
+### 6.4 Confianza y seguridad
+
+- **Verificación de identidad de los dos lados:** el trabajador, para entrar a la Red; quien publica, para publicar, sobre todo si el servicio es en su casa. Cómo se verifica está pendiente (sección 16, pregunta 11).
+- **Se califica el trabajo, no a la persona.** No se aceptan comentarios sobre edad, género, origen o apariencia: se pueden reportar y se retiran.
+- **Botón de reporte** de abusos, desde cualquiera de los dos lados.
+- **La app conecta, no emplea.** El acuerdo es entre las partes. La responsabilidad legal de la plataforma está por evaluar (R18).
+
+---
+
+## 7. Cómo se conectan las dos partes
+
+### 7.1 Niveles de acceso a la Red (D-021, por confirmar)
+
+| Nivel del trabajador | Qué puede hacer en la Red |
+|---|---|
+| **Declarado** | Arma su pasaporte y recibe su primer paso. Todavía no aparece en la Red |
+| **Verificado:** identidad verificada y al menos una referencia | Postula a servicios puntuales y aparece como "en camino a certificarse" |
+| **Certificado** en al menos una competencia | Aparece destacado con la insignia oficial y puede postular también a empleos |
+
+Quien publica puede filtrar "solo certificados". Santiago planteó al inicio que solo entraran personas certificadas. El acceso por niveles es una propuesta para no dejar fuera a quien todavía no se certifica, ni a quien tiene un oficio sin estándar, como Jhon.
+
+### 7.2 Formalización en el camino (D-022)
+
+- La app explica en lenguaje simple qué es el RUC y cómo emitir un recibo por honorarios electrónico, paso a paso [C-36].
+- El RUC es **obligatorio** para postular a pedidos de empresas e instituciones, que suelen pedir comprobante, y **recomendado** para pedidos de personas. Esta regla está por confirmar.
+- Probablemente a muchas personas les dé temor el RUC por los impuestos y los trámites. Es una hipótesis que hay que validar con trabajadores (R16).
+
+### 7.3 La historia para el pitch (propuesta)
+
+**Rosa, costurera en Juliaca** (persona ficticia):
+
+1. Cuenta su trabajo en un minuto. La app le propone "costura de prendas de vestir" y "corte de piezas", y ella confirma.
+2. Con su identidad verificada y la referencia de una clienta, entra a la Red como "en camino a certificarse".
+3. Un colegio de Juliaca publica: "Necesitamos uniformes para tres aulas". La app avisa a las costureras de la zona con esas competencias.
+4. Rosa postula, el colegio revisa su pasaporte y la elige. Rosa emite su recibo por honorarios.
+5. El colegio la califica, y su pasaporte gana una referencia de un trabajo real.
+6. *Seis meses después*, con varias referencias, Rosa se certifica y un taller de confecciones la contrata en planilla.
+
+**Jhon, técnico de celulares** (persona ficticia). Su oficio no aparece en el catálogo oficial [C-24]. Igual entra a la Red con referencias de sus clientes y recibe pedidos de reparación de celulares, marcados como actividad fuera del catálogo.
+
+---
+
+## 8. Qué la hace distinta, sus límites y su encaje con el reto
+
+### 8.1 Qué la hace distinta
+
+- **El pasaporte sirve para algo hoy.** La Red convierte el perfil en trabajo, y cada trabajo en una referencia (D-020, D-026).
+- **Formalidad por dos lados.** Competencias certificadas por el MTPE y trabajo registrado ante SUNAT (D-022).
+- **El mismo traductor para los dos lados.** El trabajador y quien publica hablan con sus palabras; la IA lo traduce a competencias oficiales y las personas confirman (D-028).
 - **Voz o texto, sin formularios largos.** Pensada para quien no escribe mucho ni conoce términos técnicos (D-013).
 - **La persona corrige a la IA.** Ve de dónde sale cada propuesta y, si la corrige, todo lo que dependía de ella se ajusta solo (D-012).
 - **Derecho a no encajar.** No obliga a nadie a ponerse la etiqueta de un oficio ajeno (D-011).
@@ -176,7 +343,7 @@ No es una escala automática: subir una foto o recibir una referencia no convier
 - **Privacidad por diseño.** La IA corre en infraestructura propia con QVAC, sin nube de terceros.
 - **Potencial futuro: datos para el MTPE.** De forma agregada y anónima, podría mostrar qué oficios no tienen estándar para priorizar nuevos estándares. No se construye en el concurso.
 
-### 4.5 Qué NO es (fuera de alcance)
+### 8.2 Qué NO es
 
 - **No certifica.** La certificación oficial la hace el MTPE con centros autorizados. Nosotros orientamos y preparamos.
 - **No es un servicio oficial.** En el concurso es un prototipo y se rotula siempre así (R8).
@@ -185,47 +352,77 @@ No es una escala automática: subir una foto o recibir una referencia no convier
 - **No muestra porcentajes** de empleabilidad o compatibilidad, ni mensajes de "perfil completo".
 - **No fuerza a nadie** a encajar en un oficio ajeno.
 - **No inventa** cursos, vacantes ni demanda. Si no hay datos, lo dice.
+- **No es una agencia de empleo ni un empleador.** Conecta a las partes; el acuerdo es entre ellas.
+- **No procesa pagos** en la primera versión, tampoco con USDT (D-027).
+- **No elige ni ordena candidatos con IA.** Elige quien publica (D-025).
+- **No es una app de cachuelos informales.** Empuja hacia la certificación y la formalización; se propone exigir RUC para pedidos de empresas e instituciones (D-022, regla por confirmar).
 
-### 4.6 Cómo responde a la rúbrica
+### 8.3 Cómo responde a las bases del reto
+
+| Lo que piden las bases | Cómo lo cubrimos |
+|---|---|
+| Identificar las competencias de quien aprendió en la práctica, sin certificados | Parte 1, pasos 1 a 3 |
+| Mostrar ocupaciones compatibles con demanda en su territorio | Parte 1, paso 5 |
+| Proponer un primer paso formativo realista según tiempo, recursos e intereses | Parte 1, paso 6 |
+| Que las competencias puedan presentarse de forma creíble ante un empleador | Niveles de respaldo (sección 5.2) y referencias de trabajos reales hechos en la Red (sección 6) |
+| Acceder a un mejor empleo "sin empezar de cero ni dejar de generar ingresos mientras lo logra" | Red de oportunidades: ingresos mientras avanza y camino a empleos (sección 6) |
+| Integración al portal de empleo de gob.pe, con un backend que corre IA sobre QVAC | Arquitectura (sección 10) |
+
+### 8.4 Cómo responde a la rúbrica
 
 | Criterio | Cómo lo cubrimos |
 |---|---|
-| Comprensión del reto (25 %) | Datos oficiales verificados; indicio propio de que el catálogo no cubre oficios comunes como la reparación de celulares [C-24]; insights del Open Day |
-| Prototipo (25 %) | Recorrido navegable por voz o texto, con QVAC funcionando en local y la persona corrigiendo y confirmando |
-| Creatividad (20 %) | Corrección en cascada, derecho a no encajar, pasaporte con niveles de respaldo y primer paso según la realidad de la persona |
-| Viabilidad (20 %) | Usa estándares, certificación (más de 400 centros autorizados [C-33]) y portal que ya existen; IA local factible (sección 7) |
-| Storytelling (10 %) | Un caso que el catálogo cubre (Rosa, costurera en Juliaca) y uno que no (Jhon, técnico de celulares en SJL). Ambas son personas ficticias con datos reales |
+| Comprensión del reto (25 %) | Datos oficiales verificados; formalidad entendida como dos cosas distintas, según el INEI [C-34] [C-35]; indicio de que el catálogo no cubre oficios comunes como la reparación de celulares [C-24]; insights del Open Day |
+| Prototipo (25 %) | Propuesta: la Parte 1 funcionando con QVAC (voz o texto, corrección y pasaporte) y la Parte 2 navegable con datos simulados y rotulados. Se decide con el equipo |
+| Creatividad (20 %) | Círculo virtuoso trabajo → referencia → certificación; el mismo traductor para los dos lados; formalidad por dos lados; corrección en cascada; derecho a no encajar |
+| Viabilidad (20 %) | Se apoya en lo que ya existe: certificación (más de 400 centros autorizados [C-33]), recibo por honorarios de SUNAT [C-36] y Empleos Perú; arranque con demanda institucional (D-024); IA local factible (sección 12) |
+| Storytelling (10 %) | La historia de Rosa de punta a punta y el caso de Jhon (sección 7.3) |
 
-### 4.7 Ideas complementarias (para evaluar con el equipo)
+---
 
-Vienen de la auditoría (`docs/auditoria/06_PROPUESTAS_INNOVACION.md`). Son ideas, no decisiones:
+## 9. Ideas complementarias (para evaluar con el equipo)
+
+Son ideas, no decisiones. Las cuatro primeras vienen de la auditoría (`docs/auditoria/06_PROPUESTAS_INNOVACION.md`); las tres últimas surgieron con la Red de oportunidades (v0.5):
 
 - **Modo acompañante.** Un familiar u orientador ayuda con el celular, pero la persona decide qué declarar y qué compartir. Al terminar, el acompañante pierde el acceso.
 - **Pausa segura en un celular compartido.** Un botón "terminar y ocultar mis datos" limpia la pantalla; al volver, el relato no aparece en la pantalla de inicio.
 - **Costo de oportunidad de un curso.** Muestra cuántas horas y traslados exige cada opción para que la persona compare. No calcula ingresos si ella no los da.
 - **Microevaluaciones prácticas.** Situaciones concretas del oficio para que la persona vea qué le conviene practicar. Requieren rúbricas de especialistas y nunca certifican.
+- **Pagos protegidos dentro de la app.** El dinero se libera cuando el trabajo se confirma. Suma confianza, pero también complejidad y regulación; no va en la primera versión (D-027).
+- **Equipos para pedidos grandes.** Varias costureras se juntan para un pedido grande, cada una con su pasaporte.
+- **Pedidos recurrentes.** Instituciones que publican el mismo pedido cada temporada, por ejemplo uniformes al inicio de cada año escolar.
 
 ---
 
-## 5. Arquitectura técnica (propuesta)
+# Parte III. Cómo lo haremos
+
+## 10. Arquitectura técnica (propuesta)
 
 ```
-[Celular / navegador del trabajador]
-        │  audio o texto, respuestas, fotos (opcionales)
+[Celular o navegador]
+   ├─ Trabajador: audio o texto, respuestas, fotos (opcionales)
+   └─ Quien publica: pedido con sus palabras, elección, calificación
+        │
         ▼
-[Módulo web en el portal de empleo de gob.pe]  ← prototipo: maqueta, NO sitio oficial
+[Módulo en el portal de empleo de gob.pe]  ← prototipo: maqueta, NO sitio oficial
+   ├─ Parte 1: Mi pasaporte
+   └─ Parte 2: Red de oportunidades (pedidos, avisos, postulaciones, calificaciones)
         │
         ▼
 [Backend Node.js del MTPE con QVAC]  ← los datos no salen del ecosistema usuario/MTPE
    ├─ Voz a texto: Parakeet TDT 0.6B v3
-   ├─ Actividades y preguntas simples: Qwen3 (4B o mayor)
+   ├─ Relato o pedido → actividades → competencias propuestas: Qwen3 (4B o mayor)
    ├─ Búsqueda por significado: EmbeddingGemma 300M + base vectorial local de QVAC
-   └─ Cálculos sin IA: cercanía a perfiles, demanda por región
+   └─ Reglas sin IA: cercanía a perfiles, filtros del primer paso, niveles de acceso y a quién avisar
         │
         ▼
-[Datos oficiales]  Matriz de estándares MTPE · Demanda ocupacional (EDO) · CNO 2015
+[Datos oficiales]  Estándares MTPE · Demanda ocupacional (EDO) · CAPACITA-T · Centros de certificación
+[Por acordar]      Verificación de identidad · SUNAT · Empleos Perú · Notificaciones
 ```
 
+- **La IA es la misma en las dos partes:** traduce a competencias oficiales lo que dicen las personas, sean trabajadores o quienes publican. A quién avisar, cómo filtrar y cómo ordenar se decide con reglas visibles, sin IA (D-025).
+- **Integraciones externas** (identidad, SUNAT, Empleos Perú, notificaciones): en el concurso se simulan y se rotulan como simuladas. En un piloto real dependen de acuerdos con cada institución (sección 16).
+- **Notificaciones:** canal por definir (en la app o por SMS). Se evitan canales que entreguen datos de las personas a terceros.
 - **Por qué backend y no navegador:** QVAC corre en Node.js/Bare y en Android/iOS (Expo, solo dispositivo físico), pero no en el navegador (D-006). El reto pide justamente un backend con QVAC.
 - **App móvil:** posible en una fase posterior. En el celular correría la parte liviana (voz). La parte pesada iría al backend.
 - **Qué significa "local":** la IA corre dentro de la infraestructura autorizada (el backend), no en servicios de terceros. El audio sí viaja del celular al backend, y debe ir cifrado: no se promete que no salga del teléfono.
@@ -234,7 +431,7 @@ Vienen de la auditoría (`docs/auditoria/06_PROPUESTAS_INNOVACION.md`). Son idea
 
 ---
 
-## 6. Datos
+## 11. Datos
 
 | Conjunto | Estado | Archivo | Fuente |
 |---|---|---|---|
@@ -244,18 +441,21 @@ Vienen de la auditoría (`docs/auditoria/06_PROPUESTAS_INNOVACION.md`). Son idea
 | Ocupaciones CNO 2015 (códigos y nombres) | ⚠️ Bloqueado | `datos/fuentes/inei_cno_2015.pdf` | El texto del PDF sale desordenado (D-007); buscar otra fuente |
 | Centros de certificación autorizados | ⏳ Pendiente | — | [Directorio "Certifícate" del MTPE](https://mtpe.trabajo.gob.pe/certificatuscompetencias/certificate/). Hay más de 400 centros [C-33]. Curar los del oficio y territorio de la demo, verificando autorización, costo, lugar y contacto |
 | Cursos gratuitos CAPACITA-T | ⏳ Pendiente | — | [Catálogo oficial del MTPE](https://capacitacionlaboral.trabajo.gob.pe/cursos/). Un certificado de curso no equivale a una certificación de competencias |
+| Pedidos, trabajadores y calificaciones para la demo de la Red | ⏳ Pendiente | — | Datos **simulados** y rotulados como tales, con personas e instituciones ficticias |
 
 Reglas: `datos/fuentes/` no se edita; todo lo procesado sale de `datos/scripts/`.
 
 ---
 
-## 7. Prueba técnica de QVAC (Fase 0)
+## 12. Prueba técnica de QVAC (Fase 0)
+
+> La prueba cubre solo la Parte 1: del relato a las competencias. Aplicar el mismo método a los pedidos de la Parte 2 (D-028) todavía no se ha probado.
 
 Prueba desechable en `spike-qvac/`. Equipo de prueba: MacBook con Apple M5 y 16 GB de RAM, usando GPU. Audios: dos **personas ficticias** generadas con voz sintética (voz "Paulina", es-MX), sin ruido.
 
 La calidad de la voz a texto se mide con la **tasa de error por palabra (WER)**: palabras sustituidas, omitidas o agregadas, divididas entre las palabras del guion (D-018). La medida original de `voz.mjs` ("% de palabras del guion") solo contaba cuántas palabras del guion aparecían, sin importar el orden ni las palabras de más, así que no medía precisión [C-26].
 
-### 7.1 Resultados
+### 12.1 Resultados
 
 | Etapa | Resultado | Detalle |
 |---|---|---|
@@ -269,7 +469,7 @@ La calidad de la voz a texto se mide con la **tasa de error por palabra (WER)**:
 | "Ocupación puente" por similitud | ❌ Para Jhon sugiere extintores o luminotecnia en lugar de "Soporte técnico de computadoras y redes" | Mismo archivo |
 | Cobertura del catálogo | Indicio: ninguno de los 449 estándares menciona celulares o electrónica [C-24] | Lo más cercano para Jhon: "Soporte técnico de computadoras y redes" |
 
-### 7.2 Conclusiones
+### 12.2 Conclusiones
 
 1. La **voz en español funciona** y es rápida: Parakeet tuvo 4,3 % y 5,1 % de error por palabra [C-26]. Pero son audios sintéticos y limpios: falta probar con voces reales, ruido y acento peruano. Con esta medida, que "treinta y cuatro" salga como "34" también cuenta como error.
 2. La IA local **sí sirve para entender el relato** (separar actividades).
@@ -285,7 +485,7 @@ La calidad de la voz a texto se mide con la **tasa de error por palabra (WER)**:
 
 ---
 
-## 8. Plan de trabajo
+## 13. Plan de trabajo
 
 ### Fase 0: Preparación (20–22 oct)
 - [x] Investigar el concurso y la inscripción (20-10)
@@ -298,31 +498,39 @@ La calidad de la voz a texto se mide con la **tasa de error por palabra (WER)**:
 - [x] Resultado de Qwen3 8B y conclusión de la prueba (20-10)
 - [x] Revisión de la auditoría de Codex: mejoras a la idea y correcciones de rigor pasadas al plan v0.4 (21-10)
 - [x] Resultados de pruebas con audio real fuera de git (21-10)
-- [ ] Prueba con audio real de una persona (Santiago consigue a alguien)
-- [ ] Búsqueda a nivel de perfil para el recall y la ocupación puente (sección 7.2)
+- [x] Concepto de dos partes: Mi pasaporte y Red de oportunidades (22-10)
+- [x] Reorganización del plan en cuatro partes, v0.5 (22-10)
+- [ ] Prueba con audio real: Santiago graba dos audios (el guion de Jhon y un personaje de cocina) y luego una persona conocida
+- [ ] Búsqueda a nivel de perfil para el recall y la ocupación puente (sección 12.2)
 - [ ] Confirmar inscripción (correo del 21-10)
-- [ ] Bocetos de las pantallas del flujo (4.2), incluidas la corrección, el caso "no encajas" y el pasaporte con niveles de respaldo
+- [ ] Bocetos de las pantallas de la Parte 1 (5.1), incluidas la corrección, el caso "no encajas" y el pasaporte con niveles de respaldo
+- [ ] Bocetos de las pantallas de la Parte 2 (6.2): publicar, aviso, postular, elegir y calificar
 - [ ] Casos de personas ficticias con datos reales (Rosa, Jhon y al menos uno rural/agrícola)
 - [ ] Demanda ocupacional del territorio de la demo (informe EDO 2026 regional)
 - [ ] Curar de 3 a 5 primeros pasos verificables (cursos CAPACITA-T y centros autorizados) para los oficios de Rosa y Jhon
-- [ ] Pitch de 1 minuto de la idea para presentarla al equipo en el Open Day
+- [ ] Pitch de 1 minuto de la idea para presentarla al equipo en el Open Day, con la historia de la sección 7.3
+- [ ] Confirmar las decisiones marcadas "por confirmar" (sección 17)
+- [ ] Auditoría de la v0.5, que incluye la Red de oportunidades (sección 19.3)
 
 ### Fase 1: Open Day (vie 23-10)
-- [ ] Escuchar los insights del MTPE y anotarlos en este plan (sección 11)
-- [ ] Hacer las preguntas abiertas (sección 11)
+- [ ] Escuchar los insights del MTPE y anotarlos en este plan (sección 16)
+- [ ] Hacer las preguntas abiertas (sección 16)
 - [ ] Presentar la idea al equipo y decidir juntos (registrar como decisión)
-- [ ] Revisar con el equipo las recomendaciones pendientes de la auditoría (sección 15.1) y registrar cuáles se adoptan
-- [ ] Repartir roles (sección 9) e invitar al equipo al repositorio
+- [ ] Presentar al equipo las dos partes de la app y las decisiones por confirmar (sección 17)
+- [ ] Revisar con el equipo las recomendaciones pendientes de la auditoría (sección 19.2) y registrar cuáles se adoptan
+- [ ] Repartir roles (sección 14) e invitar al equipo al repositorio
 
 ### Fase 2: Workshops (sáb 24-10)
 - [ ] Validar el flujo con facilitadores de Innova Ulima y Tether
 - [ ] Resolver dudas técnicas de QVAC con Tether
-- [ ] Cerrar el alcance del prototipo (qué pantallas y qué parte funciona de verdad), considerando la propuesta de alcance acotado de la auditoría (sección 15.1)
+- [ ] Decidir con el equipo qué parte de la Red se construye y qué se simula
+- [ ] Cerrar el alcance del prototipo (qué pantallas y qué parte funciona de verdad), considerando la propuesta de alcance acotado de la auditoría (sección 19.2)
 
 ### Fase 3: Desarrollo (lun 26 – jue 29-10)
+*Propuesta; el reparto final se decide con el equipo (D-019).*
 - [ ] 26-10: estructura del prototipo + backend QVAC mínimo (⚠️ Santiago tiene el comité de Pampa Verde ese día)
-- [ ] 27-10: flujo completo navegable (voz o texto → revisión y corrección → competencias → opciones cercanas → primer paso → pasaporte)
-- [ ] 28-10: pruebas con usuarios reales (al menos 3 personas) + ajustes
+- [ ] 27-10: Parte 1 completa (voz o texto → revisión y corrección → competencias → opciones cercanas → primer paso → pasaporte)
+- [ ] 28-10: Parte 2 con datos simulados (publicar → avisar → postular → elegir → calificar → referencia en el pasaporte) + pruebas con usuarios reales (al menos 3 personas)
 - [ ] 29-10: pitch, ensayo con cronómetro (3 min) y respuestas a preguntas probables
 
 ### Fase 4: Demo Day (vie 30-10)
@@ -331,7 +539,7 @@ La calidad de la voz a texto se mide con la **tasa de error por palabra (WER)**:
 
 ---
 
-## 9. Equipo y roles
+## 14. Equipo y roles
 
 Equipo de 5, asignado en el Open Day. Roles propuestos (se ajustan con el equipo):
 
@@ -342,10 +550,11 @@ Equipo de 5, asignado en el Open Day. Roles propuestos (se ajustan con el equipo
 | Diseño UX | Pantallas, pruebas con usuarios | por definir |
 | Investigación de usuario | Entrevistas con trabajadores reales | por definir |
 | Pitch y storytelling | Guion, diapositivas, ensayo | por definir |
+| Alianzas y demanda | Quién publica en la Red (colegios, talleres, municipalidades) y qué gana con ello | por definir |
 
 ---
 
-## 10. Riesgos y mitigaciones
+## 15. Riesgos y mitigaciones
 
 | # | Riesgo | Probabilidad / impacto | Mitigación |
 |---|---|---|---|
@@ -360,10 +569,18 @@ Equipo de 5, asignado en el Open Day. Roles propuestos (se ajustan con el equipo
 | R9 | Usar datos personales reales | Baja / alto | Personas ficticias en las pruebas. Audios reales solo con consentimiento, sin apellido, DNI ni dirección; el audio y sus resultados quedan en `spike-qvac/audio/reales/` (excluida de git, D-017) y se borran al terminar. Al revisar resultados con un asistente de IA (Claude o Codex), el texto pasa por ese servicio: se revisan métricas y códigos, no el relato completo |
 | R10 | Prometer más de lo que la solución hace: certificación, integración oficial, vacantes o porcentajes | Media / alto | Niveles de respaldo (D-014), sin porcentajes (D-015), primer paso solo verificable (D-016) y rótulo de prototipo (R8) |
 | R11 | Intentar cumplir en 4 días exigencias de un producto real (seguridad, accesibilidad, pruebas automáticas) y no llegar al Demo Day | Media / alto | Las recomendaciones de construcción se revisan después del Open Day (D-019). En el concurso se muestran como ruta a producción, sin construirlas |
+| R12 | La Red arranca vacía: sin pedidos no llegan trabajadores, y sin trabajadores no llegan pedidos | Alta / alto | Empezar con demanda institucional (D-024), un oficio y una región; acceso por niveles para que haya trabajadores desde el inicio (D-021) |
+| R13 | Inseguridad en servicios a domicilio | Media / alto | Verificación de identidad de los dos lados, calificaciones y botón de reporte (sección 6.4) |
+| R14 | Sesgos o discriminación al elegir o al calificar | Media / alto | La IA no elige ni ordena (D-025); se califica el trabajo, no a la persona; criterios visibles; reportes |
+| R15 | Que la Red se vea como una app de cachuelos que mantiene la informalidad | Media / alto | Formalidad por dos lados (D-022) y empleos en planilla (D-023) |
+| R16 | Temor al RUC y a los impuestos (hipótesis) | Media / medio | Explicación simple y paso a paso; obligatorio solo para pedidos de empresas e instituciones; validarlo con trabajadores |
+| R17 | La Red duplica el alcance del prototipo para 4 días | Alta / alto | Parte 2 con datos simulados y rotulados; lo que se construye se decide con el equipo (D-019, R11) |
+| R18 | Responsabilidad legal de la plataforma si un servicio sale mal | Media / alto | La app conecta y no emplea; términos claros; consultarlo con mentores (sección 16, pregunta 13) |
+| R19 | La auditoría del 20-10 no evaluó la Red de oportunidades | Alta / medio | Nueva auditoría de la v0.5 antes del desarrollo (sección 19.3) |
 
 ---
 
-## 11. Preguntas abiertas e insights del Open Day
+## 16. Preguntas abiertas e insights del Open Day
 
 **Preguntas para el MTPE y Tether:**
 1. ¿Existe una versión digital de los perfiles ocupacionales con unidades de competencia y criterios de desempeño, más detallada que la matriz?
@@ -374,40 +591,56 @@ Equipo de 5, asignado en el Open Day. Roles propuestos (se ajustan con el equipo
 6. ¿Cómo imaginan que un empleador verifique las competencias?
 7. ¿Qué se considera una "integración demostrable" con el portal de gob.pe en un prototipo de concurso?
 8. ¿El MTPE puede compartir, en formato de datos, el catálogo de cursos y de centros de certificación por región?
+9. ¿Cuánto tarda y cuánto cuesta certificarse en un centro autorizado?
+10. ¿Al MTPE le interesaría una red de servicios con trabajadores verificados, o prefiere enfocarse en vacantes formales de Empleos Perú?
+11. ¿Es posible verificar la identidad de las personas (por ejemplo, con RENIEC o ID GOB.PE) en un piloto?
+12. ¿Se podría enlazar con SUNAT para guiar la obtención del RUC y la emisión del recibo por honorarios?
+13. Para los mentores: ¿qué responsabilidad tendría la plataforma si un servicio sale mal?
 
 **Insights del Open Day:** *(completar el 23-10)*
 
 ---
 
-## 12. Registro de decisiones
+# Parte IV. Control y auditoría
 
-| ID | Fecha | Decisión | Motivo | Alternativas descartadas |
-|---|---|---|---|---|
-| D-001 | 20-10-2026 | Repositorio privado en la cuenta `ssntiagocalderon-creator`; el equipo entra como colaborador | Compartir con el equipo y con Codex sin hacerlo público | Repo público |
-| D-002 | 20-10-2026 | Antes del Open Day solo se adelanta preparación (investigación, datos, prueba técnica), no el producto | Los insights del MTPE pueden cambiar el foco; el equipo debe co-crear; las bases piden seguir los procedimientos definidos durante el concurso | Llegar con la app terminada |
-| D-003 | 20-10-2026 | Voz a texto con Parakeet TDT 0.6B v3 | Mejor calidad y unas 10 veces más rápido que Whisper small (sección 7). *Motivo corregido en v0.4:* la cifra original "97 % frente a 88–96 %" medía cobertura de palabras, no precisión; con WER, Parakeet tuvo 5,1 % y 4,3 % de error frente a 22,0 % y 5,3 % de Whisper [C-26] | Whisper small |
-| D-004 | 20-10-2026 | La IA **propone** competencias, la **persona confirma** y el **MTPE certifica**. *Detallada por D-012 (v0.4).* | El modelo local de 4B inventa relaciones absurdas al decidir solo (sección 7) | Asignación automática de competencias |
-| D-005 | 20-10-2026 | Dos capas: estándar oficial cuando existe; "ocupación puente" cuando el oficio no tiene estándar. *Ajustada por D-011 (v0.4): el puente solo se muestra como exploración.* | El catálogo no cubre oficios como la reparación de celulares [C-24] (*v0.4: es un indicio, no una prueba exhaustiva*) | Mostrar solo estándares oficiales |
-| D-006 | 20-10-2026 | QVAC en un backend Node.js, no en el navegador | QVAC no corre en el navegador; el reto pide un backend con QVAC | IA en el navegador |
-| D-007 | 20-10-2026 | No usar las descripciones del cuerpo del CNO 2015 extraídas del PDF | El PDF mezcla columnas y atribuiría tareas a la ocupación equivocada | Extraer igual y corregir a mano |
-| D-008 | 20-10-2026 | *Reformulada como hipótesis por D-010 (v0.4).* Para verificar la relación actividad-estándar en el backend se usa Qwen3 8B (o mayor), un par a la vez | Con 4B aprobó pares absurdos; con 8B, 0 falsos positivos en los 2 casos de prueba (sección 7). Medir con más casos antes de darlo por cerrado | Qwen3 4B; juzgar todos los candidatos en una sola consulta (v1) |
-| D-009 | 20-10-2026 | Registrar la auditoría solicitada como trabajo documental, sin modificar código fuente ni adoptar sus propuestas como implementación aprobada | El encargo autoriza inspección, pruebas no destructivas y documentos; separar evidencia, hipótesis y recomendaciones. Las decisiones D-001 a D-008 se preservan; las conclusiones de calidad de 8B siguen requiriendo evaluación controlada | Implementar automáticamente las recomendaciones o interpretar dos ejemplos como validación suficiente |
-| D-010 | 21-10-2026 | D-008 pasa a ser hipótesis: Qwen3 8B es el **candidato** para verificar la relación actividad-estándar, no una decisión. Se decide con un set de relatos con respuestas correctas definidas de antemano | Dos casos ficticios no permiten saber si 8B comete menos errores o solo omite más (auditoría 03; C-30) | Dar por cerrado el uso de 8B |
-| D-011 | 21-10-2026 | Derecho a no encajar: si una actividad no calza con ningún estándar, se dice "no encontramos un estándar en este catálogo" y la actividad se conserva como declarada. Las ocupaciones parecidas solo se muestran como exploración, explicando qué comparten y qué no | La "ocupación puente" por similitud propuso oficios ajenos (sección 7) y el catálogo tiene vacíos [C-24]. Auditoría: I12, UX-08, IA-06 | Asignar siempre el estándar más parecido |
-| D-012 | 21-10-2026 | Trazabilidad y corrección en cascada: cada propuesta muestra la frase de la que salió; la persona responde *Sí, lo hago*, *A veces o con ayuda*, *No* o *No estoy seguro*, sin nada marcado de antemano; corregir o borrar una frase retira lo que dependía de ella | Evita que la persona acepte por autoridad y que la IA decida sola; en la prueba, la "confirmación" la hacía la IA (sección 7). Auditoría: I11, UX-02, IA-02 | Confirmar con sí/no sin mostrar el origen |
-| D-013 | 21-10-2026 | Voz y texto con las mismas funciones; la persona revisa y corrige la transcripción antes de seguir | Incluye a quien no puede o no quiere hablar, tiene el micrófono bloqueado o está en un lugar ruidoso o sin privacidad. Auditoría: UX-04 | Solo voz |
-| D-014 | 21-10-2026 | Pasaporte con niveles de respaldo por afirmación (declarado, con material aportado, con referencia, certificado oficialmente), privado por defecto. Antes de compartir se muestra exactamente lo que verá el empleador. Nunca "certificado por IA" | Credibilidad ante el empleador sin prometer más de lo que se prueba: una foto, una referencia o un QR no certifican una competencia. Auditoría: I05, I10, I15, SEG-04 | Pasaporte único con un QR "verificable" y sin niveles |
-| D-015 | 21-10-2026 | Opciones cercanas sin porcentajes ni "perfil completo": se muestran por separado lo que ya hace, lo que falta o no se ha evaluado y la demanda en su región con fuente, año y territorio | Contar estándares no mide aptitud ni probabilidad de contratación, y una proyección de demanda no es una vacante. Auditoría: IA-05, UX-03, INT-02 | "Estás a X pasos" o un porcentaje de compatibilidad |
-| D-016 | 21-10-2026 | Primer paso solo con ofertas verificables (CAPACITA-T, centros autorizados u otra fuente oficial), filtradas por el horario, el presupuesto y el desplazamiento que declare la persona. Si no hay opción compatible, se dice | No inventar cursos ni condiciones; el reto pide un primer paso "realista". Auditoría: I04, INT-03 | Recomendar cursos genéricos redactados por la IA |
-| D-017 | 21-10-2026 | Los resultados de pruebas con audio real se guardan en `spike-qvac/audio/reales/resultados/`, excluida de git | Los scripts guardaban el relato completo en `resultados/`, que sí se sube a GitHub. Auditoría: SEG-01 | Confiar en no hacer commit de esos archivos |
-| D-018 | 21-10-2026 | La calidad de la voz a texto se mide con la tasa de error por palabra (WER) | La medida original ("% de palabras del guion") no penaliza las palabras de más ni el orden, y exageraba la calidad [C-26]. Auditoría: IA-01 | Seguir usando "% de palabras del guion" |
-| D-019 | 21-10-2026 | Las recomendaciones de construcción de la auditoría (arquitectura, backlog B01–B34, seguridad, pruebas, estimaciones) y su propuesta de demo y pitch se revisan con el equipo después del Open Day; no se adoptan ahora | Todavía no hay equipo ni alcance acordado, y antes del Open Day solo se prepara (D-002) | Adoptarlas ahora |
+## 17. Registro de decisiones
+
+| ID | Fecha | Decisión | Motivo | Alternativas descartadas | Quién y estado |
+|---|---|---|---|---|---|
+| D-001 | 20-10-2026 | Repositorio privado en la cuenta `ssntiagocalderon-creator`; el equipo entra como colaborador | Compartir con el equipo y con Codex sin hacerlo público | Repo público | Claude, a pedido de Santiago · vigente |
+| D-002 | 20-10-2026 | Antes del Open Day solo se adelanta preparación (investigación, datos, prueba técnica), no el producto | Los insights del MTPE pueden cambiar el foco; el equipo debe co-crear; las bases piden seguir los procedimientos definidos durante el concurso | Llegar con la app terminada | Santiago, sobre propuesta de Claude · vigente |
+| D-003 | 20-10-2026 | Voz a texto con Parakeet TDT 0.6B v3 | Mejor calidad y unas 10 veces más rápido que Whisper small (sección 12). *Motivo corregido en v0.4:* la cifra original "97 % frente a 88–96 %" medía cobertura de palabras, no precisión; con WER, Parakeet tuvo 5,1 % y 4,3 % de error frente a 22,0 % y 5,3 % de Whisper [C-26] | Whisper small | Claude (prueba técnica) · vigente |
+| D-004 | 20-10-2026 | La IA **propone** competencias, la **persona confirma** y el **MTPE certifica**. *Detallada por D-012 (v0.4).* | El modelo local de 4B inventa relaciones absurdas al decidir solo (sección 12) | Asignación automática de competencias | Claude (prueba técnica) · vigente, detallada por D-012 |
+| D-005 | 20-10-2026 | Dos capas: estándar oficial cuando existe; "ocupación puente" cuando el oficio no tiene estándar. *Ajustada por D-011 (v0.4): el puente solo se muestra como exploración.* | El catálogo no cubre oficios como la reparación de celulares [C-24] (*v0.4: es un indicio, no una prueba exhaustiva*) | Mostrar solo estándares oficiales | Claude (prueba técnica) · vigente, ajustada por D-011 |
+| D-006 | 20-10-2026 | QVAC en un backend Node.js, no en el navegador | QVAC no corre en el navegador; el reto pide un backend con QVAC | IA en el navegador | Claude (prueba técnica) · vigente |
+| D-007 | 20-10-2026 | No usar las descripciones del cuerpo del CNO 2015 extraídas del PDF | El PDF mezcla columnas y atribuiría tareas a la ocupación equivocada | Extraer igual y corregir a mano | Claude (datos) · vigente |
+| D-008 | 20-10-2026 | *Reformulada como hipótesis por D-010 (v0.4).* Para verificar la relación actividad-estándar en el backend se usa Qwen3 8B (o mayor), un par a la vez | Con 4B aprobó pares absurdos; con 8B, 0 falsos positivos en los 2 casos de prueba (sección 12). Medir con más casos antes de darlo por cerrado | Qwen3 4B; juzgar todos los candidatos en una sola consulta (v1) | Claude (prueba técnica) · reformulada como hipótesis por D-010 |
+| D-009 | 20-10-2026 | Registrar la auditoría solicitada como trabajo documental, sin modificar código fuente ni adoptar sus propuestas como implementación aprobada | El encargo autoriza inspección, pruebas no destructivas y documentos; separar evidencia, hipótesis y recomendaciones. Las decisiones D-001 a D-008 se preservan; las conclusiones de calidad de 8B siguen requiriendo evaluación controlada | Implementar automáticamente las recomendaciones o interpretar dos ejemplos como validación suficiente | Codex · vigente |
+| D-010 | 21-10-2026 | D-008 pasa a ser hipótesis: Qwen3 8B es el **candidato** para verificar la relación actividad-estándar, no una decisión. Se decide con un set de relatos con respuestas correctas definidas de antemano | Dos casos ficticios no permiten saber si 8B comete menos errores o solo omite más (auditoría 03; C-30) | Dar por cerrado el uso de 8B | Santiago, sobre propuesta de Claude (21-10) · vigente |
+| D-011 | 21-10-2026 | Derecho a no encajar: si una actividad no calza con ningún estándar, se dice "no encontramos un estándar en este catálogo" y la actividad se conserva como declarada. Las ocupaciones parecidas solo se muestran como exploración, explicando qué comparten y qué no | La "ocupación puente" por similitud propuso oficios ajenos (sección 12) y el catálogo tiene vacíos [C-24]. Auditoría: I12, UX-08, IA-06 | Asignar siempre el estándar más parecido | Santiago, sobre propuesta de Claude (21-10) · vigente |
+| D-012 | 21-10-2026 | Trazabilidad y corrección en cascada: cada propuesta muestra la frase de la que salió; la persona responde *Sí, lo hago*, *A veces o con ayuda*, *No* o *No estoy seguro*, sin nada marcado de antemano; corregir o borrar una frase retira lo que dependía de ella | Evita que la persona acepte por autoridad y que la IA decida sola; en la prueba, la "confirmación" la hacía la IA (sección 12). Auditoría: I11, UX-02, IA-02 | Confirmar con sí/no sin mostrar el origen | Santiago, sobre propuesta de Claude (21-10) · vigente |
+| D-013 | 21-10-2026 | Voz y texto con las mismas funciones; la persona revisa y corrige la transcripción antes de seguir | Incluye a quien no puede o no quiere hablar, tiene el micrófono bloqueado o está en un lugar ruidoso o sin privacidad. Auditoría: UX-04 | Solo voz | Santiago, sobre propuesta de Claude (21-10) · vigente |
+| D-014 | 21-10-2026 | Pasaporte con niveles de respaldo por afirmación (declarado, con material aportado, con referencia, certificado oficialmente), privado por defecto. Antes de compartir se muestra exactamente lo que verá el empleador. Nunca "certificado por IA" | Credibilidad ante el empleador sin prometer más de lo que se prueba: una foto, una referencia o un QR no certifican una competencia. Auditoría: I05, I10, I15, SEG-04 | Pasaporte único con un QR "verificable" y sin niveles | Santiago, sobre propuesta de Claude (21-10) · vigente |
+| D-015 | 21-10-2026 | Opciones cercanas sin porcentajes ni "perfil completo": se muestran por separado lo que ya hace, lo que falta o no se ha evaluado y la demanda en su región con fuente, año y territorio | Contar estándares no mide aptitud ni probabilidad de contratación, y una proyección de demanda no es una vacante. Auditoría: IA-05, UX-03, INT-02 | "Estás a X pasos" o un porcentaje de compatibilidad | Santiago, sobre propuesta de Claude (21-10) · vigente |
+| D-016 | 21-10-2026 | Primer paso solo con ofertas verificables (CAPACITA-T, centros autorizados u otra fuente oficial), filtradas por el horario, el presupuesto y el desplazamiento que declare la persona. Si no hay opción compatible, se dice | No inventar cursos ni condiciones; el reto pide un primer paso "realista". Auditoría: I04, INT-03 | Recomendar cursos genéricos redactados por la IA | Santiago, sobre propuesta de Claude (21-10) · vigente |
+| D-017 | 21-10-2026 | Los resultados de pruebas con audio real se guardan en `spike-qvac/audio/reales/resultados/`, excluida de git | Los scripts guardaban el relato completo en `resultados/`, que sí se sube a GitHub. Auditoría: SEG-01 | Confiar en no hacer commit de esos archivos | Santiago, sobre propuesta de Claude (21-10) · vigente |
+| D-018 | 21-10-2026 | La calidad de la voz a texto se mide con la tasa de error por palabra (WER) | La medida original ("% de palabras del guion") no penaliza las palabras de más ni el orden, y exageraba la calidad [C-26]. Auditoría: IA-01 | Seguir usando "% de palabras del guion" | Santiago, sobre propuesta de Claude (21-10) · vigente |
+| D-019 | 21-10-2026 | Las recomendaciones de construcción de la auditoría (arquitectura, backlog B01–B34, seguridad, pruebas, estimaciones) y su propuesta de demo y pitch se revisan con el equipo después del Open Day; no se adoptan ahora | Todavía no hay equipo ni alcance acordado, y antes del Open Day solo se prepara (D-002) | Adoptarlas ahora | Santiago, sobre propuesta de Claude (21-10) · vigente |
+| D-020 | 22-10-2026 | La app tiene dos partes conectadas: **Mi pasaporte** (inscripción, perfil, respaldos, certificación y formalización) y **Red de oportunidades** (quien necesita un servicio o personal publica un pedido, la app avisa a quienes califican, ellos postulan y quien publica elige a una o varias personas) | El pasaporte solo no genera ingresos y nadie lo usa "del otro lado". La Red le da uso inmediato y responde a las bases: avanzar "sin dejar de generar ingresos mientras lo logra" | Solo el pasaporte (v0.4) | Santiago (idea suya, 22-10) · vigente |
+| D-021 | 22-10-2026 | Acceso a la Red por niveles: **declarado** (todavía no aparece), **verificado** con identidad y al menos una referencia (servicios puntuales, "en camino a certificarse") y **certificado** (destacado y también empleos). Quien publica puede filtrar "solo certificados" | Mantiene la certificación como gran premio sin dejar fuera a quien aún no se certifica ni a oficios sin estándar (D-011). Con solo certificados, la Red arrancaría casi vacía [C-31] | Solo personas certificadas (planteamiento inicial de Santiago); acceso libre | Claude (propuesta) · **por confirmar** |
+| D-022 | 22-10-2026 | Formalización en el camino: la app guía para sacar RUC y emitir el recibo por honorarios electrónico. Es obligatorio para postular a pedidos de empresas e instituciones y recomendado para pedidos de personas | Según el INEI, un independiente sin registro en SUNAT es informal aunque esté certificado [C-34] [C-35]. Las empresas e instituciones suelen pedir comprobante | No tocar la formalización tributaria; exigir RUC a todos | Santiago aprobó la idea de un trabajo independiente formal (22-10) · vigente. La regla de obligatoriedad es propuesta de Claude · **por confirmar** |
+| D-023 | 22-10-2026 | Dos tipos de oportunidades: **servicios puntuales** (tipo freelance, con recibo por honorarios) y **empleos** (en planilla, conectados con Empleos Perú) | Los servicios dan ingresos mientras se avanza; los empleos son el destino formal que busca el MTPE | Solo servicios puntuales; solo empleos | Claude (propuesta) · **por confirmar** |
+| D-024 | 22-10-2026 | Publican personas y, sobre todo, empresas e instituciones (talleres, colegios, municipalidades). Para arrancar se prioriza la demanda institucional | Publica pedidos más grandes y recurrentes, está más cerca del empleo formal y ayuda a que la Red no arranque vacía (R12) | Solo hogares; solo empresas | Claude (propuesta) · **por confirmar** |
+| D-025 | 22-10-2026 | Elige quien publica. La IA no elige ni ordena candidatos: la app avisa según reglas visibles (competencias confirmadas, nivel de acceso, zona y RUC cuando corresponde) | Aplica el principio de D-004 (la IA propone, las personas deciden) y evita sesgos y decisiones automáticas sobre quién consigue trabajo, terreno que la auditoría señala como delicado | Ordenar candidatos con IA | Santiago (quien publica elige) y Claude (reglas sin IA) · vigente |
+| D-026 | 22-10-2026 | Al terminar un trabajo, quien publicó lo califica y esa calificación entra al pasaporte como referencia de un trabajo real. Se califica el trabajo, no a la persona. Además, el trabajador califica a quien lo contrató | Construye el historial laboral que hoy no tienen los informales (círculo virtuoso) y protege también al trabajador | Calificaciones sin vínculo con el pasaporte; calificar solo al trabajador | Santiago (calificaciones y opiniones) y Claude (vínculo con el pasaporte) · vigente. La calificación de ida y vuelta es propuesta de Claude · **por confirmar** |
+| D-027 | 22-10-2026 | Sin pagos dentro de la app en la primera versión, tampoco con USDT | Los pagos suman complejidad, riesgos y regulación, y no son lo que evalúa el reto | Pagos protegidos en la app; pagos en USDT | Claude (propuesta) · **por confirmar** |
+| D-028 | 22-10-2026 | Publicar un pedido usa el mismo "traductor" de la Parte 1: quien publica lo describe con sus palabras, la IA propone las competencias oficiales requeridas y quien publica las confirma | Permite avisar por competencias oficiales sin que nadie tenga que conocer el catálogo, y reutiliza la misma tecnología | Formulario con una lista de oficios | Claude (propuesta) · **por confirmar** |
 
 ---
 
-## 13. Tabla de control de cifras
+## 18. Tabla de control de cifras
 
-Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**). Fuentes:
+Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C-36 (**22-10-2026**). Fuentes:
 - **INEI-EPEN:** INEI, *Comportamiento de los indicadores del mercado laboral a nivel nacional y en 27 ciudades, enero-diciembre 2025* (informe técnico, febrero 2026). <https://m.inei.gob.pe/media/MenuRecursivo/boletines/01-informe-tecnico-empleo-nacional.pdf>
 - **MTPE-EDO:** MTPE-DISEL, *Demanda ocupacional en Perú* (EDO al 2026, 26-01-2026). <https://cdn.www.gob.pe/uploads/document/file/9787299/7490464-peru_informe-edo-al-2026-26-01-2026.pdf>
 - **MTPE-CERT:** MTPE, nota de prensa del 02-04-2023. <https://www.gob.pe/institucion/mtpe/noticias/737109-mtpe-cerca-de-60-mil-personas-certificaron-formalmente-sus-competencias-laborales-en-el-pais>
@@ -416,6 +649,8 @@ Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**). Fuentes:
 - **MTPE-MATRIZ:** MTPE, Matriz de Estándares de Competencia Laboral, 04-09-2026. <https://www.gob.pe/institucion/mtpe/informes-publicaciones/2992036-matriz-de-estandares-de-competencia-laboral>
 - **INEI-TIC:** INEI, nota de prensa del 26-06-2026 (ENAHO, I trimestre 2026). <https://www.gob.pe/institucion/inei/noticias/1412359-el-62-7-de-los-hogares-del-pais-tuvo-conexion-a-internet-entre-los-meses-de-enero-y-marzo-de-2026>
 - **BASES:** Bases Innovathon Ulima x Tether (enlace en la sección 2).
+- **INEI-CSEI:** INEI, Cuenta Satélite de la Economía Informal (serie 2007-2019), capítulo II "La informalidad en la economía nacional". <https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1764/cap02.pdf>
+- **SUNAT-RHE:** SUNAT, folleto "Pasos para emitir recibo por honorarios electrónico". <https://personas.sunat.gob.pe/sites/default/files/inline-files/Recibo_honorarios.pdf>
 
 | ID | Cifra | Valor | Fuente | Ubicación en la fuente |
 |---|---|---|---|---|
@@ -453,19 +688,15 @@ Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**). Fuentes:
 | C-31 | Personas que certificaron sus competencias laborales en los seis meses previos a la nota | más de 4500 | MTPE-CERT26 | Párrafo que empieza "Más de 4500 trabajadores validaron…" |
 | C-32 | Personas certificadas que se insertaron en el sector formal el mismo mes de su acreditación (**dato declarado por el MTPE; la nota no publica la metodología**) | 63 % | MTPE-CERT26 | Párrafo que empieza "Como resultado de esta iniciativa…". El subtítulo dice "durante el primer mes" y el cuerpo, "durante el mismo mes" |
 | C-33 | Entidades autorizadas como Centros de Certificación de Competencias Laborales | más de 400 | MTPE-CERT26 | Párrafo que empieza "El servicio se brinda…" |
+| C-34 | Definición de empleo informal (INEI): independientes cuya unidad productiva pertenece al sector informal; asalariados sin seguridad social financiada por su empleador; trabajadores familiares no remunerados | (cualitativo) | INEI-EPEN | Sección 1.7, "Tasa de empleo informal y formal", primer párrafo |
+| C-35 | Definición de sector informal (INEI): unidades productivas no constituidas en sociedad del sector hogares que no están registradas en la administración tributaria (SUNAT) | (cualitativo) | INEI-CSEI | Capítulo II, sección 2.1 "El sector informal" |
+| C-36 | El recibo por honorarios electrónico se emite en el portal de SUNAT con Clave SOL; los pagos recibidos se registran en el portal o en la APP Personas | (cualitativo) | SUNAT-RHE | Pasos para emitir el recibo y nota final del folleto |
 
 ---
 
-## 14. Bitácora de cambios
+## 19. Auditorías
 
-| Versión | Fecha | Cambio | Autor |
-|---|---|---|---|
-| 0.1 | 20-10-2026 | Creación del plan: concurso, problema, solución propuesta, arquitectura, datos, resultados de la prueba técnica, plan de trabajo, riesgos, decisiones D-001 a D-007 y tabla de control C-01 a C-25 | Santiago Calderón (con Claude) |
-| 0.2 | 20-10-2026 | Resultado de la prueba con Qwen3 8B: 0 falsos positivos en 2 casos. Nueva decisión D-008. Hallazgos de recall y de la ocupación puente. Nuevas tareas (audio real, búsqueda por perfil). Carpeta de audios reales excluida de git (R9) | Santiago Calderón (con Claude) |
-| 0.3 | 20-10-2026 | Registro documental de auditoría integral: diagnóstico, técnica, IA/QVAC, seguridad/integraciones, UX, innovación, arquitectura propuesta, roadmap, pruebas, concurso, backlog y resumen. Nueva D-009 y control C-26 a C-30; se preserva la actualización 0.2 concurrente. Sin modificar código fuente ni ejecutar inferencia nueva | Codex, por encargo de Santiago Calderón |
-| 0.4 | 21-10-2026 | Revisión de la auditoría de Codex. **Mejoras a la idea adoptadas:** flujo rehecho (voz o texto, corrección en cascada, derecho a no encajar, opciones cercanas sin porcentajes, primer paso verificable, pasaporte con niveles de respaldo), ideas complementarias (4.7) y sección 15.1 con lo que se adoptó y lo que no. **Correcciones de rigor:** WER en lugar de "97 %", C-24 como indicio, "principalmente" en C-11b, 185 perfiles vigentes, 8B como hipótesis y `confirmadas` = salidas de la IA. Nuevas cifras C-31 a C-33 (MTPE, mayo de 2026) y fuentes para el primer paso. Decisiones D-010 a D-019. Resultados de audios reales fuera de git (D-017) | Santiago Calderón (con Claude) |
-
-## 15. Auditoría integral y propuestas pendientes
+### 19.1 Auditoría integral de Codex (20-10-2026)
 
 Punto de entrada: [Resumen ejecutivo](docs/auditoria/RESUMEN_EJECUTIVO.md). Corte principal auditado: `c24523f1bee8a64a21a8a1d2a9bdeee128415c69` (Plan 0.1). Durante la revisión, otro proceso creó `1248b91cb4d417c6c8402b19e37f632eccdd766b`, incorporando esta versión 0.2 previa, artefactos 8B y documentos de auditoría todavía en redacción; se preservaron. El complemento 8B fue leído, no ejecutado por la auditoría, y se distingue del corte principal.
 
@@ -475,26 +706,43 @@ Advertencia metodológica del auditor sobre las cifras existentes: el 97 % es co
 
 Las propuestas de arquitectura, plazos, prioridades y umbrales de los documentos son recomendaciones para revisión del equipo. No se ha autorizado ni ejecutado implementación de producto. Los principios que deben decidirse primero son trazabilidad y corrección, semántica de niveles de evidencia, fuentes territoriales/formativas y límites de tratamiento de datos reales.
 
-### 15.1 Revisión de la auditoría (v0.4, 21-10-2026)
+### 19.2 Revisión de la auditoría (v0.4, 21-10-2026)
 
 Santiago revisó la auditoría con Claude y decidió pasar al plan **las mejoras a la idea y las correcciones de rigor**. Las recomendaciones de construcción y de estrategia del concurso se revisan con el equipo después del Open Day (D-019).
 
 | Recomendación de la auditoría | Documento | Estado en el plan |
 |---|---|---|
-| Medir la voz con WER, no con "% de palabras del guion" | 03 (IA-01) | ✅ Adoptada: D-018, sección 7 |
+| Medir la voz con WER, no con "% de palabras del guion" | 03 (IA-01) | ✅ Adoptada: D-018, sección 12 |
 | Tratar el resultado de 8B como hipótesis | 03, resumen | ✅ Adoptada: D-010 |
 | Una búsqueda sin coincidencias no prueba que no exista un estándar | 01, 03 (IA-06) | ✅ Adoptada: C-24, sección 3.2 |
-| La evaluación es "principalmente" en el propio puesto; no generalizar | 04 (INT-03), 10 | ✅ Adoptada: C-11b, paso 6 del flujo |
-| Separar la propuesta de la IA de la confirmación de la persona | 03 (IA-02), 05 (UX-02) | ✅ Adoptada en el diseño: D-012. Pendiente en el código (sección 7.2) |
+| La evaluación es "principalmente" en el propio puesto; no generalizar | 04 (INT-03), 10 | ✅ Adoptada: C-11b, paso 6 de la Parte 1 |
+| Separar la propuesta de la IA de la confirmación de la persona | 03 (IA-02), 05 (UX-02) | ✅ Adoptada en el diseño: D-012. Pendiente en el código (sección 12.2) |
 | Derecho a no encajar; no forzar una ocupación puente | 03 (IA-06), 05 (UX-08), 06 (I12) | ✅ Adoptada: D-011 |
 | Trazabilidad y corrección en cascada | 06 (I11) | ✅ Adoptada: D-012 |
 | Voz y texto con las mismas funciones | 05 (UX-04) | ✅ Adoptada: D-013 |
-| Niveles de respaldo y "recibo de lo compartido" en el pasaporte | 06 (I05, I10, I15) | ✅ Adoptada: D-014, sección 4.3 |
+| Niveles de respaldo y "recibo de lo compartido" en el pasaporte | 06 (I05, I10, I15) | ✅ Adoptada: D-014, sección 5.2 |
 | Compatibilidad sin porcentajes ni "perfil completo" | 03 (IA-05), 05 (UX-03) | ✅ Adoptada: D-015 |
 | Primer paso según las condiciones de la persona y solo con oferta verificable | 04 (INT-03), 06 (I04) | ✅ Adoptada: D-016 |
 | Resultados con datos reales fuera de git | 04 (SEG-01) | ✅ Adoptada: D-017 |
-| Modo acompañante, pausa segura, costo de oportunidad, microevaluaciones | 06 (I13, I16, I14, I02) | 🔍 En evaluación: sección 4.7 |
+| Modo acompañante, pausa segura, costo de oportunidad, microevaluaciones | 06 (I13, I16, I14, I02) | 🔍 En evaluación: sección 9 |
 | Alcance acotado de la demo, guion de 180 s y tres momentos demostrativos | 10 | ⏳ Pendiente: revisar con el equipo (D-019) |
 | Arquitectura, backlog B01–B34, seguridad, pruebas y estimaciones | 04, 07, 08, 09, 11 | ⏳ Pendiente: después del Open Day (D-019) |
-| Posponer los datos agregados para el MTPE | 08 | ↔️ Matizada: no se construyen, pero se mencionan en el pitch como potencial futuro (sección 4.4) |
+| Posponer los datos agregados para el MTPE | 08 | ↔️ Matizada: no se construyen, pero se mencionan en el pitch como potencial futuro (sección 8.1) |
 | Exigencias de producto real (accesibilidad WCAG, Ley 29733, integración continua, SBOM, mediciones repetidas) | 04, 05, 09 | ↔️ Matizada: son correctas para un producto; en el concurso se muestran como ruta a producción, sin construirlas (R11) |
+
+### 19.3 Lo que falta auditar
+
+- La **Red de oportunidades** (Parte 2), sus reglas (D-020 a D-028) y la formalización no existían cuando se hizo la auditoría del 20-10. Conviene auditar la v0.5 antes del desarrollo (R19).
+- Puntos que esa auditoría debería mirar: el arranque en frío de la Red, la seguridad en servicios a domicilio, los sesgos al elegir y al calificar, la responsabilidad legal de la plataforma, la privacidad de quienes publican y de quienes postulan, y el encaje con lo que espera el MTPE.
+
+---
+
+## 20. Bitácora de cambios
+
+| Versión | Fecha | Cambio | Autor |
+|---|---|---|---|
+| 0.1 | 20-10-2026 | Creación del plan: concurso, problema, solución propuesta, arquitectura, datos, resultados de la prueba técnica, plan de trabajo, riesgos, decisiones D-001 a D-007 y tabla de control C-01 a C-25 | Santiago Calderón (con Claude) |
+| 0.2 | 20-10-2026 | Resultado de la prueba con Qwen3 8B: 0 falsos positivos en 2 casos. Nueva decisión D-008. Hallazgos de recall y de la ocupación puente. Nuevas tareas (audio real, búsqueda por perfil). Carpeta de audios reales excluida de git (R9) | Santiago Calderón (con Claude) |
+| 0.3 | 20-10-2026 | Registro documental de auditoría integral: diagnóstico, técnica, IA/QVAC, seguridad/integraciones, UX, innovación, arquitectura propuesta, roadmap, pruebas, concurso, backlog y resumen. Nueva D-009 y control C-26 a C-30; se preserva la actualización 0.2 concurrente. Sin modificar código fuente ni ejecutar inferencia nueva | Codex, por encargo de Santiago Calderón |
+| 0.4 | 21-10-2026 | Revisión de la auditoría de Codex. **Mejoras a la idea adoptadas:** flujo rehecho (voz o texto, corrección en cascada, derecho a no encajar, opciones cercanas sin porcentajes, primer paso verificable, pasaporte con niveles de respaldo), ideas complementarias (4.7) y sección 15.1 con lo que se adoptó y lo que no. **Correcciones de rigor:** WER en lugar de "97 %", C-24 como indicio, "principalmente" en C-11b, 185 perfiles vigentes, 8B como hipótesis y `confirmadas` = salidas de la IA. Nuevas cifras C-31 a C-33 (MTPE, mayo de 2026) y fuentes para el primer paso. Decisiones D-010 a D-019. Resultados de audios reales fuera de git (D-017) | Santiago Calderón (con Claude) |
+| 0.5 | 22-10-2026 | **Nuevo concepto y reestructuración.** La app pasa a tener dos partes, Mi pasaporte y Red de oportunidades (D-020), con acceso por niveles, formalización por dos lados, dos tipos de oportunidades, quién publica, elección sin IA, calificaciones que vuelven al pasaporte, sin pagos en la app y el mismo traductor para los pedidos (D-021 a D-028; varias por confirmar). El documento se reorganiza en cuatro partes con índice: las secciones se renumeran, las referencias internas se actualizan y los IDs no cambian. El registro de decisiones suma la columna "Quién y estado". Nuevas fuentes C-34 a C-36 (INEI y SUNAT), riesgos R12 a R19 y preguntas 9 a 13 | Santiago Calderón (con Claude) |

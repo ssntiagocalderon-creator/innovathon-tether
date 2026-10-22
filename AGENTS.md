@@ -6,7 +6,7 @@ Proyecto de concurso universitario (Innovathon Ulima x Tether, octubre 2026). Le
 
 Todo cambio relevante (idea, alcance, arquitectura, datos, cronograma, equipo, resultados de pruebas) se refleja en `PLAN_DE_PROYECTO.md` **en el mismo commit**:
 - subir la versión en el encabezado y agregar una fila en la **Bitácora de cambios**;
-- las decisiones nuevas van al **Registro de decisiones** (`D-xxx`) con fecha, motivo y alternativas descartadas;
+- las decisiones nuevas van al **Registro de decisiones** (`D-xxx`) con fecha, motivo, alternativas descartadas, quién la tomó y su estado. Las marcadas **por confirmar** no se implementan hasta que Santiago o el equipo las confirmen;
 - cada cifra nueva lleva su código `[C-xx]` y su fila en la **Tabla de control de cifras** (fuente, enlace, ubicación exacta, fecha de consulta);
 - las tareas del Plan de trabajo se marcan `[x]` con la fecha de cierre.
 
