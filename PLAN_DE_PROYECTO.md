@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.6 |
+| Versión | 0.7 |
 | Última actualización | 22-10-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 0: preparación** (antes del Open Day del 23-10) |
@@ -82,7 +82,7 @@ En el concurso es un prototipo, no un servicio oficial.
 - Auditoría integral hecha por Codex (`docs/auditoria/`) y revisada en la v0.4: se adoptaron sus mejoras a la idea y sus correcciones de rigor (sección 19.2).
 - Concepto de dos partes y reorganización de este plan (v0.5).
 
-**Lo que falta decidir.** Varias reglas de la Red están marcadas **por confirmar** en el registro de decisiones (sección 17): D-023, D-024, D-027, D-028 y D-030, la regla de obligatoriedad del RUC en D-022 y la calificación de ida y vuelta en D-026.
+**Lo que falta decidir.** Varias reglas de la Red están marcadas **por confirmar** en el registro de decisiones (sección 17): D-023, D-024, D-027 y D-028, la regla de obligatoriedad del RUC en D-022 y la calificación de ida y vuelta en D-026.
 
 ---
 
@@ -233,7 +233,7 @@ Según el INEI, un trabajador independiente es informal cuando su negocio no est
 6. **Tu primer paso.** La app pregunta en lenguaje simple por horario, presupuesto y si la persona puede desplazarse, con las opciones "no sé" y "prefiero no decir". Solo recomienda opciones verificables que encajen (D-016): un curso de CAPACITA-T, un centro de certificación autorizado u otra fuente oficial. Según el MTPE, la evaluación para certificarse se hace principalmente en el propio puesto [C-11b]; las condiciones de cada centro (costo, lugar, horario) se verifican caso por caso. Si no hay ninguna opción compatible, se dice y se ofrece ajustar las condiciones.
 7. **Tu pasaporte.** Resume lo que la persona sabe hacer, con un **nivel de respaldo** para cada afirmación (sección 5.2). Es privado por defecto. Antes de compartir se muestra exactamente lo que verá el empleador ("recibo de lo compartido"), y compartir es voluntario (D-014). *Pendiente de diseño con el MTPE: cómo se valida un pasaporte compartido.*
 
-**Para entrar a la Red de oportunidades** (Parte 2) se propone que baste con verificar su identidad y tener al menos una competencia confirmada; las referencias previas son opcionales. Para postular a pedidos de empresas e instituciones se propone exigir, además, RUC (sección 7).
+**Para entrar a la Red de oportunidades** (Parte 2) basta con verificar su identidad y tener al menos una competencia confirmada; las referencias previas son opcionales (D-029, D-030). Para postular a pedidos de empresas e instituciones se propone exigir, además, RUC (sección 7).
 
 ### 5.2 Niveles de respaldo del pasaporte
 
@@ -296,11 +296,11 @@ Los avisos no exponen a nadie: quien publica solo ve a quienes deciden postular.
 
 ## 7. Cómo se conectan las dos partes
 
-### 7.1 Entrada a la Red y reputación (D-029; reglas por confirmar en D-030)
+### 7.1 Entrada a la Red y reputación (D-029 y D-030)
 
 **La idea de Santiago (D-029):** la reputación se gana trabajando, como los repartidores en las apps. Las referencias previas son opcionales: si el trabajador las tiene, suman desde el primer día. Reemplaza los niveles de acceso de D-021.
 
-**Para entrar a la Red** se propone que basten dos cosas (D-030): identidad verificada, porque muchas veces el trabajador entra a la casa de alguien, y al menos una competencia confirmada en su pasaporte.
+**Para entrar a la Red** bastan dos cosas (D-030): identidad verificada, porque muchas veces el trabajador entra a la casa de alguien, y al menos una competencia confirmada en su pasaporte.
 
 **Qué ve quien publica en el perfil de cada postulante:**
 - trabajos completados en la Red, en total y por oficio;
@@ -320,7 +320,7 @@ Costura de prendas · Corte de piezas
 "Entregó los uniformes a tiempo y bien terminados" — Colegio, marzo
 ```
 
-**Reglas para que la reputación sea justa (D-030, por confirmar):**
+**Reglas para que la reputación sea justa (D-030):**
 1. Solo califica quien contrató por la Red: no hay reseñas falsas.
 2. Se califica el trabajo, no a la persona (sección 6.4).
 3. El trabajador puede responder a un comentario.
@@ -664,7 +664,7 @@ Equipo de 5, asignado en el Open Day. Roles propuestos (se ajustan con el equipo
 | D-027 | 22-10-2026 | Sin pagos dentro de la app en la primera versión, tampoco con USDT | Los pagos suman complejidad, riesgos y regulación, y no son lo que evalúa el reto | Pagos protegidos en la app; pagos en USDT | Claude (propuesta) · **por confirmar** |
 | D-028 | 22-10-2026 | Publicar un pedido usa el mismo "traductor" de la Parte 1: quien publica lo describe con sus palabras, la IA propone las competencias oficiales requeridas y quien publica las confirma | Permite avisar por competencias oficiales sin que nadie tenga que conocer el catálogo, y reutiliza la misma tecnología | Formulario con una lista de oficios | Claude (propuesta) · **por confirmar** |
 | D-029 | 22-10-2026 | La reputación en la Red se construye trabajando: cantidad de trabajos completados, calificaciones y comentarios de los clientes, como los repartidores en las apps. Las referencias previas son opcionales: si el trabajador las tiene, suman desde el primer día. Reemplaza los niveles de acceso de D-021 | Exigir referencias o certificación para entrar dejaba fuera justamente a quien más necesita empezar. La reputación ganada en trabajos reales es el historial que hoy no tienen los informales | Niveles de acceso con referencias obligatorias (D-021); solo personas certificadas | Santiago (22-10) · vigente |
-| D-030 | 22-10-2026 | Reglas de entrada y reputación: para entrar bastan identidad verificada y al menos una competencia confirmada; solo califica quien contrató por la Red; se califica el trabajo, no a la persona; el trabajador puede responder; nadie es expulsado automáticamente por una calificación baja; los postulantes se muestran por orden de llegada, con la etiqueta "Nuevo en la Red"; la certificación suma una insignia y los empleos quedan abiertos a todos, con filtro "solo certificados" | A diferencia de las apps de reparto, aquí elige quien publica: sin estas reglas, los nuevos no conseguirían su primer trabajo y la reputación podría ser injusta o falsa (R20, R21) | Ordenar por estrellas; permitir calificar sin un trabajo hecho en la Red; expulsión automática | Claude (propuesta) · **por confirmar** |
+| D-030 | 22-10-2026 | Reglas de entrada y reputación: para entrar bastan identidad verificada y al menos una competencia confirmada; solo califica quien contrató por la Red; se califica el trabajo, no a la persona; el trabajador puede responder; nadie es expulsado automáticamente por una calificación baja; los postulantes se muestran por orden de llegada, con la etiqueta "Nuevo en la Red"; la certificación suma una insignia y los empleos quedan abiertos a todos, con filtro "solo certificados" | A diferencia de las apps de reparto, aquí elige quien publica: sin estas reglas, los nuevos no conseguirían su primer trabajo y la reputación podría ser injusta o falsa (R20, R21) | Ordenar por estrellas; permitir calificar sin un trabajo hecho en la Red; expulsión automática | Claude (propuesta), confirmada por Santiago (22-10) · vigente |
 
 ---
 
@@ -777,3 +777,4 @@ Santiago revisó la auditoría con Claude y decidió pasar al plan **las mejoras
 | 0.4 | 21-10-2026 | Revisión de la auditoría de Codex. **Mejoras a la idea adoptadas:** flujo rehecho (voz o texto, corrección en cascada, derecho a no encajar, opciones cercanas sin porcentajes, primer paso verificable, pasaporte con niveles de respaldo), ideas complementarias (4.7) y sección 15.1 con lo que se adoptó y lo que no. **Correcciones de rigor:** WER en lugar de "97 %", C-24 como indicio, "principalmente" en C-11b, 185 perfiles vigentes, 8B como hipótesis y `confirmadas` = salidas de la IA. Nuevas cifras C-31 a C-33 (MTPE, mayo de 2026) y fuentes para el primer paso. Decisiones D-010 a D-019. Resultados de audios reales fuera de git (D-017) | Santiago Calderón (con Claude) |
 | 0.5 | 22-10-2026 | **Nuevo concepto y reestructuración.** La app pasa a tener dos partes, Mi pasaporte y Red de oportunidades (D-020), con acceso por niveles, formalización por dos lados, dos tipos de oportunidades, quién publica, elección sin IA, calificaciones que vuelven al pasaporte, sin pagos en la app y el mismo traductor para los pedidos (D-021 a D-028; varias por confirmar). El documento se reorganiza en cuatro partes con índice: las secciones se renumeran, las referencias internas se actualizan y los IDs no cambian. El registro de decisiones suma la columna "Quién y estado". Nuevas fuentes C-34 a C-36 (INEI y SUNAT), riesgos R12 a R19 y preguntas 9 a 13 | Santiago Calderón (con Claude) |
 | 0.6 | 22-10-2026 | Modelo de reputación de la Red: idea de Santiago de acumular trabajos, calificaciones y comentarios, como en las apps de reparto, con referencias opcionales (D-029, que reemplaza D-021). Reglas de entrada y reputación propuestas por Claude, por confirmar (D-030). Se actualizan las secciones 1, 5.1, 6.2, 6.3, 7.1, 7.3, 8.1 y 19.3; nuevos riesgos R20 y R21 | Santiago Calderón (con Claude) |
+| 0.7 | 22-10-2026 | Santiago confirma las reglas de entrada y reputación: D-030 pasa a vigente. Se actualizan las secciones 1, 5.1 y 7.1 | Santiago Calderón (con Claude) |
