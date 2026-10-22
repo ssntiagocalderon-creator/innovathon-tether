@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.7 |
+| Versión | 0.8 |
 | Última actualización | 22-10-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 0: preparación** (antes del Open Day del 23-10) |
@@ -104,7 +104,7 @@ En el concurso es un prototipo, no un servicio oficial.
 | Fecha | Etapa | Lugar |
 |---|---|---|
 | hasta 20-10, 23:59 | Inscripción individual (**Santiago inscrito el 20-10**) | Formulario Zoho |
-| 21-10 | Anuncio de registrados confirmados | Correo |
+| 21-10 | Anuncio de registrados confirmados | Las bases no indican el medio |
 | vie 23-10, 16–18 h | **Open Day:** el MTPE expone los insights del reto y se arman los equipos | Torre O2, piso 10 |
 | sáb 24-10, 9–16 h | **Workshops** con facilitadores de Innova Ulima y Tether | Torre O2, piso 10 |
 | lun 26 a jue 29-10 | **Desarrollo** + mentorías virtuales | Zoom / coworking |
@@ -528,7 +528,7 @@ La calidad de la voz a texto se mide con la **tasa de error por palabra (WER)**:
 - [x] Reorganización del plan en cuatro partes, v0.5 (22-10)
 - [ ] Prueba con audio real: Santiago graba dos audios (el guion de Jhon y un personaje de cocina) y luego una persona conocida
 - [ ] Búsqueda a nivel de perfil para el recall y la ocupación puente (sección 12.2)
-- [ ] Confirmar inscripción (correo del 21-10)
+- [ ] Confirmar la admisión entre los 60 inscritos. El registro sí llegó: al enviar el formulario, Zoho mostró "Tu registro llegó correctamente" (20-10). No se encontró el anuncio de confirmados del 21-10; se consulta a innovaulima@ulima.edu.pe
 - [ ] Bocetos de las pantallas de la Parte 1 (5.1), incluidas la corrección, el caso "no encajas" y el pasaporte con niveles de respaldo
 - [ ] Bocetos de las pantallas de la Parte 2 (6.2): publicar, aviso, postular, elegir y calificar
 - [ ] Casos de personas ficticias con datos reales (Rosa, Jhon y al menos uno rural/agrícola)
@@ -605,6 +605,7 @@ Equipo de 5, asignado en el Open Day. Roles propuestos (se ajustan con el equipo
 | R19 | La auditoría del 20-10 no evaluó la Red de oportunidades | Alta / medio | Nueva auditoría de la versión vigente antes del desarrollo (sección 19.3) |
 | R20 | Los nuevos no consiguen su primer trabajo porque quien publica elige siempre a los de más estrellas | Alta / alto | Postulantes por orden de llegada, etiqueta "Nuevo en la Red" y referencias externas visibles (D-030) |
 | R21 | Reseñas falsas, calificaciones infladas o comentarios injustos | Media / medio | Solo califica quien contrató por la Red, el trabajador puede responder y hay revisión humana antes de cualquier sanción (D-030) |
+| R22 | Que Santiago no esté entre los 60 admitidos (se inscribió el último día) | Media / alto | Consultar a Innova Ulima, preguntar por lista de espera y asistir al Open Day; plan B: Ideathon RAEE-CICLA (cierra el 29-10) o la siguiente Innovathon, reutilizando este plan |
 
 ---
 
@@ -778,3 +779,4 @@ Santiago revisó la auditoría con Claude y decidió pasar al plan **las mejoras
 | 0.5 | 22-10-2026 | **Nuevo concepto y reestructuración.** La app pasa a tener dos partes, Mi pasaporte y Red de oportunidades (D-020), con acceso por niveles, formalización por dos lados, dos tipos de oportunidades, quién publica, elección sin IA, calificaciones que vuelven al pasaporte, sin pagos en la app y el mismo traductor para los pedidos (D-021 a D-028; varias por confirmar). El documento se reorganiza en cuatro partes con índice: las secciones se renumeran, las referencias internas se actualizan y los IDs no cambian. El registro de decisiones suma la columna "Quién y estado". Nuevas fuentes C-34 a C-36 (INEI y SUNAT), riesgos R12 a R19 y preguntas 9 a 13 | Santiago Calderón (con Claude) |
 | 0.6 | 22-10-2026 | Modelo de reputación de la Red: idea de Santiago de acumular trabajos, calificaciones y comentarios, como en las apps de reparto, con referencias opcionales (D-029, que reemplaza D-021). Reglas de entrada y reputación propuestas por Claude, por confirmar (D-030). Se actualizan las secciones 1, 5.1, 6.2, 6.3, 7.1, 7.3, 8.1 y 19.3; nuevos riesgos R20 y R21 | Santiago Calderón (con Claude) |
 | 0.7 | 22-10-2026 | Santiago confirma las reglas de entrada y reputación: D-030 pasa a vigente. Se actualizan las secciones 1, 5.1 y 7.1 | Santiago Calderón (con Claude) |
+| 0.8 | 22-10-2026 | Estado de la inscripción: el registro llegó (confirmación de Zoho del 20-10), pero no se encontró el anuncio de confirmados del 21-10. Se corrige el cronograma: las bases no indican por qué medio se anuncia (antes decía "Correo", sin fuente). Nuevo riesgo R22 | Santiago Calderón (con Claude) |
