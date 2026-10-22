@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.11 |
+| Versión | 0.12 |
 | Última actualización | 22-10-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 0: preparación** (antes del Open Day del 23-10) |
@@ -82,7 +82,7 @@ En el concurso es un prototipo, no un servicio oficial.
 - Auditoría integral hecha por Codex (`docs/auditoria/`) y revisada en la v0.4: se adoptaron sus mejoras a la idea y sus correcciones de rigor (sección 19.2).
 - Concepto de dos partes y reorganización de este plan (v0.5).
 
-**Lo que falta decidir.** Varias reglas de la Red están marcadas **por confirmar** en el registro de decisiones (sección 17): D-024, D-027 y D-028, la regla de obligatoriedad del RUC en D-022, la calificación de ida y vuelta en D-026 y la conexión con Empleos Perú en D-023.
+**Lo que falta decidir.** Varias reglas de la Red están marcadas **por confirmar** en el registro de decisiones (sección 17): D-024, D-027 y D-028, la calificación de ida y vuelta en D-026 y la conexión con Empleos Perú en D-023.
 
 ---
 
@@ -205,7 +205,7 @@ Según el INEI, un trabajador independiente es informal cuando su negocio no est
 | Formalidad | Qué demuestra | Quién la da | Qué hace la app |
 |---|---|---|---|
 | **De competencias** | Que sabe hacer el trabajo | El MTPE, con más de 400 centros autorizados [C-33] | Lo prepara y lo lleva a certificarse (Parte 1, paso 6) |
-| **Del trabajo** | Que su trabajo está registrado | SUNAT, con RUC y recibo por honorarios, si es independiente [C-36]; la planilla con seguridad social, si es empleado [C-34] | Lo guía para sacar su RUC y emitir su recibo; se propone que sea obligatorio para pedidos de empresas e instituciones (D-022, regla por confirmar) |
+| **Del trabajo** | Que su trabajo está registrado | SUNAT, con RUC y recibo por honorarios, si es independiente [C-36]; la planilla con seguridad social, si es empleado [C-34] | Lo guía para sacar su RUC y emitir su recibo cuando trabaja por su cuenta. Es obligatorio para servicios a empresas e instituciones y no se pide en un empleo en planilla (D-032) |
 
 ### 4.4 Qué gana cada actor
 
@@ -233,7 +233,7 @@ Según el INEI, un trabajador independiente es informal cuando su negocio no est
 6. **Tu primer paso.** La app pregunta en lenguaje simple por horario, presupuesto y si la persona puede desplazarse, con las opciones "no sé" y "prefiero no decir". Solo recomienda opciones verificables que encajen (D-016): un curso de CAPACITA-T, un centro de certificación autorizado u otra fuente oficial. Según el MTPE, la evaluación para certificarse se hace principalmente en el propio puesto [C-11b]; las condiciones de cada centro (costo, lugar, horario) se verifican caso por caso. Si no hay ninguna opción compatible, se dice y se ofrece ajustar las condiciones.
 7. **Tu pasaporte.** Resume lo que la persona sabe hacer, con un **nivel de respaldo** para cada afirmación (sección 5.2). Es privado por defecto. Antes de compartir se muestra exactamente lo que verá el empleador ("recibo de lo compartido"), y compartir es voluntario (D-014). *Pendiente de diseño con el MTPE: cómo se valida un pasaporte compartido.*
 
-**Para entrar a la Red de oportunidades** (Parte 2) basta con verificar su identidad y tener al menos una competencia confirmada; las referencias previas son opcionales (D-029, D-030). Para postular a pedidos de empresas e instituciones se propone exigir, además, RUC (sección 7).
+**Para entrar a la Red de oportunidades** (Parte 2) basta con verificar su identidad y tener al menos una competencia confirmada; las referencias previas son opcionales (D-029, D-030). Para prestar un servicio a una empresa o institución necesita, además, RUC; para postular a un empleo en planilla, no (sección 7).
 
 ### 5.2 Niveles de respaldo del pasaporte
 
@@ -261,7 +261,7 @@ No es una escala automática: subir una foto o recibir una referencia no convier
 | Tipo | Ejemplo | Relación entre las partes | Cómo se formaliza |
 |---|---|---|---|
 | **Servicio puntual** (tipo freelance) | "Necesito un carpintero para arreglar la puerta de mi casa" | El trabajador presta el servicio por su cuenta | Recibo por honorarios electrónico [C-36] |
-| **Empleo** | "Empresa de confecciones busca costureras con experiencia" | La empresa contrata al trabajador | En planilla, con seguridad social [C-34]; se conecta con Empleos Perú |
+| **Empleo** | "Empresa de confecciones busca costureras con experiencia" | La empresa contrata al trabajador | En planilla, con seguridad social [C-34]; no se pide RUC [C-37]; se conecta con Empleos Perú |
 
 ### 6.2 Flujo
 
@@ -280,7 +280,7 @@ Un trabajador recibe el aviso de un pedido cuando se cumplen todas estas condici
 - tiene **confirmadas** en su pasaporte las competencias que pide el pedido. Si el pedido no corresponde a ningún estándar oficial (por ejemplo, reparar celulares), se avisa a quienes **declararon esa actividad** fuera del catálogo, y así se indica (D-011);
 - pasó la **verificación de identidad** para entrar a la Red (sección 7.1);
 - está en la **zona** que eligió para trabajar;
-- tiene **RUC**, si el pedido es de una empresa o institución (D-022);
+- tiene **RUC**, si el pedido es un servicio para una empresa o institución; para un empleo en planilla no se pide (D-032);
 - **activó los avisos** para ese tipo de trabajo.
 
 Los avisos no exponen a nadie: quien publica solo ve a quienes deciden postular.
@@ -331,10 +331,10 @@ Costura de prendas · Corte de piezas
 
 **Certificación:** no reemplaza la reputación, le suma la insignia oficial. Cuando el trabajador acumula varios trabajos bien calificados, la app le sugiere certificarse. Los empleos quedan abiertos a todos, y quien publica puede filtrar "solo certificados".
 
-### 7.2 Formalización en el camino (D-022)
+### 7.2 Formalización en el camino (D-022 y D-032)
 
 - La app explica en lenguaje simple qué es el RUC y cómo emitir un recibo por honorarios electrónico, paso a paso [C-36].
-- El RUC es **obligatorio** para postular a pedidos de empresas e instituciones, que suelen pedir comprobante, y **recomendado** para pedidos de personas. Esta regla está por confirmar.
+- El RUC es **obligatorio** para prestar servicios a empresas e instituciones, que suelen pedir comprobante, y **recomendado** para servicios a personas. **No se pide** para un empleo en planilla: quien solo trabaja como dependiente no debe inscribirse en el RUC, salvo excepciones puntuales [C-37] (D-032).
 - Probablemente a muchas personas les dé temor el RUC por los impuestos y los trámites. Es una hipótesis que hay que validar con trabajadores (R16).
 
 ### 7.3 La historia para el pitch (propuesta)
@@ -383,7 +383,7 @@ Costura de prendas · Corte de piezas
 - **No es una agencia de empleo ni un empleador.** Conecta a las partes; el acuerdo es entre ellas.
 - **No procesa pagos** en la primera versión, tampoco con USDT (D-027).
 - **No elige ni ordena candidatos con IA.** Elige quien publica (D-025).
-- **No es una app de cachuelos informales.** Empuja hacia la certificación y la formalización; se propone exigir RUC para pedidos de empresas e instituciones (D-022, regla por confirmar).
+- **No es una app de cachuelos informales.** Empuja hacia la certificación y la formalización; exige RUC para servicios a empresas e instituciones (D-032).
 
 ### 8.3 Cómo responde a las bases del reto
 
@@ -601,7 +601,7 @@ Equipo de 5, asignado en el Open Day. Roles propuestos (se ajustan con el equipo
 | R13 | Inseguridad en servicios a domicilio | Media / alto | Verificación de identidad de los dos lados, calificaciones y botón de reporte (sección 6.4) |
 | R14 | Sesgos o discriminación al elegir o al calificar | Media / alto | La IA no elige ni ordena (D-025); se califica el trabajo, no a la persona; criterios visibles; reportes |
 | R15 | Que la Red se vea como una app de cachuelos que mantiene la informalidad | Media / alto | Formalidad por dos lados (D-022) y empleos en planilla (D-023) |
-| R16 | Temor al RUC y a los impuestos (hipótesis) | Media / medio | Explicación simple y paso a paso; obligatorio solo para pedidos de empresas e instituciones; validarlo con trabajadores |
+| R16 | Temor al RUC y a los impuestos (hipótesis) | Media / medio | Explicación simple y paso a paso; obligatorio solo para servicios a empresas e instituciones, nunca para empleos (D-032); validarlo con trabajadores |
 | R17 | La Red duplica el alcance del prototipo para 4 días | Alta / alto | Parte 2 con datos simulados y rotulados; lo que se construye se decide con el equipo (D-019, R11) |
 | R18 | Responsabilidad legal de la plataforma si un servicio sale mal | Media / alto | La app conecta y no emplea; términos claros; consultarlo con mentores (sección 16, pregunta 13) |
 | R19 | La auditoría del 20-10 no evaluó la Red de oportunidades | Revisión realizada el 22-10 / medio | Auditoría del plan v0.7 completada (sección 19.4). Los hallazgos de reglas, reputación y operación siguen pendientes de decisión y resolución; la revisión no acredita un piloto seguro |
@@ -659,7 +659,7 @@ Equipo de 5, asignado en el Open Day. Roles propuestos (se ajustan con el equipo
 | D-019 | 21-10-2026 | Las recomendaciones de construcción de la auditoría (arquitectura, backlog B01–B34, seguridad, pruebas, estimaciones) y su propuesta de demo y pitch se revisan con el equipo después del Open Day; no se adoptan ahora | Todavía no hay equipo ni alcance acordado, y antes del Open Day solo se prepara (D-002) | Adoptarlas ahora | Santiago, sobre propuesta de Claude (21-10) · vigente |
 | D-020 | 22-10-2026 | La app tiene dos partes conectadas: **Mi pasaporte** (inscripción, perfil, respaldos, certificación y formalización) y **Red de oportunidades** (quien necesita un servicio o personal publica un pedido, la app avisa a quienes califican, ellos postulan y quien publica elige a una o varias personas) | El pasaporte solo no genera ingresos y nadie lo usa "del otro lado". La Red le da uso inmediato y responde a las bases: avanzar "sin dejar de generar ingresos mientras lo logra" | Solo el pasaporte (v0.4) | Santiago (idea suya, 22-10) · vigente |
 | D-021 | 22-10-2026 | Acceso a la Red por niveles: **declarado** (todavía no aparece), **verificado** con identidad y al menos una referencia (servicios puntuales, "en camino a certificarse") y **certificado** (destacado y también empleos). Quien publica puede filtrar "solo certificados" | Mantiene la certificación como gran premio sin dejar fuera a quien aún no se certifica ni a oficios sin estándar (D-011). Con solo certificados, la Red arrancaría casi vacía [C-31] | Solo personas certificadas (planteamiento inicial de Santiago); acceso libre | Claude (propuesta) · **reemplazada por D-029** (22-10) |
-| D-022 | 22-10-2026 | Formalización en el camino: la app guía para sacar RUC y emitir el recibo por honorarios electrónico. Es obligatorio para postular a pedidos de empresas e instituciones y recomendado para pedidos de personas | Según el INEI, un independiente sin registro en SUNAT es informal aunque esté certificado [C-34] [C-35]. Las empresas e instituciones suelen pedir comprobante | No tocar la formalización tributaria; exigir RUC a todos | Santiago aprobó la idea de un trabajo independiente formal (22-10) · vigente. La regla de obligatoriedad es propuesta de Claude · **por confirmar** |
+| D-022 | 22-10-2026 | Formalización en el camino: la app guía para sacar RUC y emitir el recibo por honorarios electrónico. Es obligatorio para postular a pedidos de empresas e instituciones y recomendado para pedidos de personas | Según el INEI, un independiente sin registro en SUNAT es informal aunque esté certificado [C-34] [C-35]. Las empresas e instituciones suelen pedir comprobante | No tocar la formalización tributaria; exigir RUC a todos | Santiago aprobó la idea de un trabajo independiente formal (22-10) · vigente. La regla de obligatoriedad fue **reemplazada por D-032** (22-10) |
 | D-023 | 22-10-2026 | Dos tipos de oportunidades: **servicios puntuales** (tipo freelance, con recibo por honorarios) y **empleos** (en planilla, conectados con Empleos Perú) | Los servicios dan ingresos mientras se avanza; los empleos son el destino formal que busca el MTPE | Solo servicios puntuales; solo empleos | Claude (propuesta), confirmada por Santiago con sus ejemplos (22-10) · vigente. La conexión con Empleos Perú sigue como propuesta · **por confirmar** |
 | D-024 | 22-10-2026 | Publican personas y, sobre todo, empresas e instituciones (talleres, colegios, municipalidades). Para arrancar se prioriza la demanda institucional | Publica pedidos más grandes y recurrentes, está más cerca del empleo formal y ayuda a que la Red no arranque vacía (R12) | Solo hogares; solo empresas | Claude (propuesta) · **por confirmar** |
 | D-025 | 22-10-2026 | Elige quien publica. La IA no elige ni ordena candidatos: la app avisa según reglas visibles (competencias confirmadas, nivel de acceso, zona y RUC cuando corresponde) | Aplica el principio de D-004 (la IA propone, las personas deciden) y evita sesgos y decisiones automáticas sobre quién consigue trabajo, terreno que la auditoría señala como delicado | Ordenar candidatos con IA | Santiago (quien publica elige) y Claude (reglas sin IA) · vigente |
@@ -669,12 +669,13 @@ Equipo de 5, asignado en el Open Day. Roles propuestos (se ajustan con el equipo
 | D-029 | 22-10-2026 | La reputación en la Red se construye trabajando: cantidad de trabajos completados, calificaciones y comentarios de los clientes, como los repartidores en las apps. Las referencias previas son opcionales: si el trabajador las tiene, suman desde el primer día. Reemplaza los niveles de acceso de D-021 | Exigir referencias o certificación para entrar dejaba fuera justamente a quien más necesita empezar. La reputación ganada en trabajos reales es el historial que hoy no tienen los informales | Niveles de acceso con referencias obligatorias (D-021); solo personas certificadas | Santiago (22-10) · vigente |
 | D-030 | 22-10-2026 | Reglas de entrada y reputación: para entrar bastan identidad verificada y al menos una competencia confirmada; solo califica quien contrató por la Red; se califica el trabajo, no a la persona; el trabajador puede responder; nadie es expulsado automáticamente por una calificación baja; los postulantes se muestran por orden de llegada, con la etiqueta "Nuevo en la Red"; la certificación suma una insignia y los empleos quedan abiertos a todos, con filtro "solo certificados" | A diferencia de las apps de reparto, aquí elige quien publica: sin estas reglas, los nuevos no conseguirían su primer trabajo y la reputación podría ser injusta o falsa (R20, R21) | Ordenar por estrellas; permitir calificar sin un trabajo hecho en la Red; expulsión automática | Claude (propuesta), confirmada por Santiago (22-10) · vigente |
 | D-031 | 22-10-2026 | Los ejemplos de oportunidades son empresas que buscan personal (por ejemplo, una empresa de confecciones que necesita costureras) y vecinos que necesitan un servicio en su casa (albañilería, carpintería, reparar un celular). Se retira el ejemplo del colegio que encarga uniformes | Reflejan mejor los dos tipos de oportunidad (empleo y servicio) y evitan un caso de producción y venta de bienes que la auditoría de Codex (AP-02) señaló como ambiguo en lo tributario | Colegio que encarga uniformes como ejemplo central | Santiago (22-10) · vigente |
+| D-032 | 22-10-2026 | Regla del RUC: obligatorio para prestar servicios a empresas e instituciones; recomendado para servicios a personas; no se pide para postular a un empleo en planilla | Quien solo trabaja como dependiente no debe inscribirse en el RUC, salvo excepciones puntuales [C-37]. Exigirlo según quién publica habría excluido a quienes postulan a un empleo (hallazgo AP-01 de la auditoría de Codex) | RUC obligatorio para todo pedido de empresas e instituciones (regla anterior de D-022) | Santiago, sobre propuesta de Claude (22-10) · vigente |
 
 ---
 
 ## 18. Tabla de control de cifras
 
-Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C-36 (**22-10-2026**). Fuentes:
+Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C-37 (**22-10-2026**). Fuentes:
 - **INEI-EPEN:** INEI, *Comportamiento de los indicadores del mercado laboral a nivel nacional y en 27 ciudades, enero-diciembre 2025* (informe técnico, febrero 2026). <https://m.inei.gob.pe/media/MenuRecursivo/boletines/01-informe-tecnico-empleo-nacional.pdf>
 - **MTPE-EDO:** MTPE-DISEL, *Demanda ocupacional en Perú* (EDO al 2026, 26-01-2026). <https://cdn.www.gob.pe/uploads/document/file/9787299/7490464-peru_informe-edo-al-2026-26-01-2026.pdf>
 - **MTPE-CERT:** MTPE, nota de prensa del 02-04-2023. <https://www.gob.pe/institucion/mtpe/noticias/737109-mtpe-cerca-de-60-mil-personas-certificaron-formalmente-sus-competencias-laborales-en-el-pais>
@@ -685,6 +686,7 @@ Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C
 - **BASES:** Bases Innovathon Ulima x Tether (enlace en la sección 2).
 - **INEI-CSEI:** INEI, Cuenta Satélite de la Economía Informal (serie 2007-2019), capítulo II "La informalidad en la economía nacional". <https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1764/cap02.pdf>
 - **SUNAT-RHE:** SUNAT, folleto "Pasos para emitir recibo por honorarios electrónico". <https://personas.sunat.gob.pe/sites/default/files/inline-files/Recibo_honorarios.pdf>
+- **SUNAT-RUC:** SUNAT, Reglamento de la Ley del RUC (Resolución de Superintendencia N.° 210-2004/SUNAT), texto consolidado con modificaciones hasta 2024. <https://www.sunat.gob.pe/legislacion/superin/2004/210-2004.pdf>
 
 | ID | Cifra | Valor | Fuente | Ubicación en la fuente |
 |---|---|---|---|---|
@@ -725,6 +727,7 @@ Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C
 | C-34 | Definición de empleo informal (INEI): independientes cuya unidad productiva pertenece al sector informal; asalariados sin seguridad social financiada por su empleador; trabajadores familiares no remunerados | (cualitativo) | INEI-EPEN | Sección 1.7, "Tasa de empleo informal y formal", primer párrafo |
 | C-35 | Definición de sector informal (INEI): unidades productivas no constituidas en sociedad del sector hogares que no están registradas en la administración tributaria (SUNAT) | (cualitativo) | INEI-CSEI | Capítulo II, sección 2.1 "El sector informal" |
 | C-36 | El recibo por honorarios electrónico se emite en el portal de SUNAT con Clave SOL; los pagos recibidos se registran en el portal o en la APP Personas | (cualitativo) | SUNAT-RHE | Pasos para emitir el recibo y nota final del folleto |
+| C-37 | Las personas naturales que perciben exclusivamente rentas de quinta categoría (trabajo dependiente) no deben inscribirse en el RUC, salvo excepciones puntuales | (cualitativo) | SUNAT-RUC | Artículo 3, inciso a), vigente según el texto consolidado |
 
 ---
 
@@ -794,3 +797,4 @@ Este registro únicamente documenta la revisión solicitada. No modifica las dec
 | 0.9 | 22-10-2026 | Estado de la inscripción: el registro llegó (confirmación de Zoho del 20-10), pero no se encontró el anuncio de confirmados del 21-10. Se corrige el cronograma: las bases no indican por qué medio se anuncia (antes decía "Correo", sin fuente). Nuevo riesgo R22. *Este cambio se subió primero como v0.8 (commit 86fcc06) y, por error de Claude, sobrescribió el registro de la auditoría de Codex (v0.8), que se restauró sin cambios a partir del historial de la sesión de Codex* | Santiago Calderón (con Claude) |
 | 0.10 | 22-10-2026 | Pitch de 1 minuto para el Open Day: guion en `docs/pitch/pitch_open_day.md` y hoja de una página para el celular. Tarea de la Fase 0 cerrada | Santiago Calderón (con Claude) |
 | 0.11 | 22-10-2026 | Ejemplos de la Red ajustados por Santiago: empresas que buscan personal y vecinos que necesitan un servicio en su casa (D-031). D-023 queda confirmada en sus dos tipos; la conexión con Empleos Perú sigue por confirmar. Se actualizan las secciones 1, 5.2, 6.1, 6.2, 7.1, 7.3, 9 y 14, el guion y la hoja | Santiago Calderón (con Claude) |
+| 0.12 | 22-10-2026 | Regla del RUC ajustada por Santiago (D-032, que reemplaza la regla de obligatoriedad de D-022): obligatorio para servicios a empresas e instituciones, recomendado para servicios a personas y no se pide para empleos en planilla. Atiende el hallazgo AP-01 de la auditoría de Codex. Nueva fuente C-37 (Reglamento del RUC). Se actualizan las secciones 1, 4.3, 5.1, 6.1, 6.3, 7.2, 8.2 y 15 | Santiago Calderón (con Claude) |
