@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.16 |
+| Versión | 0.17 |
 | Última actualización | 22-10-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 0: preparación** (antes del Open Day del 23-10) |
@@ -862,3 +862,4 @@ Este registro únicamente documenta la revisión solicitada. No modifica las dec
 | 0.14 | 22-10-2026 | Hoja de una página (versión 4): se agrega "Cómo funciona, paso a paso", el recorrido del trabajador en 7 pasos para presentarlo al equipo en el Open Day. El paso de la certificación se marca como fuera de la app, con los requisitos del Ministerio (C-38). En la versión 3 (22-10), la frase de formalidad de la hoja ya se había alineado con D-032 | Santiago Calderón (con Claude) |
 | 0.15 | 22-10-2026 | Identidad y datos visibles, decididos por Santiago con Claude. Qué ve quien publica según el momento, con el DNI solo cuando ya contrató y revisado al llegar (D-033). Identidad por niveles de respaldo (DNI registrado, rostro verificado y confirmado en persona) que no bloquea la entrada a la Red (D-034, que reemplaza la exigencia de identidad verificada de D-030). Nuevas fuentes C-40 a C-43 (RENIEC, Ley 29733 y QVAC), riesgos R23 a R25 y pregunta 15; cambia la pregunta 11. Se actualizan las secciones 1, 5.1, 6.2, 6.3, 6.4, 7.1, 7.3, 8.1, 8.2, 8.4, 10, 11, 12.2, 13, 15, 16 y 17, y la hoja de una página (versión 5) | Santiago Calderón (con Claude) |
 | 0.16 | 22-10-2026 | Santiago confirma que el trabajador también confirme, al terminar, que lo recibió la persona que publicó el pedido; con eso D-034 queda vigente completa. Se actualizan las secciones 1, 6.2 y 6.4 | Santiago Calderón (con Claude) |
+| 0.17 | 22-10-2026 | Hoja de una página (versión 6), a pedido de Santiago: nueva sección "Qué es, en concreto", antes de las dos partes. Explica que la solución es una integración al portal de empleo de gob.pe conectada a un servidor con QVAC, y que para el usuario funciona como una app en el navegador del celular (sección 10) | Santiago Calderón (con Claude) |
