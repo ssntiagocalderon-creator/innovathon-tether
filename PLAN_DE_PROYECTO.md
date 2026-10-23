@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.17 |
+| Versión | 0.18 |
 | Última actualización | 22-10-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 0: preparación** (antes del Open Day del 23-10) |
@@ -610,14 +610,15 @@ La calidad de la voz a texto se mide con la **tasa de error por palabra (WER)**:
 
 Equipo de 5, asignado en el Open Day. Roles propuestos (se ajustan con el equipo):
 
-| Rol | Responsabilidad | Persona |
-|---|---|---|
-| Producto / datos | Visión de la solución, datos oficiales, coherencia con el reto | Santiago Calderón |
-| Desarrollo | Prototipo y backend QVAC | por definir (con apoyo de IA: Claude, Codex) |
-| Diseño UX | Pantallas, pruebas con usuarios | por definir |
-| Investigación de usuario | Entrevistas con trabajadores reales | por definir |
-| Pitch y storytelling | Guion, diapositivas, ensayo | por definir |
-| Alianzas y demanda | Quién publica en la Red (empresas, talleres, vecinos) y qué gana con ello | por definir |
+| Rol | Qué hace | Qué entrega y cuándo | Persona |
+|---|---|---|---|
+| **Producto y datos** | Cuida que todo responda al reto, decide con el equipo y registra las decisiones en este plan. Se ocupa de los datos oficiales y las cifras con fuente, y coordina el desarrollo con Claude y Codex desde su Mac, donde corre QVAC | Alcance cerrado el sáb 24; plan al día; cifras del pitch verificadas | Santiago Calderón |
+| **Desarrollo** | Arma las pantallas web pensadas para el celular y las conecta con el servidor de QVAC; deja un enlace para probar la app | Estructura el lun 26, Parte 1 el mar 27, Parte 2 e identidad el mié 28 | por definir (con Santiago y apoyo de IA: Claude, Codex) |
+| **Diseño de la experiencia** | Dibuja las pantallas de las dos partes y de la identidad antes de programarlas, cuida que las entienda alguien que no escribe mucho y escribe los textos de la interfaz | Bocetos el dom 25; revisión de las pantallas cada día | por definir |
+| **Investigación y demanda** | Entrevista a trabajadores reales y a quienes publicarían pedidos (vecinos, talleres, empresas). Valida las hipótesis abiertas, como el arranque de la Red (R12), el temor al RUC (R16) y si aceptarían registrar su DNI y tomarse una selfie (D-034), y consigue frases reales para el pitch | 3 a 5 entrevistas hasta el mar 27; pruebas del prototipo con al menos 3 personas el mié 28 | por definir |
+| **Pitch y demo** | Escribe el guion de 3 minutos, arma las diapositivas y el recorrido de la demo, ensaya con cronómetro y prepara respuestas a las preguntas probables del jurado | Borrador del guion el mar 27; ensayo final el jue 29 | por definir |
+
+Si nadie del equipo programa, el código lo hacen Santiago, Claude y Codex, y Desarrollo prepara los datos simulados de la demo (sección 11) y prueba cada pantalla. *v0.18: se pasa de seis a cinco roles, uno por persona; Alianzas y demanda se une a Investigación.*
 
 ---
 
@@ -863,3 +864,4 @@ Este registro únicamente documenta la revisión solicitada. No modifica las dec
 | 0.15 | 22-10-2026 | Identidad y datos visibles, decididos por Santiago con Claude. Qué ve quien publica según el momento, con el DNI solo cuando ya contrató y revisado al llegar (D-033). Identidad por niveles de respaldo (DNI registrado, rostro verificado y confirmado en persona) que no bloquea la entrada a la Red (D-034, que reemplaza la exigencia de identidad verificada de D-030). Nuevas fuentes C-40 a C-43 (RENIEC, Ley 29733 y QVAC), riesgos R23 a R25 y pregunta 15; cambia la pregunta 11. Se actualizan las secciones 1, 5.1, 6.2, 6.3, 6.4, 7.1, 7.3, 8.1, 8.2, 8.4, 10, 11, 12.2, 13, 15, 16 y 17, y la hoja de una página (versión 5) | Santiago Calderón (con Claude) |
 | 0.16 | 22-10-2026 | Santiago confirma que el trabajador también confirme, al terminar, que lo recibió la persona que publicó el pedido; con eso D-034 queda vigente completa. Se actualizan las secciones 1, 6.2 y 6.4 | Santiago Calderón (con Claude) |
 | 0.17 | 22-10-2026 | Hoja de una página (versión 6), a pedido de Santiago: nueva sección "Qué es, en concreto", antes de las dos partes. Explica que la solución es una integración al portal de empleo de gob.pe conectada a un servidor con QVAC, y que para el usuario funciona como una app en el navegador del celular (sección 10) | Santiago Calderón (con Claude) |
+| 0.18 | 22-10-2026 | Roles para el equipo, a pedido de Santiago: cinco, uno por persona, con qué hace cada uno y qué entrega y cuándo; Alianzas y demanda se une a Investigación. Siguen siendo una propuesta que se ajusta con el equipo (sección 14) | Santiago Calderón (con Claude) |
