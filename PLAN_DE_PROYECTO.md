@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.18 |
+| Versión | 0.19 |
 | Última actualización | 22-10-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 0: preparación** (antes del Open Day del 23-10) |
@@ -85,7 +85,7 @@ En el concurso es un prototipo, no un servicio oficial.
 - Segunda auditoría de Codex, sobre el plan v0.7 (sección 19.4).
 - Pitch de 1 minuto y hoja de una página para el Open Day (v0.10).
 
-**Lo que falta decidir.** Varias reglas de la Red están marcadas **por confirmar** en el registro de decisiones (sección 17): D-024, D-027 y D-028, la calificación de ida y vuelta en D-026 y la conexión con Empleos Perú en D-023.
+**Lo que falta decidir.** Varias reglas de la Red están marcadas **por confirmar** en el registro de decisiones (sección 17): D-024, D-027 y D-028, y la calificación de ida y vuelta en D-026.
 
 ---
 
@@ -231,7 +231,7 @@ Según el INEI, un trabajador independiente es informal cuando su negocio no est
 5. **Opciones cercanas.** Para cada ocupación cercana se muestran por separado tres cosas (D-015):
    - lo que ya haces: actividades compartidas;
    - lo que falta o todavía no se ha evaluado;
-   - la demanda en tu región, con fuente, año y territorio. Una proyección de demanda no es una vacante abierta.
+   - la demanda en tu región, con fuente, año y territorio: la proyección del MTPE y las vacantes que se publicaron en su bolsa de trabajo, con su fecha (sección 10.1). Ni una proyección ni una vacante pasada son una vacante abierta.
 
    No hay porcentajes de compatibilidad ni mensajes de "perfil completo".
 6. **Tu primer paso.** La app pregunta en lenguaje simple por horario, presupuesto y si la persona puede desplazarse, con las opciones "no sé" y "prefiero no decir". Solo recomienda opciones verificables que encajen (D-016): un curso de CAPACITA-T, un centro de certificación autorizado u otra fuente oficial. Según el MTPE, la evaluación para certificarse se hace principalmente en el propio puesto [C-11b]; las condiciones de cada centro (costo, lugar, horario) se verifican caso por caso. Si no hay ninguna opción compatible, se dice y se ofrece ajustar las condiciones.
@@ -302,7 +302,7 @@ Los avisos no exponen a nadie: quien publica solo ve a quienes deciden postular.
 - Para entrar a la Red basta el primer nivel. Quien publica ve el nivel y puede pedir uno mínimo; por ejemplo, "rostro verificado" para un trabajo dentro de su casa.
 - El DNI no se pide al registrarse: el pasaporte se puede armar sin él. Se pide para entrar a la Red y, del otro lado, para publicar.
 - Antes de la selfie, la app pide consentimiento por escrito, porque los datos biométricos son datos sensibles [C-41]. Las fotos se borran después de verificar y solo queda el resultado.
-- En el concurso, los dos primeros niveles funcionan de verdad: el LLM de QVAC que acepta imágenes lee el DNI (por probar, sección 12.2) y un modelo abierto compara los rostros en nuestro backend, porque QVAC no trae uno [C-43]. En la versión real, el rostro se compararía con RENIEC, que ofrece ese servicio a instituciones con convenio [C-40].
+- En el concurso, los dos primeros niveles funcionan de verdad: el LLM de QVAC que acepta imágenes lee el DNI (por probar, sección 12.2) y un modelo abierto compara los rostros en nuestro backend, porque QVAC no trae uno [C-43]. En la versión real, el Ministerio podría usar ID gob.pe, la plataforma del Estado que verifica la identidad en línea a través de RENIEC con tres niveles de confianza [C-45], o el servicio facial de RENIEC para instituciones con convenio [C-40].
 - El trabajador también confirma, al terminar, que lo recibió la persona que publicó el pedido, porque él también entra a una casa ajena. Si dice que no, se genera un reporte (D-034).
 
 **Qué ve quien publica y cuándo (D-033).**
@@ -425,11 +425,11 @@ Costura de prendas · Corte de piezas
 | Lo que piden las bases | Cómo lo cubrimos |
 |---|---|
 | Identificar las competencias de quien aprendió en la práctica, sin certificados | Parte 1, pasos 1 a 3 |
-| Mostrar ocupaciones compatibles con demanda en su territorio | Parte 1, paso 5 |
+| Mostrar ocupaciones compatibles con demanda en su territorio | Parte 1, paso 5, con la proyección del MTPE y las vacantes de su bolsa de trabajo (sección 10.1) |
 | Proponer un primer paso formativo realista según tiempo, recursos e intereses | Parte 1, paso 6 |
 | Que las competencias puedan presentarse de forma creíble ante un empleador | Niveles de respaldo (sección 5.2) y referencias de trabajos reales hechos en la Red (sección 6) |
 | Acceder a un mejor empleo "sin empezar de cero ni dejar de generar ingresos mientras lo logra" | Red de oportunidades: ingresos mientras avanza y camino a empleos (sección 6) |
-| Integración al portal de empleo de gob.pe, con un backend que corre IA sobre QVAC | Arquitectura (sección 10) |
+| Integración al portal de empleo de gob.pe, con un backend que corre IA sobre QVAC | Integración en tres niveles (sección 10.1) y arquitectura (sección 10) |
 
 ### 8.4 Cómo responde a la rúbrica
 
@@ -438,7 +438,7 @@ Costura de prendas · Corte de piezas
 | Comprensión del reto (25 %) | Datos oficiales verificados; formalidad entendida como dos cosas distintas, según el INEI [C-34] [C-35]; indicio de que el catálogo no cubre oficios comunes como la reparación de celulares [C-24]; insights del Open Day |
 | Prototipo (25 %) | Propuesta: la Parte 1 funcionando con QVAC (voz o texto, corrección y pasaporte) y la Parte 2 navegable con datos simulados y rotulados. Se decide con el equipo |
 | Creatividad (20 %) | Círculo virtuoso trabajo → referencia → certificación; el mismo traductor para los dos lados; formalidad por dos lados; corrección en cascada; derecho a no encajar |
-| Viabilidad (20 %) | Se apoya en lo que ya existe: certificación (más de 400 centros autorizados [C-33]), recibo por honorarios de SUNAT [C-36], Empleos Perú y, en la versión real, la verificación facial de RENIEC [C-40]; arranque con demanda institucional (D-024); IA local factible (sección 12) |
+| Viabilidad (20 %) | Se apoya en lo que ya existe: certificación (más de 400 centros autorizados [C-33]), recibo por honorarios de SUNAT [C-36], Empleos Perú y los datos abiertos del MTPE [C-46] [C-47], y en la versión real los componentes del Estado, como ID gob.pe [C-45]; arranque con demanda institucional (D-024); IA local factible (sección 12) |
 | Storytelling (10 %) | La historia de Rosa de punta a punta y el caso de Jhon (sección 7.3) |
 
 ---
@@ -480,19 +480,33 @@ Son ideas, no decisiones. Las cuatro primeras vienen de la auditoría (`docs/aud
    └─ Reglas sin IA: cercanía a perfiles, filtros del primer paso, entrada a la Red, niveles de identidad y a quién avisar
         │
         ▼
-[Datos oficiales]  Estándares MTPE · Demanda ocupacional (EDO) · CAPACITA-T · Centros de certificación
-[Por acordar]      RENIEC (verificación facial) · SUNAT · Empleos Perú · Notificaciones
+[Datos oficiales]  Estándares MTPE · Demanda ocupacional (EDO) · Vacantes y competencias de la bolsa de trabajo · CAPACITA-T · Centros de certificación
+[Por acordar]      ID gob.pe o RENIEC · SUNAT · Empleos Perú · Módulo de notificaciones del Estado
 ```
 
 - **La IA es la misma en las dos partes:** traduce a competencias oficiales lo que dicen las personas, sean trabajadores o quienes publican. A quién avisar, cómo filtrar y cómo ordenar se decide con reglas visibles, sin IA (D-025).
-- **Integraciones externas** (RENIEC, SUNAT, Empleos Perú, notificaciones): en el concurso se simulan y se rotulan como simuladas. En un piloto real dependen de acuerdos con cada institución (sección 16).
+- **Integraciones externas** (ID gob.pe, RENIEC, SUNAT, Empleos Perú, notificaciones): en el concurso se simulan y se rotulan como simuladas. En un piloto real dependen de acuerdos con cada institución (secciones 10.1 y 16).
 - **Identidad (D-034):** QVAC no trae un modelo de reconocimiento facial [C-43], así que la comparación de rostros usa un modelo abierto que corre en el mismo backend, sin nube de terceros. Las fotos se borran después de verificar y solo queda el resultado.
-- **Notificaciones:** canal por definir (en la app o por SMS). Se evitan canales que entreguen datos de las personas a terceros.
+- **Notificaciones:** canal por definir (en la app o por SMS). Se evitan canales que entreguen datos de las personas a terceros. En la versión real, el candidato es el módulo de notificaciones del Estado [C-45].
 - **Por qué backend y no navegador:** QVAC corre en Node.js/Bare y en Android/iOS (Expo, solo dispositivo físico), pero no en el navegador (D-006). El reto pide justamente un backend con QVAC.
 - **App móvil:** posible en una fase posterior. En el celular correría la parte liviana (voz). La parte pesada iría al backend.
 - **Qué significa "local":** la IA corre dentro de la infraestructura autorizada (el backend), no en servicios de terceros. El audio sí viaja del celular al backend, y debe ir cifrado: no se promete que no salga del teléfono.
 - **Pasaporte:** privado por defecto y con niveles de respaldo (D-014). Si se comparte con un QR, este solo da acceso a lo que la persona eligió mostrar: no certifica nada ni lleva datos personales. Queda pendiente definir con el MTPE cómo se valida.
 - La arquitectura detallada que propone la auditoría (`docs/auditoria/07_ARQUITECTURA_PROPUESTA.md`) se revisa con el equipo después del Open Day (D-019).
+
+### 10.1 Integración con gob.pe en tres niveles (D-035)
+
+Las bases piden que la solución sea una integración al portal de empleo de gob.pe. Para eso, el Estado publica guías y componentes para hacer servicios digitales en gob.pe, y el MTPE publica como datos abiertos las vacantes de su bolsa de trabajo. Con eso, la integración se propone en tres niveles:
+
+| Nivel | Qué es | En el concurso | En la versión real |
+|---|---|---|---|
+| **1. Que se vea como gob.pe** | La guía de estilos oficial define colores, tipografía, cabecera y componentes. Los servicios hechos con sus lineamientos deben usar la cabecera de gob.pe [C-44] | El prototipo la sigue, rotulado siempre como prototipo de concurso (R8) | Igual, sin el rótulo |
+| **2. Que use las piezas del Estado** | Componentes que cualquier entidad pública puede reutilizar, como ID gob.pe, el módulo de notificaciones, los formularios web y la Plataforma de Interoperabilidad del Estado. ID gob.pe verifica en línea la identidad a través de RENIEC, con tres niveles de confianza que la entidad elige según el riesgo [C-45] | Se simulan y se rotulan como simulados | El MTPE los conecta como entidad pública: ID gob.pe para la identidad (D-034) y el módulo de notificaciones para los avisos |
+| **3. Que use datos del Ministerio** | Empleos Perú, el portal de empleo del MTPE [C-46], y los datos abiertos de su bolsa de trabajo: cada aviso publicado, con su lugar, y las competencias que pide [C-47] | Vacantes reales por región en las opciones cercanas (Parte 1, paso 5), siempre con su fecha, y los empleos enlazados a Empleos Perú | Conexión directa con Empleos Perú |
+
+- **Lo que muestran los datos abiertos:** son 53 233 avisos publicados entre 2022 y octubre de 2024. Ninguno de los 280 avisos que mencionan costura, confección o textil en su nombre es de Puno, y 245 son de Lima [C-48]. Para Rosa, en Juliaca, la app no inventa demanda (D-015): muestra lo que hay, y la Red le da trabajo mientras tanto.
+- **Otra forma de nombrar las competencias.** Cada aviso trae una ocupación en el campo ESCO, que el diccionario de datos define como el clasificador ocupacional de la vacante, y competencias con nombres como "coser telas" o "arreglar prendas de vestir" [C-47] [C-48]. No son los estándares del MTPE que usa el pasaporte, así que para cruzarlos la IA tendría que relacionar ambos (por probar, sección 12.2).
+- Si esto cuenta como "integración demostrable", se valida con el MTPE (sección 16, pregunta 7).
 
 ---
 
@@ -503,6 +517,8 @@ Son ideas, no decisiones. Las cuatro primeras vienen de la auditoría (`docs/aud
 | Estándares de competencia laboral (449; 434 vigentes en 185 perfiles) | ✅ Procesado | `datos/procesados/mtpe_estandares_competencia.json/.csv` | MTPE, matriz 04-09-2026 |
 | Demanda ocupacional 2026 (nacional) | 📄 Solo PDF | `datos/fuentes/mtpe_edo_2026_peru.pdf` | MTPE, EDO 2026 |
 | Demanda ocupacional por territorio | ⏳ Pendiente | — | El MTPE publica informes EDO 2026 por territorio, por ejemplo [Lima Provincias](https://www.gob.pe/institucion/mtpe/informes-publicaciones/7519051-demanda-de-ocupaciones-en-lima-provincias-2026). Bajar el del territorio de la demo. Es una proyección de empresas formales de 20 o más trabajadores, no una lista de vacantes [C-20] |
+| Vacantes de la bolsa de trabajo del MTPE (datos abiertos): 53 233 avisos de 2022 a octubre de 2024 | ⏳ Por procesar | — | Cada fila es un aviso, con lugar, sector, experiencia pedida y ocupación ESCO [C-47] [C-48]. Archivo del 07-08-2025, con licencia Open Data Commons Attribution. Son vacantes pasadas: se muestran con su fecha y nunca como vacantes abiertas (D-015) |
+| Competencias de esas vacantes (datos abiertos) | ⏳ Por procesar | — | Cada fila es una competencia que pide un aviso, unida por AVISOID [C-47]. Archivo del 29-04-2025. Todos los avisos del archivo de vacantes tienen competencias, y este archivo trae además 14 926 avisos que no están en el de vacantes [C-48] |
 | Ocupaciones CNO 2015 (códigos y nombres) | ⚠️ Bloqueado | `datos/fuentes/inei_cno_2015.pdf` | El texto del PDF sale desordenado (D-007); buscar otra fuente |
 | Centros de certificación autorizados | ⏳ Pendiente | — | [Directorio "Certifícate" del MTPE](https://mtpe.trabajo.gob.pe/certificatuscompetencias/certificate/). Hay más de 400 centros [C-33]. Curar los del oficio y territorio de la demo, verificando autorización, costo, lugar y contacto |
 | Cursos gratuitos CAPACITA-T | ⏳ Pendiente | — | [Catálogo oficial del MTPE](https://capacitacionlaboral.trabajo.gob.pe/cursos/). Un certificado de curso no equivale a una certificación de competencias |
@@ -549,6 +565,7 @@ La calidad de la voz a texto se mide con la **tasa de error por palabra (WER)**:
    - En la próxima iteración de la prueba, medir la voz con WER (D-018) y renombrar `confirmadas` como `propuestas`.
    - Probar con audio real: al menos 1 persona grabada con consentimiento. El audio va en `spike-qvac/audio/reales/` y sus resultados en `spike-qvac/audio/reales/resultados/`, ambas excluidas de git (D-017).
    - Probar si el LLM de QVAC que acepta imágenes lee bien el nombre, el número y la fecha de emisión de un DNI, y medir cómo afecta la antigüedad de la foto a la comparación de rostros, con fotos del equipo y su consentimiento (D-034, R23).
+   - Probar si la IA relaciona las competencias del MTPE con las de los avisos de la bolsa de trabajo (sección 10.1), para mostrar vacantes que calzan con el pasaporte.
 
 ---
 
@@ -574,6 +591,7 @@ La calidad de la voz a texto se mide con la **tasa de error por palabra (WER)**:
 - [ ] Bocetos de las pantallas de la Parte 2 (6.2): publicar, aviso, postular, elegir y calificar
 - [ ] Casos de personas ficticias con datos reales (Rosa, Jhon y al menos uno rural/agrícola)
 - [ ] Demanda ocupacional del territorio de la demo (informe EDO 2026 regional)
+- [ ] Procesar los datos abiertos de vacantes y competencias de la bolsa de trabajo (sección 11)
 - [ ] Curar de 3 a 5 primeros pasos verificables (cursos CAPACITA-T y centros autorizados) para los oficios de Rosa y Jhon
 - [x] Pitch de 1 minuto para presentar la idea al equipo en el Open Day (22-10): [guion](docs/pitch/pitch_open_day.md) y hoja de una página para el celular (página privada en claude.ai; el enlace está en el guion)
 - [ ] Confirmar las decisiones marcadas "por confirmar" (sección 17)
@@ -595,7 +613,7 @@ La calidad de la voz a texto se mide con la **tasa de error por palabra (WER)**:
 
 ### Fase 3: Desarrollo (lun 26 – jue 29-10)
 *Propuesta; el reparto final se decide con el equipo (D-019).*
-- [ ] 26-10: estructura del prototipo + backend QVAC mínimo (⚠️ Santiago tiene el comité de Pampa Verde ese día)
+- [ ] 26-10: estructura del prototipo con la guía de estilos de gob.pe (sección 10.1) + backend QVAC mínimo (⚠️ Santiago tiene el comité de Pampa Verde ese día)
 - [ ] 27-10: Parte 1 completa (voz o texto → revisión y corrección → competencias → opciones cercanas → primer paso → pasaporte)
 - [ ] 28-10: Parte 2 con datos simulados (publicar → avisar → postular → elegir → confirmar → calificar → referencia en el pasaporte) e identidad por niveles (D-034) + pruebas con usuarios reales (al menos 3 personas)
 - [ ] 29-10: pitch, ensayo con cronómetro (3 min) y respuestas a preguntas probables
@@ -633,7 +651,7 @@ Si nadie del equipo programa, el código lo hacen Santiago, Claude y Codex, y De
 | R5 | Audio real con ruido, acento o lenguas originarias | Media / alto | Probar con voces reales; alternativa por texto; preguntar por quechua en el Open Day |
 | R6 | Poco tiempo de Santiago (clases, comité del 26-10) | Alta / medio | Adelantar la Fase 0 y repartir roles |
 | R7 | Que el jurado perciba una ventaja injusta por el trabajo previo | Baja / alto | Ser transparentes: se investigó y se probó la tecnología antes; el producto se construye en el concurso |
-| R8 | Que la maqueta de gob.pe se confunda con un sitio oficial | Baja / medio | Rotular siempre como "prototipo de concurso"; no publicarla como sitio real |
+| R8 | Que la maqueta de gob.pe se confunda con un sitio oficial | Media / alto (sube en v0.19, porque seguirá la guía de estilos de gob.pe) | Rotular siempre como "prototipo de concurso", también en la cabecera (D-035); no publicarla como sitio real ni dejarla abierta en internet después del concurso |
 | R9 | Usar datos personales reales | Baja / alto | Personas ficticias en las pruebas. Audios reales solo con consentimiento, sin apellido, DNI ni dirección; el audio y sus resultados quedan en `spike-qvac/audio/reales/` (excluida de git, D-017) y se borran al terminar. Al revisar resultados con un asistente de IA (Claude o Codex), el texto pasa por ese servicio: se revisan métricas y códigos, no el relato completo |
 | R10 | Prometer más de lo que la solución hace: certificación, integración oficial, vacantes o porcentajes | Media / alto | Niveles de respaldo (D-014), sin porcentajes (D-015), primer paso solo verificable (D-016) y rótulo de prototipo (R8) |
 | R11 | Intentar cumplir en 4 días exigencias de un producto real (seguridad, accesibilidad, pruebas automáticas) y no llegar al Demo Day | Media / alto | Las recomendaciones de construcción se revisan después del Open Day (D-019). En el concurso se muestran como ruta a producción, sin construirlas |
@@ -663,15 +681,16 @@ Si nadie del equipo programa, el código lo hacen Santiago, Claude y Codex, y De
 4. ¿Se espera un módulo web, una app móvil o ambos? ¿Debe conectarse con el Certificado Único Laboral?
 5. ¿Qué formato tiene el entregable del prototipo? ¿Se puede usar código o datos preparados antes del concurso?
 6. ¿Cómo imaginan que un empleador verifique las competencias?
-7. ¿Qué se considera una "integración demostrable" con el portal de gob.pe en un prototipo de concurso?
+7. Proponemos integrarnos en tres niveles (sección 10.1): seguir la guía de estilos de gob.pe, usar los datos abiertos de vacantes y simular ID gob.pe y el módulo de notificaciones. ¿Eso cuenta como "integración demostrable" en un prototipo de concurso, o esperan algo más?
 8. ¿El MTPE puede compartir, en formato de datos, el catálogo de cursos y de centros de certificación por región?
 9. ¿Cuánto tarda y cuánto cuesta certificarse en un centro autorizado?
 10. ¿Al MTPE le interesaría una red de servicios con trabajadores verificados, o prefiere enfocarse en vacantes formales de Empleos Perú?
-11. RENIEC ofrece a instituciones un servicio de verificación facial con convenio [C-40]. ¿El MTPE ya lo usa, o podría usarlo en un piloto?
+11. ¿El MTPE ya usa ID gob.pe [C-45] o el servicio de verificación facial de RENIEC [C-40], o podría usarlos en un piloto?
 12. ¿Se podría enlazar con SUNAT para guiar la obtención del RUC y la emisión del recibo por honorarios?
 13. Para los mentores: ¿qué responsabilidad tendría la plataforma si un servicio sale mal?
 14. ¿Un centro de certificación aceptaría como prueba de experiencia las constancias o calificaciones de trabajos hechos en la Red? Hoy la experiencia se acredita con contratos, constancias o declaración jurada [C-38].
 15. Para Tether: ¿QVAC tiene, o tendrá, un modelo para comparar rostros o leer documentos? Hoy no trae reconocimiento facial [C-43].
+16. ¿Hay un entorno de pruebas de ID gob.pe o de Empleos Perú que podamos usar en el concurso?
 
 **Insights del Open Day:** *(completar el 23-10)*
 
@@ -705,7 +724,7 @@ Si nadie del equipo programa, el código lo hacen Santiago, Claude y Codex, y De
 | D-020 | 22-10-2026 | La app tiene dos partes conectadas: **Mi pasaporte** (inscripción, perfil, respaldos, certificación y formalización) y **Red de oportunidades** (quien necesita un servicio o personal publica un pedido, la app avisa a quienes califican, ellos postulan y quien publica elige a una o varias personas) | El pasaporte solo no genera ingresos y nadie lo usa "del otro lado". La Red le da uso inmediato y responde a las bases: avanzar "sin dejar de generar ingresos mientras lo logra" | Solo el pasaporte (v0.4) | Santiago (idea suya, 22-10) · vigente |
 | D-021 | 22-10-2026 | Acceso a la Red por niveles: **declarado** (todavía no aparece), **verificado** con identidad y al menos una referencia (servicios puntuales, "en camino a certificarse") y **certificado** (destacado y también empleos). Quien publica puede filtrar "solo certificados" | Mantiene la certificación como gran premio sin dejar fuera a quien aún no se certifica ni a oficios sin estándar (D-011). Con solo certificados, la Red arrancaría casi vacía [C-31] | Solo personas certificadas (planteamiento inicial de Santiago); acceso libre | Claude (propuesta) · **reemplazada por D-029** (22-10) |
 | D-022 | 22-10-2026 | Formalización en el camino: la app guía para sacar RUC y emitir el recibo por honorarios electrónico. Es obligatorio para postular a pedidos de empresas e instituciones y recomendado para pedidos de personas | Según el INEI, un independiente sin registro en SUNAT es informal aunque esté certificado [C-34] [C-35]. Las empresas e instituciones suelen pedir comprobante | No tocar la formalización tributaria; exigir RUC a todos | Santiago aprobó la idea de un trabajo independiente formal (22-10) · vigente. La regla de obligatoriedad fue **reemplazada por D-032** (22-10) |
-| D-023 | 22-10-2026 | Dos tipos de oportunidades: **servicios puntuales** (tipo freelance, con recibo por honorarios) y **empleos** (en planilla, conectados con Empleos Perú) | Los servicios dan ingresos mientras se avanza; los empleos son el destino formal que busca el MTPE | Solo servicios puntuales; solo empleos | Claude (propuesta), confirmada por Santiago con sus ejemplos (22-10) · vigente. La conexión con Empleos Perú sigue como propuesta · **por confirmar** |
+| D-023 | 22-10-2026 | Dos tipos de oportunidades: **servicios puntuales** (tipo freelance, con recibo por honorarios) y **empleos** (en planilla, conectados con Empleos Perú) | Los servicios dan ingresos mientras se avanza; los empleos son el destino formal que busca el MTPE | Solo servicios puntuales; solo empleos | Claude (propuesta), confirmada por Santiago con sus ejemplos (22-10) · vigente. La conexión con Empleos Perú, que seguía como propuesta, la confirmó Santiago al aprobar D-035 (23-10) |
 | D-024 | 22-10-2026 | Publican personas y, sobre todo, empresas e instituciones (talleres, colegios, municipalidades). Para arrancar se prioriza la demanda institucional | Publica pedidos más grandes y recurrentes, está más cerca del empleo formal y ayuda a que la Red no arranque vacía (R12) | Solo hogares; solo empresas | Claude (propuesta) · **por confirmar** |
 | D-025 | 22-10-2026 | Elige quien publica. La IA no elige ni ordena candidatos: la app avisa según reglas visibles (competencias confirmadas, nivel de acceso, zona y RUC cuando corresponde). *v0.13: los niveles de acceso de D-021 ya no existen; en su lugar cuentan la entrada a la Red de D-030 y el nivel de identidad que pida el pedido (D-034, v0.15).* | Aplica el principio de D-004 (la IA propone, las personas deciden) y evita sesgos y decisiones automáticas sobre quién consigue trabajo, terreno que la auditoría señala como delicado | Ordenar candidatos con IA | Santiago (quien publica elige) y Claude (reglas sin IA) · vigente |
 | D-026 | 22-10-2026 | Al terminar un trabajo, quien publicó lo califica y esa calificación entra al pasaporte como referencia de un trabajo real. Se califica el trabajo, no a la persona. Además, el trabajador califica a quien lo contrató | Construye el historial laboral que hoy no tienen los informales (círculo virtuoso) y protege también al trabajador | Calificaciones sin vínculo con el pasaporte; calificar solo al trabajador | Santiago (calificaciones y opiniones) y Claude (vínculo con el pasaporte) · vigente. La calificación de ida y vuelta es propuesta de Claude · **por confirmar** |
@@ -716,13 +735,14 @@ Si nadie del equipo programa, el código lo hacen Santiago, Claude y Codex, y De
 | D-031 | 22-10-2026 | Los ejemplos de oportunidades son empresas que buscan personal (por ejemplo, una empresa de confecciones que necesita costureras) y vecinos que necesitan un servicio en su casa (albañilería, carpintería, reparar un celular). Se retira el ejemplo del colegio que encarga uniformes | Reflejan mejor los dos tipos de oportunidad (empleo y servicio) y evitan un caso de producción y venta de bienes que la auditoría de Codex (AP-02) señaló como ambiguo en lo tributario | Colegio que encarga uniformes como ejemplo central | Santiago (22-10) · vigente |
 | D-032 | 22-10-2026 | Regla del RUC: obligatorio para prestar servicios a empresas e instituciones; recomendado para servicios a personas; no se pide para postular a un empleo en planilla | Quien solo trabaja como dependiente no debe inscribirse en el RUC, salvo excepciones puntuales [C-37]. Exigirlo según quién publica habría excluido a quienes postulan a un empleo (hallazgo AP-01 de la auditoría de Codex) | RUC obligatorio para todo pedido de empresas e instituciones (regla anterior de D-022) | Santiago, sobre propuesta de Claude (22-10) · vigente |
 | D-033 | 22-10-2026 | Qué ve quien publica, según el momento: al postular, foto, nombre completo, zonas donde el trabajador busca trabajo, nivel de identidad, competencias y reputación, sin DNI; cuando lo contrata y el trabajador confirma que va, además sus datos de contacto y su número de DNI, solo hasta que termina el trabajo; al llegar, quien contrata revisa el DNI físico y confirma en la app que es la persona del perfil; si es un empleo, la empresa pide el DNI directamente. Nunca se muestran la dirección ni la fecha de nacimiento | Quien contrata necesita saber a quién recibe, pero el DNI a la vista de todos los que reciben una postulación facilitaría la suplantación y la recolección de datos (R24). La ley pide que los datos sean adecuados, relevantes y no excesivos para su finalidad [C-41]. Como contratar en la app es solo un clic (D-027), el DNI aparece cuando los dos aceptaron, con aviso previo al trabajador y solo para un cliente que también registró su DNI | DNI visible en el perfil; mostrar solo los últimos 3 dígitos del DNI; mostrar dónde vive el trabajador | Santiago (nombre completo, zonas donde busca trabajo, DNI solo al contratar y revisión al llegar) y Claude (sin DNI antes de contratar y las salvaguardas), 22-10 · vigente |
-| D-034 | 22-10-2026 | Identidad por niveles de respaldo, sin bloquear la entrada: **DNI registrado** (foto del DNI; la IA lee el nombre y el número, y el nombre del perfil sale del DNI), **rostro verificado** (una IA compara una selfie con la foto del DNI; si no coincide, la persona se queda en el nivel anterior) y **confirmado en persona** (al calificar, cada cliente confirma que quien llegó era la persona del perfil; si dice que no, se reporta y lo revisa una persona). Para entrar a la Red basta el primer nivel; quien publica ve el nivel y puede pedir uno mínimo. Consentimiento por escrito antes de la selfie y fotos borradas después de verificar. En la versión real, el rostro se compara con RENIEC | Muchas fotos del DNI tienen años, y desde los 60 el DNI no caduca [C-42]: exigir que el rostro coincida habría dejado fuera a muchas personas. Los datos biométricos son sensibles y su consentimiento debe darse por escrito [C-41]. El servicio de RENIEC requiere convenio y se paga por consulta [C-40], así que no se puede usar en el concurso. La exigencia de identidad verificada de D-030 se reemplaza por el primer nivel | Selfie contra la foto del DNI como filtro obligatorio; videollamada con una persona cuando el rostro no coincide (Santiago la descartó: "una traba gigante"); solo RENIEC; verificación simulada | Claude (niveles) y Santiago (revisión del DNI al llegar), confirmada por Santiago (22-10) · vigente. Que el trabajador también confirme a quien lo recibió: propuesta de Claude, confirmada por Santiago (22-10) · vigente |
+| D-034 | 22-10-2026 | Identidad por niveles de respaldo, sin bloquear la entrada: **DNI registrado** (foto del DNI; la IA lee el nombre y el número, y el nombre del perfil sale del DNI), **rostro verificado** (una IA compara una selfie con la foto del DNI; si no coincide, la persona se queda en el nivel anterior) y **confirmado en persona** (al calificar, cada cliente confirma que quien llegó era la persona del perfil; si dice que no, se reporta y lo revisa una persona). Para entrar a la Red basta el primer nivel; quien publica ve el nivel y puede pedir uno mínimo. Consentimiento por escrito antes de la selfie y fotos borradas después de verificar. En la versión real, el rostro se compara con RENIEC. *v0.19: también puede usarse ID gob.pe [C-45] (D-035).* | Muchas fotos del DNI tienen años, y desde los 60 el DNI no caduca [C-42]: exigir que el rostro coincida habría dejado fuera a muchas personas. Los datos biométricos son sensibles y su consentimiento debe darse por escrito [C-41]. El servicio de RENIEC requiere convenio y se paga por consulta [C-40], así que no se puede usar en el concurso. La exigencia de identidad verificada de D-030 se reemplaza por el primer nivel | Selfie contra la foto del DNI como filtro obligatorio; videollamada con una persona cuando el rostro no coincide (Santiago la descartó: "una traba gigante"); solo RENIEC; verificación simulada | Claude (niveles) y Santiago (revisión del DNI al llegar), confirmada por Santiago (22-10) · vigente. Que el trabajador también confirme a quien lo recibió: propuesta de Claude, confirmada por Santiago (22-10) · vigente |
+| D-035 | 23-10-2026 | Integración con gob.pe en tres niveles: el prototipo sigue la guía de estilos de gob.pe, rotulado como prototipo; usa piezas del Estado, como ID gob.pe y el módulo de notificaciones, simuladas en el concurso y conectadas por el MTPE en la versión real; y usa datos del Ministerio: los avisos y competencias de su bolsa de trabajo, y los empleos se conectan con Empleos Perú | Las bases piden una integración al portal de empleo de gob.pe. El Estado publica guías y componentes reutilizables para eso [C-44] [C-45], y el MTPE publica datos abiertos de vacantes con sus competencias [C-47]. ID gob.pe usa tres niveles de confianza, la misma idea que D-034 | Una maqueta libre que no siga la guía; solo un enlace a Empleos Perú | Claude (propuesta), aprobada por Santiago (23-10) · vigente. Se valida con el MTPE (pregunta 7) |
 
 ---
 
 ## 18. Tabla de control de cifras
 
-Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C-43 (**22-10-2026**). Fuentes:
+Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C-43 (**22-10-2026**) y C-44 a C-48 (**23-10-2026**). Fuentes:
 - **INEI-EPEN:** INEI, *Comportamiento de los indicadores del mercado laboral a nivel nacional y en 27 ciudades, enero-diciembre 2025* (informe técnico, febrero 2026). <https://m.inei.gob.pe/media/MenuRecursivo/boletines/01-informe-tecnico-empleo-nacional.pdf>
 - **MTPE-EDO:** MTPE-DISEL, *Demanda ocupacional en Perú* (EDO al 2026, 26-01-2026). <https://cdn.www.gob.pe/uploads/document/file/9787299/7490464-peru_informe-edo-al-2026-26-01-2026.pdf>
 - **MTPE-CERT:** MTPE, nota de prensa del 02-04-2023. <https://www.gob.pe/institucion/mtpe/noticias/737109-mtpe-cerca-de-60-mil-personas-certificaron-formalmente-sus-competencias-laborales-en-el-pais>
@@ -740,6 +760,9 @@ Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C
 - **LEY-29733:** Ley N.° 29733, Ley de Protección de Datos Personales, texto con concordancias publicado por el MINSA. <https://www.minsa.gob.pe/Recursos/OGTI/SINADEF/Ley-29733.pdf>
 - **RENIEC-60:** RENIEC, nota del 26-08-2026 sobre los DNI que no caducan. <https://identidad.reniec.gob.pe/b/mas-de-5-3-millones-de-ciudadanos-de-60-anos-a-mas-cuentan-con-dni-que-no-caduca>
 - **QVAC-DOCS:** Tether, documentación de QVAC (SDK v0.22), índice para agentes. <https://docs.qvac.tether.io/llms.txt>
+- **GUIAS-GOBPE:** Plataforma de guías de gob.pe, "Estándares y guías para la digitalización": [guía de estilos](https://guias.servicios.gob.pe/creacion-servicios-digitales/estilos/index), [cabecera](https://guias.servicios.gob.pe/creacion-servicios-digitales/estilos/cabecera), [componentes reutilizables](https://guias.servicios.gob.pe/creacion-servicios-digitales/reutilizables/index) e [ID gob.pe](https://guias.servicios.gob.pe/creacion-servicios-digitales/reutilizables/idgobpe).
+- **EMPLEOS-PERU:** gob.pe, servicio "Buscar trabajo en el portal Empleos Perú" del MTPE (último cambio: 07-05-2025). <https://www.gob.pe/23475-buscar-trabajo-en-el-portal-empleos-peru>
+- **DATOS-MTPE:** Plataforma Nacional de Datos Abiertos, conjuntos del MTPE "[Vacantes de la Bolsa de Trabajo](https://www.datosabiertos.gob.pe/dataset/vacantes-de-la-bolsa-de-trabajo-ministerio-de-trabajo-y-promoci%C3%B3n-del-empleo-mtpe)" (archivo Dataset_Vacantes_07.08.2025.csv y su diccionario de datos) y "[Competencias de las vacantes de la Bolsa de Trabajo](https://www.datosabiertos.gob.pe/dataset/competencias-de-las-vacantes-de-la-bolsa-de-trabajo-ministerio-de-trabajo-y-promoci%C3%B3n-del)" (archivo DataSet_Datos_Competencia_29.04.2025.csv).
 
 | ID | Cifra | Valor | Fuente | Ubicación en la fuente |
 |---|---|---|---|---|
@@ -787,6 +810,11 @@ Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C
 | C-41 | Ley 29733: los datos biométricos que por sí mismos identifican al titular son datos sensibles; el consentimiento para tratar datos sensibles debe darse por escrito; todo tratamiento debe ser adecuado, relevante y no excesivo a su finalidad | (cualitativo) | LEY-29733 | Artículo 2, numeral 5; artículo 13, numeral 13.6; artículo 7 |
 | C-42 | Quienes tienen 60 años o más cuentan con un DNI sin fecha de caducidad y no necesitan renovarlo solo por su antigüedad | (cualitativo) | RENIEC-60 | Párrafo que empieza "De acuerdo con la Ley N.° 30490" |
 | C-43 | Componentes de IA de QVAC: LLM con soporte de imágenes, embeddings, voz a texto (Parakeet y Whisper), traducción, texto a voz y generación de imágenes y de música. No incluye reconocimiento facial ni un componente específico para leer documentos | (cualitativo) | QVAC-DOCS | Sección "Ecosystem / Addons" del índice |
+| C-44 | La guía de estilos de gob.pe define los elementos de Gob.pe y de los servicios digitales trabajados con la misma metodología: colores, tipografía, cabecera, botones, tarjetas y otros componentes. "Si el servicio digital fue desarrollado según los lineamientos y las guías, debe utilizar la cabecera de Gob.pe" | (cualitativo) | GUIAS-GOBPE | Páginas "Guía de estilos" y "Cabecera", sección "¿Cuándo usar este componente?" |
+| C-45 | Componentes reutilizables para entidades públicas, entre ellos ID gob.pe, la Plataforma de Interoperabilidad del Estado, el módulo de notificaciones, los formularios web y los pagos digitales. ID gob.pe verifica en línea la identidad de las personas, autentica a los peruanos a través de RENIEC y prevé tres niveles de confianza que la entidad elige según el riesgo | (cualitativo) | GUIAS-GOBPE | Páginas "Componentes reutilizables" e "ID gob.pe", primeros párrafos |
+| C-46 | Empleos Perú es el portal del MTPE para buscar trabajo: pide DNI y correo, se crea una cuenta, se completa el perfil, se busca por tipo de empleo y lugar, y se postula | (cualitativo) | EMPLEOS-PERU | Secciones "Requisitos" y "Hazlo de forma digital" |
+| C-47 | Datos abiertos del MTPE: cada fila del conjunto de vacantes es un aviso publicado en la bolsa de trabajo, con lugar, sector, experiencia pedida y ocupación (campo ESCO, "clasificador ocupacional de la vacante"); el conjunto de competencias trae las competencias que pide cada aviso (0 o más). Licencia Open Data Commons Attribution | (cualitativo) | DATOS-MTPE | Fichas de los dos conjuntos y diccionario de datos de vacantes (campo ESCO) |
+| C-48 | Avisos del archivo de vacantes / creados entre 2022 y octubre de 2024 / avisos con costura, confección o textil en el nombre / de ellos, en Lima / en Puno / avisos del archivo de competencias que no están en el de vacantes (**cálculo propio**) | 53 233 / todos menos 7 de 2021 (último: 17-10-2024) / 280 / 245 / 0 / 14 926 | DATOS-MTPE (**cálculo propio**) | Archivos descargados el 23-10-2026 (SHA-256 que empieza por 327c8d0817af601b y 969b414093f72fea). Búsqueda de "costur", "confecci", "textil", "remallad" y "recubrid" en NOMBREAVISO: es un indicio, porque un aviso puede describir la costura con otras palabras |
 
 ---
 
@@ -865,3 +893,4 @@ Este registro únicamente documenta la revisión solicitada. No modifica las dec
 | 0.16 | 22-10-2026 | Santiago confirma que el trabajador también confirme, al terminar, que lo recibió la persona que publicó el pedido; con eso D-034 queda vigente completa. Se actualizan las secciones 1, 6.2 y 6.4 | Santiago Calderón (con Claude) |
 | 0.17 | 22-10-2026 | Hoja de una página (versión 6), a pedido de Santiago: nueva sección "Qué es, en concreto", antes de las dos partes. Explica que la solución es una integración al portal de empleo de gob.pe conectada a un servidor con QVAC, y que para el usuario funciona como una app en el navegador del celular (sección 10) | Santiago Calderón (con Claude) |
 | 0.18 | 22-10-2026 | Roles para el equipo, a pedido de Santiago: cinco, uno por persona, con qué hace cada uno y qué entrega y cuándo; Alianzas y demanda se une a Investigación. Siguen siendo una propuesta que se ajusta con el equipo (sección 14) | Santiago Calderón (con Claude) |
+| 0.19 | 23-10-2026 | Integración con gob.pe en tres niveles, aprobada por Santiago (D-035): que se vea como gob.pe, que use las piezas del Estado (ID gob.pe, notificaciones) y que use datos del Ministerio (Empleos Perú y los datos abiertos de su bolsa de trabajo). Con D-035, Santiago confirma la conexión con Empleos Perú que estaba pendiente en D-023, y la versión real de D-034 suma ID gob.pe. Nueva sección 10.1, fuentes C-44 a C-48, R8 sube, cambian las preguntas 7 y 11 y se agrega la 16. Se actualizan las secciones 1, 5.1, 6.4, 8.3, 8.4, 10, 11, 12.2, 13, 15, 16 y 17 | Santiago Calderón (con Claude) |
