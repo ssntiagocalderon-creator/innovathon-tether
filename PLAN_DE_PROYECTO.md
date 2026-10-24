@@ -2,10 +2,10 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.21 |
+| Versión | 0.22 |
 | Última actualización | 24-10-2026 |
 | Responsable del documento | Santiago Calderón |
-| Estado del proyecto | **Fase 1: equipo formado.** Open Day hecho el 23-10; workshops el 24-10 |
+| Estado del proyecto | **Fase 2: workshops (24-10).** Alcance reenfocado en las transiciones entre ocupaciones (v0.22) |
 | Repositorio | `ssntiagocalderon-creator/innovathon-tether` (privado) |
 
 ## Cómo leer y auditar este documento
@@ -35,11 +35,11 @@ Reglas para mantenerlo:
 **Parte II. La solución**
 
 4. [La solución en una página](#4-la-solución-en-una-página)
-5. [Parte 1: Mi pasaporte](#5-parte-1-mi-pasaporte)
-6. [Parte 2: Red de oportunidades](#6-parte-2-red-de-oportunidades)
+5. [Parte 1: Mi pasaporte y mapa de transiciones](#5-parte-1-mi-pasaporte-y-mapa-de-transiciones)
+6. [Parte 2: Red de empleos formales](#6-parte-2-red-de-empleos-formales)
 7. [Cómo se conectan las dos partes](#7-cómo-se-conectan-las-dos-partes)
 8. [Qué la hace distinta, sus límites y su encaje con el reto](#8-qué-la-hace-distinta-sus-límites-y-su-encaje-con-el-reto)
-9. [Ideas complementarias (para evaluar con el equipo)](#9-ideas-complementarias-para-evaluar-con-el-equipo)
+9. [Visión a futuro e ideas complementarias](#9-visión-a-futuro-e-ideas-complementarias)
 
 **Parte III. Cómo lo haremos**
 
@@ -66,12 +66,12 @@ Reglas para mantenerlo:
 
 **El problema.** 7 de cada 10 trabajadores peruanos tienen empleo informal [C-01]. Aprendieron su oficio en la práctica, sin certificados, y no saben nombrar lo que saben hacer ni demostrarlo a un empleador. El Estado ya certifica competencias, evaluando a la persona principalmente en su propio puesto [C-11b], pero llega a muy poca gente: 59 415 certificados entre 2010 y abril de 2023 [C-11] y más de 4500 en los seis meses previos a mayo de 2026 [C-31], frente a unos 12,3 millones de trabajadores informales [C-10].
 
-**La propuesta (provisional): "Pasaporte de Oficio".** Es una app para el portal de empleo de gob.pe, con IA que corre en infraestructura propia (QVAC de Tether), formada por **dos partes conectadas**:
+**La propuesta: "Pasaporte de Oficio".** Es una app para el portal de empleo de gob.pe, con IA que corre en infraestructura propia (QVAC de Tether). Muestra a cada persona **a qué otros trabajos puede pasar con lo que ya sabe hacer**: qué competencias tiene, cuáles le faltan y qué hacer para conseguirlas, como pidió el MTPE en el Open Day [C-49]. Tiene **dos partes conectadas**:
 
-1. **Mi pasaporte, para el trabajador.** Cuenta lo que sabe hacer, por voz o por escrito; la IA le propone competencias oficiales y él las confirma o corrige. Arma un pasaporte con niveles de respaldo y recibe un primer paso verificable hacia la certificación oficial.
-2. **Red de oportunidades, para quien necesita un servicio o personal.** Personas, empresas e instituciones publican lo que necesitan; la app avisa a los trabajadores que califican; los interesados postulan, y quien publica elige a una o varias personas mirando sus pasaportes y opiniones. Al terminar, el trabajo se califica, y esa calificación vuelve al pasaporte como referencia: con cada trabajo, el trabajador acumula reputación (trabajos hechos, calificaciones y comentarios), como los repartidores en las apps.
+1. **Mi pasaporte y mapa de transiciones, para el trabajador.** Elige su ocupación, escribe en pocas palabras qué sabe hacer, confirma sus competencias y ve las ocupaciones a las que puede pasar, con el sustento de cada conexión y un primer paso para conseguir lo que le falta.
+2. **Red de empleos formales, para empresas e instituciones.** Publican empleos en planilla; la IA traduce lo que piden a competencias oficiales, la app avisa a quienes las tienen y la empresa elige mirando su pasaporte.
 
-**La idea central:** *el trabajo que haces hoy se convierte en la prueba que te faltaba.* Cada trabajo conseguido en la Red suma una referencia; las referencias respaldan la certificación, y la certificación abre mejores oportunidades. En el camino, la app ayuda a formalizarse por dos lados: competencias certificadas por el MTPE y trabajo registrado, con RUC si trabaja por su cuenta o en planilla si lo contratan [C-34] [C-35] [C-36] (D-032). Así responde a lo que piden las bases: avanzar *"sin empezar de cero ni dejar de generar ingresos mientras lo logra"*.
+**La idea central (propuesta):** *lo que ya sabes hacer es tu pasaporte a otros trabajos.* Cada persona ve opciones que hoy no ve, sabe qué le falta y cómo conseguirlo, y llega a un empleo formal sin empezar de cero, como pide el reto. También le ayuda a reinventarse si su trabajo está cambiando, por ejemplo por la automatización (D-044). Para empezar, cinco ocupaciones que propuso el MTPE: personal de limpieza, auxiliares administrativos, operador de almacén, cajeros y vendedores de tienda (D-040). Y todo tiene que ser muy fácil de usar, también para quien usa poco la tecnología (D-043).
 
 En el concurso es un prototipo, no un servicio oficial.
 
@@ -85,8 +85,9 @@ En el concurso es un prototipo, no un servicio oficial.
 - Segunda auditoría de Codex, sobre el plan v0.7 (sección 19.4).
 - Pitch de 1 minuto y hoja de una página para el Open Day (v0.10).
 - Open Day (23-10): el equipo aceptó la idea (D-036) y el MTPE presentó lo que espera del reto (sección 16).
+- Reenfoque en las transiciones entre ocupaciones, con la Red solo para empleos formales (v0.22, D-037 a D-042).
 
-**Lo que falta decidir.** Lo más importante es D-037: si el prototipo se centra en las transiciones entre ocupaciones, que es lo que el MTPE fijó como mínimo en el Open Day (sección 16). Además siguen **por confirmar** en el registro de decisiones (sección 17) D-024, D-027 y D-028, y la calificación de ida y vuelta en D-026.
+**Lo que falta decidir.** No quedan decisiones marcadas **por confirmar** (sección 17). Con el equipo falta repartir los roles (sección 14) y cerrar el alcance de las siete pantallas (sección 13).
 
 ---
 
@@ -176,7 +177,7 @@ Requisitos que piden las bases:
 
 ### 3.5 Insight central
 
-El trabajador informal **sí tiene** lo que piden las empresas (experiencia, responsabilidad, oficio). Lo que le falta es **traducirlo** al lenguaje oficial y **probarlo**. El Estado ya tiene la forma de validarlo, la certificación, pero casi nadie llega a ella.
+El trabajador informal **sí tiene** lo que piden las empresas (experiencia, responsabilidad, oficio). Lo que le falta es **traducirlo** al lenguaje oficial y **probarlo**. El Estado ya tiene la forma de validarlo, la certificación, pero casi nadie llega a ella. En el Open Day, el MTPE sumó otra cara del problema: mucha gente no sabe a qué otras ocupaciones podría pasar con lo que ya sabe [C-49].
 
 ---
 
@@ -184,62 +185,81 @@ El trabajador informal **sí tiene** lo que piden las empresas (experiencia, res
 
 ## 4. La solución en una página
 
-### 4.1 Las dos partes
+### 4.1 La idea
 
-| | Parte 1: Mi pasaporte | Parte 2: Red de oportunidades |
+**Pasaporte de Oficio** muestra a cada persona a qué otros trabajos puede pasar con lo que ya sabe hacer, qué competencias tiene, cuáles le faltan y qué hacer para conseguirlas, y la conecta con empleos formales (D-037, D-038). Es un pasaporte para cruzar de un oficio a otro.
+
+Responde a lo que el MTPE fijó como centro del reto en el Open Day: identificar y visualizar transiciones entre ocupaciones, a partir de las competencias que la persona tiene y de las que le faltan [C-49].
+
+### 4.2 Fácil para cualquiera (D-043)
+
+La app tiene que ser sumamente fácil e intuitiva para todo tipo de público, en especial para quienes no están muy conectados con la tecnología. Es una regla de Santiago, y coincide con lo que pidió el MTPE, una herramienta útil, práctica y amigable [C-49], y con la rúbrica, que pregunta qué tan fácil es usar el prototipo (sección 2).
+
+Cómo se aplica (propuesta de Claude, se ajusta con el equipo):
+- **Una sola cosa por pantalla,** con un botón principal grande.
+- **Palabras de todos los días:** "lo que sabes hacer" en lugar de "competencias laborales". Los nombres y códigos oficiales aparecen en letra pequeña, como sustento.
+- **Ejemplos que se pueden tocar** en lugar de escribir, y voz para quien prefiere hablar (D-013).
+- **Pocas pantallas:** siete en total. Se puede explorar el mapa sin crear una cuenta; la cuenta se pide recién para postular.
+- **Pensada para celulares sencillos** y conexiones lentas (sección 3.4).
+- **Se prueba con personas reales** que usan poco la tecnología antes del Demo Day (sección 13, R29).
+
+### 4.3 Las dos partes
+
+| | Parte 1: Mi pasaporte y mapa de transiciones | Parte 2: Red de empleos formales |
 |---|---|---|
-| **Para quién** | El trabajador | Quien necesita un servicio o personal: personas, empresas e instituciones |
-| **Qué resuelve** | Nombrar, respaldar y certificar lo que sabe hacer | Conseguir trabajo hoy, mientras avanza |
-| **Qué hace la IA** | Traduce el relato a competencias oficiales; la persona confirma | Traduce el pedido a competencias oficiales; quien publica confirma |
-| **Resultado** | Un pasaporte con niveles de respaldo | Trabajos hechos y calificados, que vuelven al pasaporte como referencias |
+| **Para quién** | El trabajador | Empresas e instituciones que contratan en planilla |
+| **Qué resuelve** | Ver a qué otros trabajos puede pasar y cómo llegar | Encontrar personal por sus competencias |
+| **Qué hace la IA** | Traduce lo que la persona escribe a competencias oficiales, encuentra ocupaciones relacionadas y explica cada conexión; la persona confirma | Traduce lo que escribe la empresa a competencias oficiales; la empresa confirma |
+| **Resultado** | Un mapa de transiciones y un pasaporte con sus competencias | Postulantes con su pasaporte, y empleos formales para cada transición |
 
-### 4.2 El círculo virtuoso
+### 4.4 El camino de una persona
 
 ```
-Mi pasaporte ──► acceso a la Red ──► trabajos ──► calificaciones
-     ▲                                                  │
-     │                                                  ▼
-mejores oportunidades ◄── certificación ◄── referencias en el pasaporte
+tu ocupación ──► lo que sabes hacer ──► tu mapa de transiciones
+                                              │
+                                              ▼
+empleo formal ◄── lo que te falta y cómo conseguirlo (curso o certificación)
 ```
 
-Cada vuelta deja algo que hoy el trabajador informal no tiene: un historial de trabajos reales, con referencias, que lo acerca a la certificación y a mejores empleos.
+Cada transición muestra lo que la persona ya tiene, lo que le falta y un primer paso verificable para conseguirlo. La Red le muestra empleos formales de su ocupación y de las ocupaciones de su mapa.
 
-### 4.3 Formalidad por dos lados
+### 4.5 Formalidad por dos lados
 
-Según el INEI, un trabajador independiente es informal cuando su negocio no está registrado en SUNAT, aunque esté certificado [C-34] [C-35]. Certificarse y formalizarse son cosas distintas, y la app acompaña las dos:
+Certificarse y tener un empleo formal son cosas distintas [C-34] [C-35], y la app acompaña las dos:
 
 | Formalidad | Qué demuestra | Quién la da | Qué hace la app |
 |---|---|---|---|
-| **De competencias** | Que sabe hacer el trabajo | El MTPE, con más de 400 centros autorizados [C-33] | Lo prepara y lo lleva a certificarse (Parte 1, paso 6) |
-| **Del trabajo** | Que su trabajo está registrado | SUNAT, con RUC y recibo por honorarios, si es independiente [C-36]; la planilla con seguridad social, si es empleado [C-34] | Lo guía para sacar su RUC y emitir su recibo cuando trabaja por su cuenta. Es obligatorio para servicios a empresas e instituciones y no se pide en un empleo en planilla (D-032) |
+| **De competencias** | Que sabe hacer el trabajo | El MTPE, con más de 400 centros autorizados [C-33] | Le dice qué competencias puede certificar y dónde (sección 5.4) |
+| **Del empleo** | Que su trabajo está registrado | La planilla, con seguridad social [C-34] | Lo conecta con empleos en planilla, que no piden RUC [C-37] (D-038) |
 
-### 4.4 Qué gana cada actor
+El trabajo independiente con RUC y recibo por honorarios (D-022, D-032) queda para una versión posterior (sección 9).
 
-- **El trabajador:** ingresos mientras avanza, un historial que hoy no tiene y un camino claro hacia la certificación y la formalidad.
-- **Quien publica** (persona, empresa o institución): encuentra a alguien confiable, con competencias y referencias que puede revisar antes de elegir.
-- **El Ministerio de Trabajo:** más personas llegan a su certificación y a empleos formales. A futuro, de forma agregada y anónima, podría ver qué oficios se piden y cuáles no tienen estándar. Esto no se construye en el concurso.
-- **Tether:** su IA (QVAC) resuelve un problema público en los dos lados de la app, cuidando los datos de las personas.
+### 4.6 Qué gana cada actor
+
+- **El trabajador:** ve opciones que hoy no ve, sabe qué le falta y cómo conseguirlo, y llega a empleos formales sin empezar de cero.
+- **Las empresas e instituciones:** encuentran personal por sus competencias, no solo por títulos o experiencia formal.
+- **El Ministerio de Trabajo:** más personas llegan a su capacitación, a su certificación y a empleos formales. A futuro, de forma agregada y anónima, podría ver qué transiciones se buscan y qué oficios no tienen estándar. Esto no se construye en el concurso.
+- **Tether:** su IA (QVAC) resuelve un problema público cuidando los datos de las personas.
 
 ---
 
-## 5. Parte 1: Mi pasaporte
+## 5. Parte 1: Mi pasaporte y mapa de transiciones
 
 ### 5.1 Flujo
 
-1. **Cuéntame tu chamba.** El trabajador cuenta con sus palabras lo que hace ("arreglo celulares, cambio pantallas…"), **por voz o por escrito**, con las mismas funciones en ambos casos (D-013). Luego revisa lo que la app entendió y puede corregirlo antes de seguir.
-2. **Esto es lo que sabes hacer.** La IA separa el relato en actividades y **propone** los estándares oficiales del MTPE que podrían corresponder, como preguntas simples: "¿Cortas piezas de tela siguiendo un molde?". La persona responde *Sí, lo hago*, *A veces o con ayuda*, *No* o *No estoy seguro*, y nada viene marcado de antemano (D-004). Cada propuesta muestra la frase del relato de la que salió. Si la persona corrige o borra esa frase, desaparece todo lo que dependía de ella: **corrección en cascada** (D-012).
-3. **Si no encajas, no te forzamos.** Cuando una actividad no calza con ningún estándar, la app lo dice: "No encontramos un estándar para esta actividad en el catálogo del MTPE (versión 04-09-2026)". La actividad se conserva en el pasaporte como declarada. Las ocupaciones parecidas que sí tienen estándar se muestran solo como exploración, explicando qué comparten y qué no (D-011).
-4. **Demuéstralo (opcional).** La persona puede agregar fotos de su trabajo o pedir a un cliente o jefe que lo confirme. Puede avanzar sin hacerlo, y una foto no convierte nada en "certificado" (D-014).
-5. **Opciones cercanas.** Para cada ocupación cercana se muestran por separado tres cosas (D-015):
-   - lo que ya haces: actividades compartidas;
-   - lo que falta o todavía no se ha evaluado;
-   - la demanda en tu región, con fuente, año y territorio: la proyección del MTPE y las vacantes que se publicaron en su bolsa de trabajo, con su fecha (sección 10.1). Ni una proyección ni una vacante pasada son una vacante abierta.
+Son las pantallas 1 a 4 del prototipo; las pantallas 5 a 7 son de la Parte 2 (sección 6.2).
 
-   No hay porcentajes de compatibilidad ni mensajes de "perfil completo".
-6. **Tu primer paso.** La app pregunta en lenguaje simple por horario, presupuesto y si la persona puede desplazarse, con las opciones "no sé" y "prefiero no decir". Solo recomienda opciones verificables que encajen (D-016): un curso de CAPACITA-T, un centro de certificación autorizado u otra fuente oficial. Según el MTPE, la evaluación para certificarse se hace principalmente en el propio puesto [C-11b]; las condiciones de cada centro (costo, lugar, horario) se verifican caso por caso. Si no hay ninguna opción compatible, se dice y se ofrece ajustar las condiciones.
-7. **Tu pasaporte.** Resume lo que la persona sabe hacer, con un **nivel de respaldo** para cada afirmación (sección 5.2). Es privado por defecto. Antes de compartir se muestra exactamente lo que verá el empleador ("recibo de lo compartido"), y compartir es voluntario (D-014). *Pendiente de diseño con el MTPE: cómo se valida un pasaporte compartido.*
+1. **¿A qué te dedicas?** La persona elige su ocupación de una lista con nombres simples; para empezar, las cinco del MTPE (sección 5.5, D-039). Si su oficio no está en la lista, la app lo dice y le muestra los perfiles más cercanos solo como exploración (D-011).
+2. **¿Qué sabes hacer?** La persona escribe algo breve, guiada por ejemplos de su ocupación. Para un cajero, por ejemplo: "manejar la caja registradora", "hacer boletas a mano" o "llevar las cuentas en un Excel" (D-039). Puede tocar los ejemplos que le calzan, escribir con sus palabras o dictarlo por voz (D-013, D-043). La IA traduce lo que escribió a competencias oficiales, de su ocupación y de otras, y la persona las confirma con preguntas simples: *Sí, lo hago*, *A veces o con ayuda*, *No* o *No estoy seguro*, sin nada marcado de antemano (D-004). Cada propuesta muestra la frase de la que salió, y si la persona la corrige, la propuesta se retira (D-012). Es declarativo: la app no valida lo que la persona dice, como espera el MTPE (sección 16).
+3. **Tu mapa de transiciones.** La app muestra las ocupaciones relacionadas y, para cada una, cuántas competencias comparte la persona y cuántas le faltan. No hay porcentajes ni promesas de contratación (D-015). Cada conexión muestra su sustento (sección 5.3).
+4. **Detalle de una transición.** Separa tres cosas:
+   - lo que ya tiene: las competencias compartidas, con el texto y el código del perfil oficial;
+   - lo que le falta;
+   - qué hacer para conseguirlo: cursos o centros de certificación que encajen con su horario, presupuesto y zona (sección 5.4).
 
-**Para entrar a la Red de oportunidades** (Parte 2) basta con registrar su DNI, el primer nivel de identidad (sección 6.4), y tener al menos una competencia confirmada; la selfie y las referencias previas son opcionales (D-029, D-030, D-034). Para prestar un servicio a una empresa o institución necesita, además, RUC; para postular a un empleo en planilla, no (sección 7).
+   También muestra la demanda en su región, con fuente y fecha (sección 10.1), y un botón para ver empleos de esa ocupación (Parte 2).
+
+**Su pasaporte** reúne las competencias que confirmó, con el nivel de respaldo de cada una (sección 5.2), y las transiciones que le interesan. Es privado por defecto: antes de compartirlo se muestra exactamente lo que verá la empresa, y la empresa solo lo ve cuando la persona postula (D-014).
 
 ### 5.2 Niveles de respaldo del pasaporte
 
@@ -250,142 +270,89 @@ Según el INEI, un trabajador independiente es informal cuando su negocio no est
 | **Con referencia** | Un cliente o jefe lo confirmó; se indica quién y cómo | Confirmación de la dueña de un taller |
 | **Certificado oficialmente** | Lo certificó un centro autorizado por el MTPE y se puede verificar en la fuente oficial | Certificado de competencia laboral en costura |
 
-No es una escala automática: subir una foto o recibir una referencia no convierte una habilidad en "certificada". Ninguna afirmación dice "certificado por IA".
+No es una escala automática: subir una foto o recibir una referencia no convierte una habilidad en "certificada". Ninguna afirmación dice "certificado por IA". En el prototipo se usan "declarado" y "certificado oficialmente"; los otros dos niveles quedan para después, por ejemplo para las referencias de empleadores (sección 9).
+
+### 5.3 Cómo se calcula y se valida una conexión (D-042)
+
+- **Base de conocimiento.** Se arma estructurando los perfiles ocupacionales oficiales de las cinco ocupaciones y de las relacionadas, como permite el MTPE [C-49]. Hoy tenemos una línea por estándar en la matriz; falta conseguir los perfiles detallados, con sus unidades de competencia y criterios (sección 11, R26).
+- **Cómo se encuentra una conexión.** Dos ocupaciones se relacionan por las competencias que comparten y las que no [C-49]. La búsqueda por significado de QVAC compara las competencias de los perfiles, unas reglas visibles cuentan las compartidas y las faltantes, y la IA explica la conexión en lenguaje simple, sin decidir sola. Cuando el MTPE no tiene un estándar para la ocupación de destino, como pasa con contabilidad, se usan las competencias que piden los avisos reales de la bolsa de trabajo (D-044) [C-53].
+- **El sustento que ve la persona.** Cada competencia compartida o faltante muestra el texto y el código del perfil oficial.
+- **Cómo se valida.** Con un set de transiciones conocidas, revisadas a mano y, si se puede, por el MTPE (sección 16, pregunta 18), medimos si la app las encuentra y si propone conexiones absurdas. Cuando se procesen los avisos de la bolsa de trabajo, también se revisará si los empleos de destino piden las competencias que la app señala (sección 10.1). Los resultados se registran como en la prueba técnica (sección 12).
+
+**Ejemplos del catálogo, por validar** [C-52]:
+- *Limpieza → housekeeping en hoteles.* Los dos perfiles incluyen la limpieza de las áreas asignadas. Housekeeping agrega acondicionar habitaciones e interactuar con el huésped.
+- *Cajero de tienda → cajero en una entidad financiera.* Los dos incluyen ejecutar y controlar operaciones de caja. La entidad financiera agrega las operaciones de bóveda.
+
+### 5.4 Qué te falta y cómo conseguirlo (D-041)
+
+Fue idea de un compañero del equipo: en cada transición, la app dice qué hacer para conseguir las competencias que faltan. Solo recomienda opciones verificables que encajen con el horario, el presupuesto y la zona que declare la persona, que siempre puede responder "no sé" o "prefiero no decir" (D-016):
+
+- **Capacitación:** cursos de CAPACITA-T u otra fuente oficial. Un certificado de curso no es una certificación de competencias.
+- **Certificación:** si ya tiene las competencias de su ocupación, la app le dice cómo certificarlas. Hoy se pide ser mayor de edad y tener más de 6 meses de experiencia en el estándar, acreditada con contratos, constancias o una declaración jurada [C-38]. La evaluación se hace principalmente en el propio puesto [C-11b].
+
+Si no hay ninguna opción compatible, la app lo dice y ofrece ajustar las condiciones.
+
+**Para reinventarse** (D-044, idea de Santiago). Si un trabajo está cambiando, por ejemplo porque las cajas se automatizan, la app muestra a qué ocupaciones relacionadas puede pasar la persona y qué competencias extra necesita, según lo que piden los avisos reales de la bolsa de trabajo. Por ejemplo, un cajero ya emite facturas, lleva la caja y registra transacciones; para trabajar como auxiliar contable, los avisos piden además archivar y organizar documentos, usar sistemas administrativos y preparar estados financieros [C-53]. Primero se muestran las transiciones cercanas, y las que exigen estudios largos, como contador, aparecen como metas a más largo plazo. El riesgo de automatización solo se menciona con una fuente confiable (R30).
+
+### 5.5 Las cinco ocupaciones para empezar (D-040)
+
+| Ocupación del MTPE | Perfil o estándar vigente en la matriz [C-51] | Transiciones candidatas en el catálogo, por validar [C-52] |
+|---|---|---|
+| Personal de limpieza | Servicios de Limpieza (M2981001) | Operaciones de Housekeeping (I2555002); Trabajador/a del Hogar Remunerado (S3497002) |
+| Auxiliar administrativo | No tiene perfil propio; el MTPE mencionó un mapa funcional | Compras-Adquisiciones (H2452004), como perfil cercano (R27) |
+| Operador de almacén | Operaciones de Almacén (H2452001) | Compras-Adquisiciones (H2452004) |
+| Cajero | Caja en Establecimientos Comerciales (G2347002) | Operaciones de Caja en Entidades Financieras (K2764001); Ventas (G2347007); auxiliar contable, que no tiene estándar en la matriz pero sí avisos reales [C-53] |
+| Vendedor de tienda | Estándares Ventas (G2347007) y Post Ventas (G2347008) | Caja en Establecimientos Comerciales (G2347002) |
 
 ---
 
-## 6. Parte 2: Red de oportunidades
+## 6. Parte 2: Red de empleos formales
 
-> Las reglas de esta parte son nuevas (v0.5). Varias están **por confirmar** (sección 17). La auditoría del 20-10 no las evaluó (sección 19.3); la del plan v0.7 sí, y sus hallazgos se siguen en la sección 19.4.
+### 6.1 Quién publica y qué se publica (D-038)
 
-### 6.1 Quién publica y qué se publica
+Publican empresas e instituciones que contratan **en planilla, con seguridad social** [C-34], y no se pide RUC [C-37]. No hay servicios entre personas: esa parte queda para una versión posterior (sección 9). Ejemplos con las cinco ocupaciones: un hotel que busca personal de housekeeping, un supermercado que busca cajeros o una empresa de logística que busca operadores de almacén.
 
-**Quién publica (D-024, por confirmar).** Personas que necesitan un servicio en su casa (albañilería, carpintería, reparar un celular) y, sobre todo, empresas e instituciones que buscan personal, como una empresa de confecciones que necesita costureras (D-031). Para arrancar se prioriza la demanda institucional, porque publica pedidos más grandes y recurrentes, está más cerca del empleo formal y suele necesitar comprobante.
-
-**Qué se publica (D-023).**
-
-| Tipo | Ejemplo | Relación entre las partes | Cómo se formaliza |
-|---|---|---|---|
-| **Servicio puntual** (tipo freelance) | "Necesito un carpintero para arreglar la puerta de mi casa" | El trabajador presta el servicio por su cuenta | RUC y recibo por honorarios electrónico [C-36]: obligatorio si el servicio es para una empresa o institución, recomendado si es para una persona (D-032) |
-| **Empleo** | "Empresa de confecciones busca costureras con experiencia" | La empresa contrata al trabajador | En planilla, con seguridad social [C-34]; no se pide RUC [C-37]; se conecta con Empleos Perú |
+En el concurso, los empleos son simulados y se rotulan así. La demanda real sale de los avisos de la bolsa de trabajo del MTPE, y cada transición tiene un botón para ver ofertas en Empleos Perú y, si es posible, en otras plataformas (D-035).
 
 ### 6.2 Flujo
 
-1. **Publicar.** Quien necesita algo lo describe con sus palabras, por voz o por escrito; por ejemplo, una empresa de confecciones escribe: "Buscamos costureras con experiencia en máquina recta". Con el mismo traductor de la Parte 1, la IA propone las competencias oficiales que se requieren (en este caso, costura de prendas de vestir), y quien publica las confirma o corrige (D-028). También indica la zona, las fechas, el tipo (servicio o empleo), el pago ofrecido o "a convenir", si exige certificación y, si quiere, un nivel mínimo de identidad (D-034).
-2. **Avisar.** La app avisa a los trabajadores que califican, según reglas visibles (sección 6.3). Ninguna IA elige ni ordena a las personas (D-025).
-3. **Postular.** Cada trabajador decide si postula. Recién entonces quien publica puede ver su pasaporte, con lo que el trabajador eligió mostrar (D-014), además de su foto, su nombre completo, las zonas donde busca trabajo y su nivel de identidad. Todavía no ve su DNI (D-033).
-4. **Elegir.** Quien publica compara a los postulantes: sus competencias con el nivel de respaldo de cada una, su reputación en la Red (trabajos hechos, calificación y comentarios) y la zona. Puede filtrar "solo certificados" y elige a una o varias personas (sección 7.1).
-5. **Confirmar, trabajar y pagar.** El trabajador confirma que va; antes de hacerlo, la app le avisa que quien lo contrató verá su número de DNI. Recién entonces quien contrata recibe sus datos de contacto y su DNI, que puede ver hasta que termina el trabajo (D-033). Al llegar, le pide su DNI físico y revisa que el nombre, la foto y el número coincidan con el perfil. Las partes se coordinan. En la primera versión, el pago se hace fuera de la app (D-027): si es un servicio, el trabajador emite su recibo por honorarios cuando tiene RUC, que es obligatorio con empresas e instituciones (D-032); si es un empleo, la empresa lo pone en planilla.
-6. **Calificar.** Al terminar, quien publicó califica el trabajo: cumplimiento, calidad, puntualidad y trato, y confirma si quien llegó era la persona del perfil. El trabajador, por su lado, confirma si lo recibió la persona que publicó el pedido (D-034). Se propone que el trabajador también califique a quien lo contrató: pago a tiempo y trato (D-026).
-7. **Volver al pasaporte.** La calificación entra al pasaporte del trabajador como **referencia de un trabajo real hecho en la Red**, con su fecha. Cuando suma referencias, la app le sugiere certificarse (Parte 1, paso 6).
+Sigue la numeración de las pantallas de la sección 5.1:
 
-### 6.3 A quién le llega un aviso
+5. **Empleos para ti.** El trabajador ve empleos de su ocupación y de las ocupaciones de su mapa, con cuántas de las competencias pedidas tiene ("tienes 3 de las 4") y cuáles le faltan, enlazadas a cómo conseguirlas (sección 5.4). Puede activar avisos por ocupación y zona, y postular.
+6. **Publicar un empleo.** La empresa describe el puesto con sus palabras. Con el mismo traductor de la Parte 1, la IA propone las competencias oficiales que se requieren, y la empresa las confirma o corrige (D-028). También indica la zona, las condiciones y si exige certificación.
+7. **Ver postulantes y elegir.** La empresa ve a quienes postularon, con su pasaporte, en orden de llegada. Ninguna IA elige ni ordena a las personas (D-025). Al elegir a alguien, recibe sus datos de contacto; el DNI se lo pide directamente al contratarlo, como en cualquier empleo (D-033).
 
-Un trabajador recibe el aviso de un pedido cuando se cumplen todas estas condiciones:
+**A quién le llega un aviso.** A quien activó los avisos para esa ocupación y zona y tiene confirmadas competencias que pide el empleo. Ve cuántas tiene y cuántas le faltan, y decide si postula. Las reglas exactas, como cuántas competencias hacen falta para recibir el aviso, se fijan con el equipo. Los avisos no exponen a nadie: la empresa solo ve a quienes postulan.
 
-- tiene **confirmadas** en su pasaporte las competencias que pide el pedido. Si el pedido no corresponde a ningún estándar oficial (por ejemplo, reparar celulares), se avisa a quienes **declararon esa actividad** fuera del catálogo, y así se indica (D-011);
-- registró su **DNI** para entrar a la Red y tiene el nivel de identidad que pide el pedido, si pide uno (sección 6.4, D-034);
-- busca trabajo en la **zona** del pedido; puede elegir varias (D-033);
-- tiene **RUC**, si el pedido es un servicio para una empresa o institución; para un empleo en planilla no se pide (D-032);
-- **activó los avisos** para ese tipo de trabajo.
+### 6.3 Confianza y datos
 
-Los avisos no exponen a nadie: quien publica solo ve a quienes deciden postular.
-
-### 6.4 Confianza y seguridad
-
-**Identidad por niveles (D-034).** Funciona como los niveles de respaldo del pasaporte: nadie queda fuera y cada nivel suma confianza.
-
-| Nivel | Cómo se logra | Qué muestra el perfil |
-|---|---|---|
-| **DNI registrado** | Toma una foto de su DNI y la IA lee su nombre y su número; el nombre del perfil sale del DNI | "DNI registrado" |
-| **Rostro verificado** | Una IA compara una selfie con la foto del DNI. Si no coincide, por ejemplo porque la foto tiene muchos años [C-42], se queda en el nivel anterior, sin bloqueo | "Rostro verificado" |
-| **Confirmado en persona** | Al calificar, cada cliente confirma que quien llegó era la persona del perfil. Si dice que no, se genera un reporte y lo revisa una persona | "Confirmado por N clientes" |
-
-- Para entrar a la Red basta el primer nivel. Quien publica ve el nivel y puede pedir uno mínimo; por ejemplo, "rostro verificado" para un trabajo dentro de su casa.
-- El DNI no se pide al registrarse: el pasaporte se puede armar sin él. Se pide para entrar a la Red y, del otro lado, para publicar.
-- Antes de la selfie, la app pide consentimiento por escrito, porque los datos biométricos son datos sensibles [C-41]. Las fotos se borran después de verificar y solo queda el resultado.
-- En el concurso, los dos primeros niveles funcionan de verdad: el LLM de QVAC que acepta imágenes lee el DNI (por probar, sección 12.2) y un modelo abierto compara los rostros en nuestro backend, porque QVAC no trae uno [C-43]. En la versión real, el Ministerio podría usar ID gob.pe, la plataforma del Estado que verifica la identidad en línea a través de RENIEC con tres niveles de confianza [C-45], o el servicio facial de RENIEC para instituciones con convenio [C-40].
-- El trabajador también confirma, al terminar, que lo recibió la persona que publicó el pedido, porque él también entra a una casa ajena. Si dice que no, se genera un reporte (D-034).
-
-**Qué ve quien publica y cuándo (D-033).**
-
-| Momento | Qué ve |
-|---|---|
-| Cuando el trabajador postula | Foto, nombre completo, zonas donde busca trabajo, nivel de identidad, competencias con su respaldo y reputación. Sin DNI |
-| Cuando lo contrata y el trabajador confirma que va | Además, sus datos de contacto y su número de DNI, solo hasta que termina el trabajo. La app avisa al trabajador antes de que confirme, y solo lo ve un cliente que también registró su DNI |
-| Al llegar | Revisa el DNI físico (nombre, foto y número) y confirma en la app que es la persona del perfil |
-| Si es un empleo | La empresa le pide el DNI directamente para la planilla |
-
-Nunca se muestran la dirección ni la fecha de nacimiento. El DNI no aparece antes porque contratar en la app es solo un clic, ya que el pago se hace fuera (D-027), y alguien podría publicar pedidos falsos para juntar datos de trabajadores (R24).
-
-**Otras reglas:**
-
-- **Se califica el trabajo, no a la persona.** No se aceptan comentarios sobre edad, género, origen o apariencia: se pueden reportar y se retiran.
+- **Declarativo.** La app no valida lo que la persona declara, como espera el MTPE (sección 16). La empresa verifica lo que necesite al contratar, como en cualquier empleo.
+- **Qué ve la empresa y cuándo** (D-033, simplificada por D-038): el pasaporte, solo de quienes postulan; los datos de contacto, al elegir; el DNI, al contratar, pedido directamente por la empresa. Nunca se muestran la dirección ni la fecha de nacimiento.
+- **Sin calificaciones en el prototipo.** La reputación al estilo de las apps de reparto (D-029, D-030) era para los servicios entre personas. Para el empleo formal se propone otra forma: las referencias de empleadores (sección 9).
 - **Botón de reporte** de abusos, desde cualquiera de los dos lados.
-- **La app conecta, no emplea.** El acuerdo es entre las partes. La responsabilidad legal de la plataforma está por evaluar (R18).
+- **La app conecta, no emplea.** En la versión real la operaría el MTPE como servicio público, junto a Empleos Perú (sección 19.4).
 
 ---
 
 ## 7. Cómo se conectan las dos partes
 
-### 7.1 Entrada a la Red y reputación (D-029 y D-030)
+### 7.1 El mapa y la Red se alimentan
 
-**La idea de Santiago (D-029):** la reputación se gana trabajando, como los repartidores en las apps. Las referencias previas son opcionales: si el trabajador las tiene, suman desde el primer día. Reemplaza los niveles de acceso de D-021.
+- El mapa le dice a la persona a qué ocupaciones puede pasar; la Red le muestra empleos formales en esas ocupaciones.
+- Cada empleo le dice qué competencias le faltan, y la Parte 1 le dice cómo conseguirlas.
+- Cuando consigue una competencia nueva o se certifica, su pasaporte lo muestra y se le abren más empleos.
 
-**Para entrar a la Red** bastan dos cosas: su DNI registrado, que es el primer nivel de identidad (sección 6.4), y al menos una competencia confirmada en su pasaporte (D-030, ajustada por D-034). Los niveles más altos de identidad suman confianza, porque muchas veces el trabajador entra a la casa de alguien, pero no son obligatorios.
+### 7.2 La historia para el pitch (propuesta)
 
-**Qué ve quien publica en el perfil de cada postulante** (sección 6.4, D-033):
-- foto, nombre completo y zonas donde busca trabajo;
-- nivel de identidad: DNI registrado, rostro verificado y cuántos clientes lo confirmaron en persona (D-034);
-- trabajos completados en la Red, en total y por oficio;
-- calificación promedio, con el número de calificaciones;
-- comentarios de clientes, con fecha y tipo de trabajo;
-- competencias con su nivel de respaldo (sección 5.2) y la insignia oficial si está certificado;
-- referencias externas, si las tiene, separadas de lo ganado en la Red;
-- la etiqueta "Nuevo en la Red" mientras no tenga trabajos.
+**Carmen, que limpia oficinas en Lima** (persona ficticia; los perfiles son reales [C-52]):
 
-Ejemplo ficticio:
+1. Elige "personal de limpieza" y confirma lo que hace. Además cuenta, por voz, que también recibe a los visitantes de la oficina.
+2. Su mapa le muestra que puede pasar a housekeeping en hoteles: ya tiene la limpieza de áreas, y le falta acondicionar habitaciones y atender a huéspedes.
+3. Abre esa transición: la app le muestra un curso y un centro de certificación cerca de su casa, y cuánta demanda hay en Lima.
+4. Un hotel publica que busca personal de housekeeping. La app le avisa y le dice qué competencias del empleo ya tiene y cuáles le faltan.
+5. Carmen hace el curso, postula, el hotel revisa su pasaporte y la contrata en planilla.
 
-```
-Rosa Mamani Quispe · Juliaca y alrededores       ✔ Rostro verificado
-Confirmada en persona por 18 clientes
-Costura de prendas · Corte de piezas
-★ 4,8 (23 calificaciones) · 31 trabajos en la Red
-🏅 Certificada en costura de prendas (MTPE)
-"Hizo los arreglos a tiempo y con muy buen acabado" — Vecina, marzo
-```
-
-**Reglas para que la reputación sea justa (D-030):**
-1. Solo califica quien contrató por la Red: no hay reseñas falsas.
-2. Se califica el trabajo, no a la persona (sección 6.4).
-3. El trabajador puede responder a un comentario.
-4. Nadie es expulsado automáticamente por una calificación baja: lo revisa una persona y el trabajador tiene oportunidad de mejorar.
-5. Los postulantes se muestran por orden de llegada, no por estrellas; quien publica puede filtrar si quiere. Así el nuevo no queda invisible.
-
-**Diferencia con las apps de reparto:** allá la app asigna el pedido, así que un repartidor nuevo igual recibe trabajo. Aquí elige quien publica: si todos eligen al de más estrellas, el nuevo nunca consigue su primer trabajo y se repite el "no tienes experiencia" que queremos resolver. Por eso existen la regla 5 y la etiqueta "Nuevo en la Red" (R20).
-
-**Certificación:** no reemplaza la reputación, le suma la insignia oficial. Cuando el trabajador acumula varios trabajos bien calificados, la app le sugiere certificarse. Los empleos quedan abiertos a todos, y quien publica puede filtrar "solo certificados".
-
-### 7.2 Formalización en el camino (D-022 y D-032)
-
-- La app explica en lenguaje simple qué es el RUC y cómo emitir un recibo por honorarios electrónico, paso a paso [C-36].
-- El RUC es **obligatorio** para prestar servicios a empresas e instituciones, que suelen pedir comprobante, y **recomendado** para servicios a personas. **No se pide** para un empleo en planilla: quien solo trabaja como dependiente no debe inscribirse en el RUC, salvo excepciones puntuales [C-37] (D-032).
-- Probablemente a muchas personas les dé temor el RUC por los impuestos y los trámites. Es una hipótesis que hay que validar con trabajadores (R16).
-
-### 7.3 La historia para el pitch (propuesta)
-
-**Rosa, costurera en Juliaca** (persona ficticia):
-
-1. Cuenta su trabajo en un minuto. La app le propone "costura de prendas de vestir" y "corte de piezas", y ella confirma.
-2. Registra su DNI, se toma una selfie que coincide con la foto del DNI y entra a la Red. La referencia de una clienta de antes aparece como referencia externa.
-3. Una vecina publica que necesita arreglos de ropa. La app avisa a las costureras de la zona; Rosa postula y la vecina la elige.
-4. Cuando Rosa llega, la vecina revisa su DNI. Al terminar, la califica, deja un comentario y confirma que era la persona del perfil. Su perfil suma su primer trabajo en la Red, y su pasaporte gana una referencia de un trabajo real.
-5. Con cada trabajo bien calificado, Rosa construye su reputación, y la app le sugiere certificarse en costura de prendas de vestir.
-6. *Seis meses después*, ya certificada, ve que una empresa de confecciones busca costureras. Postula, la empresa revisa su pasaporte y la contrata en planilla.
-
-**Jhon, técnico de celulares** (persona ficticia). Su oficio no aparece en el catálogo oficial [C-24]. Igual entra a la Red como "Nuevo en la Red", con dos referencias externas de clientes, y recibe pedidos de reparación de celulares, marcados como actividad fuera del catálogo. Con cada trabajo va construyendo su reputación.
-
-**Un vecino que necesita un carpintero o un albañil** para un arreglo en su casa publica su pedido, pide que tengan el rostro verificado y elige entre los postulantes mirando sus calificaciones de clientes reales. Cuando llega el trabajador, revisa su DNI.
+**Luis, cajero en una tienda** (persona ficticia). Si las cajas de su tienda se automatizan, su mapa le muestra a qué puede pasar: a cajero en una entidad financiera, que comparte las operaciones de caja [C-52], o a auxiliar contable. Para esto último, los avisos reales piden archivar y organizar documentos, usar sistemas administrativos y preparar estados financieros, y él ya emite facturas y registra transacciones [C-53]. La app le muestra cursos para lo que le falta (D-044).
 
 ---
 
@@ -393,69 +360,70 @@ Costura de prendas · Corte de piezas
 
 ### 8.1 Qué la hace distinta
 
-- **El pasaporte sirve para algo hoy.** La Red convierte el perfil en trabajo, y cada trabajo en una referencia (D-020, D-026).
-- **Reputación que se gana trabajando,** como en las apps de reparto, pero con un camino hacia la certificación y la formalidad (D-029).
-- **Formalidad por dos lados.** Competencias certificadas por el MTPE y trabajo registrado: con RUC si trabaja por su cuenta, en planilla si lo contratan (D-022, D-032).
-- **Identidad sin trabas.** Basta el DNI para empezar; la selfie y la confirmación de cada cliente suman confianza, y nadie queda fuera por una foto antigua (D-034).
-- **El mismo traductor para los dos lados.** El trabajador y quien publica hablan con sus palabras; la IA lo traduce a competencias oficiales y las personas confirman (D-028).
-- **Voz o texto, sin formularios largos.** Pensada para quien no escribe mucho ni conoce términos técnicos (D-013).
-- **La persona corrige a la IA.** Ve de dónde sale cada propuesta y, si la corrige, todo lo que dependía de ella se ajusta solo (D-012).
-- **Derecho a no encajar.** No obliga a nadie a ponerse la etiqueta de un oficio ajeno (D-011).
-- **Un pasaporte honesto.** Muestra el nivel de respaldo de cada afirmación, que es justamente lo que el reto valora ante el empleador (D-014).
-- **Recomendaciones explicables que terminan en una acción posible,** según el horario, el presupuesto y la región de la persona (D-015, D-016).
-- **Completa al Estado en vez de competir con él.** Lleva gente al sistema de certificación que ya existe y que funciona [C-32].
+- **Hace visibles las conexiones entre ocupaciones, con sustento.** Cada conexión muestra qué competencias se comparten y cuáles faltan, con el texto del perfil oficial (D-042).
+- **Fácil para cualquiera.** Una cosa por pantalla, palabras simples, ejemplos para tocar y voz para quien no quiere escribir (D-043).
+- **Empieza por lo que la persona ya sabe,** dicho con sus palabras en unas pocas líneas (D-013, D-039).
+- **No se queda en recomendar.** Dice qué hacer para conseguir lo que falta (D-041) y conecta con empleos formales (D-038).
+- **Ayuda a reinventarse.** Si un trabajo está cambiando, por ejemplo por la automatización de las cajas, muestra a qué ocupaciones cercanas puede pasar la persona y qué le falta, según los avisos reales (D-044).
+- **La persona corrige a la IA** y tiene derecho a no encajar en un oficio ajeno (D-011, D-012).
+- **Un pasaporte honesto,** con el nivel de respaldo de cada competencia (D-014).
+- **Basada en datos oficiales:** los perfiles del MTPE, su proyección de demanda y los avisos reales de su bolsa de trabajo (sección 10.1).
+- **Completa al Estado en vez de competir con él.** Lleva gente a la capacitación y la certificación que ya existen [C-32] y se integra a gob.pe y a Empleos Perú (D-035).
 - **Privacidad por diseño.** La IA corre en infraestructura propia con QVAC, sin nube de terceros.
-- **Potencial futuro: datos para el MTPE.** De forma agregada y anónima, podría mostrar qué oficios no tienen estándar para priorizar nuevos estándares. No se construye en el concurso.
 
 ### 8.2 Qué NO es
 
-- **No certifica.** La certificación oficial la hace el MTPE con centros autorizados. Nosotros orientamos y preparamos.
+- **No certifica.** La IA identifica competencias de forma preliminar, como dijo el MTPE [C-49]; la certificación la hacen los centros autorizados.
 - **No es un servicio oficial.** En el concurso es un prototipo y se rotula siempre así (R8).
-- **No reemplaza** Empleos Perú ni el Certificado Único Laboral. Se integra a ellos.
-- **No toma decisiones automáticas** sobre las competencias de la persona sin su confirmación.
-- **No muestra porcentajes** de empleabilidad o compatibilidad, ni mensajes de "perfil completo".
-- **No fuerza a nadie** a encajar en un oficio ajeno.
+- **No reemplaza** Empleos Perú: se conecta con él.
+- **No es una bolsa de cachuelos.** La Red solo conecta con empleos formales en planilla (D-038).
+- **No promete contratación** ni muestra porcentajes de compatibilidad (D-015).
 - **No inventa** cursos, vacantes ni demanda. Si no hay datos, lo dice.
-- **No es una agencia de empleo ni un empleador.** Conecta a las partes; el acuerdo es entre ellas.
-- **No procesa pagos** en la primera versión, tampoco con USDT (D-027).
-- **No elige ni ordena candidatos con IA.** Elige quien publica (D-025).
-- **No es una app de cachuelos informales.** Empuja hacia la certificación y la formalización; exige RUC para servicios a empresas e instituciones (D-032).
-- **No expone el DNI.** Solo lo ve quien ya contrató, y hasta que termina el trabajo (D-033).
+- **No elige ni ordena candidatos con IA.** Elige la empresa (D-025).
+- **No valida lo que la persona declara.** Es declarativo, como espera el MTPE.
 
-### 8.3 Cómo responde a las bases del reto
+### 8.3 Cómo responde al reto
 
-| Lo que piden las bases | Cómo lo cubrimos |
+| Lo que piden el MTPE y las bases | Cómo lo cubrimos |
 |---|---|
-| Identificar las competencias de quien aprendió en la práctica, sin certificados | Parte 1, pasos 1 a 3 |
-| Mostrar ocupaciones compatibles con demanda en su territorio | Parte 1, paso 5, con la proyección del MTPE y las vacantes de su bolsa de trabajo (sección 10.1) |
-| Proponer un primer paso formativo realista según tiempo, recursos e intereses | Parte 1, paso 6 |
-| Que las competencias puedan presentarse de forma creíble ante un empleador | Niveles de respaldo (sección 5.2) y referencias de trabajos reales hechos en la Red (sección 6) |
-| Acceder a un mejor empleo "sin empezar de cero ni dejar de generar ingresos mientras lo logra" | Red de oportunidades: ingresos mientras avanza y camino a empleos (sección 6) |
-| Integración al portal de empleo de gob.pe, con un backend que corre IA sobre QVAC | Integración en tres niveles (sección 10.1) y arquitectura (sección 10) |
+| Que las personas accedan a un mejor trabajo o se reinventen en ocupaciones afines (pregunta del reto) | Mapa de transiciones y transiciones para reinventarse, con lo que falta según avisos reales (secciones 5.3 y 5.4, D-044) |
+| Identificar las competencias de la persona (MTPE, paso 1; bases) | Pantallas 1 y 2 (sección 5.1) |
+| Descubrir conexiones con otras ocupaciones y visualizar las transiciones (pasos 2 y 4) | Mapa de transiciones (pantalla 3), con el sustento de cada conexión (sección 5.3) |
+| Ver qué competencias se aprovechan y cuáles hay que fortalecer (paso 3) | Detalle de cada transición (pantalla 4) |
+| Sumar demanda territorial y capacitación (paso 5); en las bases, demanda en su territorio y un primer paso formativo realista | Demanda con fuente y fecha, y qué hacer para conseguir lo que falta (sección 5.4) |
+| Prototipo mínimo: elegir una ocupación, ver las relacionadas y las competencias que las conectan | Pantallas 1 a 4, con las cinco ocupaciones (sección 5.5) |
+| Presentar las competencias de forma creíble ante un empleador (bases) | Pasaporte con niveles de respaldo y Red de empleos formales (sección 6) |
+| Integración al portal de empleo de gob.pe, con un backend que corre IA sobre QVAC (bases) | Integración en tres niveles (sección 10.1) y arquitectura (sección 10) |
 
 ### 8.4 Cómo responde a la rúbrica
 
 | Criterio | Cómo lo cubrimos |
 |---|---|
-| Comprensión del reto (25 %) | Datos oficiales verificados; formalidad entendida como dos cosas distintas, según el INEI [C-34] [C-35]; indicio de que el catálogo no cubre oficios comunes como la reparación de celulares [C-24]; insights del Open Day |
-| Prototipo (25 %) | Propuesta: la Parte 1 funcionando con QVAC (voz o texto, corrección y pasaporte) y la Parte 2 navegable con datos simulados y rotulados. Se decide con el equipo |
-| Creatividad (20 %) | Círculo virtuoso trabajo → referencia → certificación; el mismo traductor para los dos lados; formalidad por dos lados; corrección en cascada; derecho a no encajar |
-| Viabilidad (20 %) | Se apoya en lo que ya existe: certificación (más de 400 centros autorizados [C-33]), recibo por honorarios de SUNAT [C-36], Empleos Perú y los datos abiertos del MTPE [C-46] [C-47], y en la versión real los componentes del Estado, como ID gob.pe [C-45]; arranque con demanda institucional (D-024); IA local factible (sección 12) |
-| Storytelling (10 %) | La historia de Rosa de punta a punta y el caso de Jhon (sección 7.3) |
+| Comprensión del reto (25 %) | Las transiciones al centro, como pidió el MTPE [C-49]; las cinco ocupaciones; datos oficiales verificados; insights del Open Day |
+| Prototipo (25 %) | MVP navegable de siete pantallas, pensado para gente que usa poco la tecnología (D-043): las cuatro del mapa funcionando con el catálogo real y QVAC, y la Red con empleos simulados y rotulados |
+| Creatividad (20 %) | Conexiones con sustento visible; empezar por las palabras de la persona; qué hacer para conseguir lo que falta; puente directo a empleos formales |
+| Viabilidad (20 %) | Datos oficiales (perfiles, demanda y bolsa de trabajo), capacitación y certificación que ya existen [C-33], Empleos Perú y componentes del Estado [C-45] [C-46] [C-47]; IA local factible (sección 12) |
+| Storytelling (10 %) | La historia de Carmen de punta a punta (sección 7.2) |
 
 ---
 
-## 9. Ideas complementarias (para evaluar con el equipo)
+## 9. Visión a futuro e ideas complementarias
 
-Son ideas, no decisiones. Las cuatro primeras vienen de la auditoría (`docs/auditoria/06_PROPUESTAS_INNOVACION.md`); las tres últimas surgieron con la Red de oportunidades (v0.5):
+Lo que no entra al prototipo del concurso, para no abarcar demasiado (R28). Nada se borra: las decisiones siguen en el registro (sección 17), y el texto completo de la versión anterior de esta parte está en [`docs/historial/parte_II_v0.21.md`](docs/historial/parte_II_v0.21.md).
 
+**Fuera del prototipo desde D-038:** los **servicios entre personas**, por ejemplo un vecino que necesita un carpintero, con sus reglas: identidad por niveles con DNI y selfie (D-034), qué datos se ven y cuándo (D-033), reputación al estilo de las apps de reparto (D-029, D-030), formalización con RUC y recibo por honorarios (D-022, D-032) y calificaciones de ida y vuelta (D-026).
+
+**Ideas para después.** Son ideas, no decisiones:
+- **Referencias de empleadores** (propuesta de Claude): cuando alguien termina un empleo conseguido en la Red, la empresa confirma qué competencias usó. Eso le da el nivel "con referencia" en su pasaporte y le sirve como constancia para certificarse [C-38]. Adapta al empleo formal la idea de reputación de Santiago (D-029).
+- **Datos para el MTPE,** agregados y anónimos: qué transiciones se buscan más y qué oficios no tienen estándar.
+- **Empleos recurrentes.** Empresas que publican el mismo empleo cada temporada, por ejemplo un hotel en temporada alta.
+- **Pagos dentro de la app** (D-027): solo tendrían sentido si vuelven los servicios entre personas.
+
+Las cuatro ideas siguientes vienen de la auditoría (`docs/auditoria/06_PROPUESTAS_INNOVACION.md`):
 - **Modo acompañante.** Un familiar u orientador ayuda con el celular, pero la persona decide qué declarar y qué compartir. Al terminar, el acompañante pierde el acceso.
 - **Pausa segura en un celular compartido.** Un botón "terminar y ocultar mis datos" limpia la pantalla; al volver, el relato no aparece en la pantalla de inicio.
 - **Costo de oportunidad de un curso.** Muestra cuántas horas y traslados exige cada opción para que la persona compare. No calcula ingresos si ella no los da.
 - **Microevaluaciones prácticas.** Situaciones concretas del oficio para que la persona vea qué le conviene practicar. Requieren rúbricas de especialistas y nunca certifican.
-- **Pagos protegidos dentro de la app.** El dinero se libera cuando el trabajo se confirma. Suma confianza, pero también complejidad y regulación; no va en la primera versión (D-027).
-- **Equipos para pedidos grandes.** Varias costureras se juntan para un pedido grande, cada una con su pasaporte.
-- **Pedidos recurrentes.** Empresas que publican el mismo pedido cada temporada, por ejemplo una empresa de confecciones que busca personal en temporada alta.
 
 ---
 
@@ -465,30 +433,30 @@ Son ideas, no decisiones. Las cuatro primeras vienen de la auditoría (`docs/aud
 
 ```
 [Celular o navegador]
-   ├─ Trabajador: audio o texto, respuestas, fotos (opcionales)
-   └─ Quien publica: pedido con sus palabras, elección, calificación
+   ├─ Trabajador: elige su ocupación, escribe o dice brevemente qué sabe hacer, confirma, explora transiciones y postula
+   └─ Empresa: publica un empleo con sus palabras, ve postulantes y elige
         │
         ▼
 [Módulo en el portal de empleo de gob.pe]  ← prototipo: maqueta, NO sitio oficial
-   ├─ Parte 1: Mi pasaporte
-   └─ Parte 2: Red de oportunidades (pedidos, avisos, postulaciones, calificaciones)
+   ├─ Parte 1: Mi pasaporte y mapa de transiciones
+   └─ Parte 2: Red de empleos formales (empleos, avisos y postulaciones)
         │
         ▼
 [Backend Node.js del MTPE con QVAC]  ← los datos no salen del ecosistema usuario/MTPE
-   ├─ Voz a texto: Parakeet TDT 0.6B v3
-   ├─ Relato o pedido → actividades → competencias propuestas: Qwen3 (4B o mayor)
-   ├─ Búsqueda por significado: EmbeddingGemma 300M + base vectorial local de QVAC
-   ├─ Identidad: lectura del DNI con el LLM de QVAC que acepta imágenes (por probar) + comparación de rostros con un modelo abierto
-   └─ Reglas sin IA: cercanía a perfiles, filtros del primer paso, entrada a la Red, niveles de identidad y a quién avisar
+   ├─ Base de conocimiento: perfiles ocupacionales oficiales y sus competencias
+   ├─ Transiciones: búsqueda por significado (EmbeddingGemma 300M + base vectorial de QVAC) y reglas que cuentan competencias compartidas y faltantes
+   ├─ Explicación de cada conexión y traducción de relatos y empleos a competencias: Qwen3 (4B o mayor)
+   ├─ Voz a texto, para quien prefiere hablar: Parakeet TDT 0.6B v3
+   └─ Reglas sin IA: qué te falta y cómo conseguirlo, y a quién avisar de un empleo
         │
         ▼
-[Datos oficiales]  Estándares MTPE · Demanda ocupacional (EDO) · Vacantes y competencias de la bolsa de trabajo · CAPACITA-T · Centros de certificación
-[Por acordar]      ID gob.pe o RENIEC · SUNAT · Empleos Perú · Módulo de notificaciones del Estado
+[Datos oficiales]  Perfiles y estándares MTPE · Demanda ocupacional (EDO) · Vacantes y competencias de la bolsa de trabajo · CAPACITA-T · Centros de certificación
+[Por acordar]      Empleos Perú · Módulo de notificaciones del Estado · ID gob.pe (versión real)
 ```
 
-- **La IA es la misma en las dos partes:** traduce a competencias oficiales lo que dicen las personas, sean trabajadores o quienes publican. A quién avisar, cómo filtrar y cómo ordenar se decide con reglas visibles, sin IA (D-025).
-- **Integraciones externas** (ID gob.pe, RENIEC, SUNAT, Empleos Perú, notificaciones): en el concurso se simulan y se rotulan como simuladas. En un piloto real dependen de acuerdos con cada institución (secciones 10.1 y 16).
-- **Identidad (D-034):** QVAC no trae un modelo de reconocimiento facial [C-43], así que la comparación de rostros usa un modelo abierto que corre en el mismo backend, sin nube de terceros. Las fotos se borran después de verificar y solo queda el resultado.
+- **La IA es la misma en las dos partes:** traduce a competencias oficiales lo que dicen las personas, sean trabajadores o empresas, y explica las conexiones entre ocupaciones. A quién avisar, cómo filtrar y cómo ordenar se decide con reglas visibles, sin IA (D-025).
+- **Integraciones externas** (Empleos Perú y notificaciones; ID gob.pe solo en la versión real): en el concurso se simulan y se rotulan como simuladas. En un piloto real dependen de acuerdos con cada institución (secciones 10.1 y 16).
+- **Identidad:** el prototipo no verifica identidad; es declarativo, como espera el MTPE (D-038). En la versión real se podría usar ID gob.pe (D-035). La verificación facial que se había diseñado (D-034) queda fuera del prototipo, y QVAC no trae un modelo para eso [C-43].
 - **Notificaciones:** canal por definir (en la app o por SMS). Se evitan canales que entreguen datos de las personas a terceros. En la versión real, el candidato es el módulo de notificaciones del Estado [C-45].
 - **Por qué backend y no navegador:** QVAC corre en Node.js/Bare y en Android/iOS (Expo, solo dispositivo físico), pero no en el navegador (D-006). El reto pide justamente un backend con QVAC.
 - **App móvil:** posible en una fase posterior. En el celular correría la parte liviana (voz). La parte pesada iría al backend.
@@ -503,10 +471,10 @@ Las bases piden que la solución sea una integración al portal de empleo de gob
 | Nivel | Qué es | En el concurso | En la versión real |
 |---|---|---|---|
 | **1. Que se vea como gob.pe** | La guía de estilos oficial define colores, tipografía, cabecera y componentes. Los servicios hechos con sus lineamientos deben usar la cabecera de gob.pe [C-44] | El prototipo la sigue, rotulado siempre como prototipo de concurso (R8) | Igual, sin el rótulo |
-| **2. Que use las piezas del Estado** | Componentes que cualquier entidad pública puede reutilizar, como ID gob.pe, el módulo de notificaciones, los formularios web y la Plataforma de Interoperabilidad del Estado. ID gob.pe verifica en línea la identidad a través de RENIEC, con tres niveles de confianza que la entidad elige según el riesgo [C-45] | Se simulan y se rotulan como simulados | El MTPE los conecta como entidad pública: ID gob.pe para la identidad (D-034) y el módulo de notificaciones para los avisos |
-| **3. Que use datos del Ministerio** | Empleos Perú, el portal de empleo del MTPE [C-46], y los datos abiertos de su bolsa de trabajo: cada aviso publicado, con su lugar, y las competencias que pide [C-47] | Vacantes reales por región en las opciones cercanas (Parte 1, paso 5), siempre con su fecha, y los empleos enlazados a Empleos Perú | Conexión directa con Empleos Perú |
+| **2. Que use las piezas del Estado** | Componentes que cualquier entidad pública puede reutilizar, como ID gob.pe, el módulo de notificaciones, los formularios web y la Plataforma de Interoperabilidad del Estado. ID gob.pe verifica en línea la identidad a través de RENIEC, con tres niveles de confianza que la entidad elige según el riesgo [C-45] | Se simulan y se rotulan como simulados | El MTPE los conecta como entidad pública: el módulo de notificaciones para los avisos y, si hiciera falta, ID gob.pe para la identidad |
+| **3. Que use datos del Ministerio** | Empleos Perú, el portal de empleo del MTPE [C-46], y los datos abiertos de su bolsa de trabajo: cada aviso publicado, con su lugar, y las competencias que pide [C-47] | Demanda real por región en el detalle de cada transición (pantalla 4), siempre con su fecha; empleos simulados en la Red y enlaces a Empleos Perú | Conexión directa con Empleos Perú |
 
-- **Lo que muestran los datos abiertos:** son 53 233 avisos publicados entre 2022 y octubre de 2024. Ninguno de los 280 avisos que mencionan costura, confección o textil en su nombre es de Puno, y 245 son de Lima [C-48]. Para Rosa, en Juliaca, la app no inventa demanda (D-015): muestra lo que hay, y la Red le da trabajo mientras tanto.
+- **Lo que muestran los datos abiertos:** son 53 233 avisos publicados entre 2022 y octubre de 2024. Ninguno de los 280 avisos que mencionan costura, confección o textil en su nombre es de Puno, y 245 son de Lima [C-48]. La app no inventa demanda (D-015): muestra lo que hay en cada región, con su fecha.
 - **Otra forma de nombrar las competencias.** Cada aviso trae una ocupación en el campo ESCO, que el diccionario de datos define como el clasificador ocupacional de la vacante, y competencias con nombres como "coser telas" o "arreglar prendas de vestir" [C-47] [C-48]. No son los estándares del MTPE que usa el pasaporte, así que para cruzarlos la IA tendría que relacionar ambos (por probar, sección 12.2).
 - Si esto cuenta como "integración demostrable", se valida con el MTPE (sección 16, pregunta 7).
 
@@ -524,8 +492,9 @@ Las bases piden que la solución sea una integración al portal de empleo de gob
 | Ocupaciones CNO 2015 (códigos y nombres) | ⚠️ Bloqueado | `datos/fuentes/inei_cno_2015.pdf` | El texto del PDF sale desordenado (D-007); buscar otra fuente |
 | Centros de certificación autorizados | ⏳ Pendiente | — | [Directorio "Certifícate" del MTPE](https://mtpe.trabajo.gob.pe/certificatuscompetencias/certificate/). Hay más de 400 centros [C-33]. Curar los del oficio y territorio de la demo, verificando autorización, costo, lugar y contacto |
 | Cursos gratuitos CAPACITA-T | ⏳ Pendiente | — | [Catálogo oficial del MTPE](https://capacitacionlaboral.trabajo.gob.pe/cursos/). Un certificado de curso no equivale a una certificación de competencias |
-| Pedidos, trabajadores y calificaciones para la demo de la Red | ⏳ Pendiente | — | Datos **simulados** y rotulados como tales, con personas e instituciones ficticias |
-| Fotos de DNI y selfies para probar la identidad | ⏳ Pendiente | — | Solo de integrantes del equipo, con su consentimiento por escrito, fuera de git y borradas después de la prueba (R9, R25) |
+| Perfiles ocupacionales detallados (unidades de competencia y criterios) de las cinco ocupaciones y sus relacionadas | ⏳ Pendiente | — | El MTPE los publica en PDF. Hay que bajarlos y estructurarlos para la base de conocimiento (D-042, R26). Para auxiliares administrativos, pedir el mapa funcional (sección 16, pregunta 17) |
+| Set de transiciones conocidas para validar | ⏳ Pendiente | — | Revisadas a mano y, si se puede, por el MTPE (pregunta 18). Sirve para medir si la app encuentra las conexiones correctas (D-042) |
+| Empleos formales de ejemplo para la Red | ⏳ Pendiente | — | Datos **simulados** y rotulados, con empresas ficticias, para las cinco ocupaciones (D-038) |
 
 Reglas: `datos/fuentes/` no se edita; todo lo procesado sale de `datos/scripts/`.
 
@@ -533,7 +502,7 @@ Reglas: `datos/fuentes/` no se edita; todo lo procesado sale de `datos/scripts/`
 
 ## 12. Prueba técnica de QVAC (Fase 0)
 
-> La prueba cubre solo la Parte 1: del relato a las competencias. Aplicar el mismo método a los pedidos de la Parte 2 (D-028) todavía no se ha probado.
+> La prueba de octubre cubrió el paso del relato a las competencias. Con D-039, el relato largo se reemplaza por una descripción breve después de elegir la ocupación, y las competencias salen del perfil elegido y de esa descripción. El cálculo de transiciones (D-042) y la traducción de empleos a competencias (D-028) todavía no se han probado.
 
 Prueba desechable en `spike-qvac/`. Equipo de prueba: MacBook con Apple M5 y 16 GB de RAM, usando GPU. Audios: dos **personas ficticias** generadas con voz sintética (voz "Paulina", es-MX), sin ruido.
 
@@ -566,7 +535,7 @@ La calidad de la voz a texto se mide con la **tasa de error por palabra (WER)**:
    - Armar un set de relatos ficticios con la respuesta esperada para medir precisión, recall y omisiones: 10 como mínimo; la auditoría sugiere 30 [C-29].
    - En la próxima iteración de la prueba, medir la voz con WER (D-018) y renombrar `confirmadas` como `propuestas`.
    - Probar con audio real: al menos 1 persona grabada con consentimiento. El audio va en `spike-qvac/audio/reales/` y sus resultados en `spike-qvac/audio/reales/resultados/`, ambas excluidas de git (D-017).
-   - Probar si el LLM de QVAC que acepta imágenes lee bien el nombre, el número y la fecha de emisión de un DNI, y medir cómo afecta la antigüedad de la foto a la comparación de rostros, con fotos del equipo y su consentimiento (D-034, R23).
+   - Probar el cálculo de transiciones con las cinco ocupaciones: si encuentra las transiciones conocidas y si propone conexiones absurdas (D-042). Es el experimento más importante.
    - Probar si la IA relaciona las competencias del MTPE con las de los avisos de la bolsa de trabajo (sección 10.1), para mostrar vacantes que calzan con el pasaporte.
 
 ---
@@ -589,12 +558,11 @@ La calidad de la voz a texto se mide con la **tasa de error por palabra (WER)**:
 - [ ] Prueba con audio real: Santiago graba dos audios (el guion de Jhon y un personaje de cocina) y luego una persona conocida
 - [ ] Búsqueda a nivel de perfil para el recall y la ocupación puente (sección 12.2)
 - [ ] Confirmar la admisión entre los 60 inscritos. El registro sí llegó: al enviar el formulario, Zoho mostró "Tu registro llegó correctamente" (20-10). No se encontró el anuncio de confirmados del 21-10; se consulta a innovaulima@ulima.edu.pe
-- [ ] Bocetos de las pantallas de la Parte 1 (5.1), incluidas la corrección, el caso "no encajas" y el pasaporte con niveles de respaldo
-- [ ] Bocetos de las pantallas de la Parte 2 (6.2): publicar, aviso, postular, elegir y calificar
-- [ ] Casos de personas ficticias con datos reales (Rosa, Jhon y al menos uno rural/agrícola)
+- [ ] Bocetos de las siete pantallas (secciones 5.1 y 6.2), sobre todo el mapa de transiciones
+- [ ] Personas ficticias para las cinco ocupaciones, con datos reales del catálogo (Carmen, Luis y otras)
 - [ ] Demanda ocupacional del territorio de la demo (informe EDO 2026 regional)
 - [ ] Procesar los datos abiertos de vacantes y competencias de la bolsa de trabajo (sección 11)
-- [ ] Curar de 3 a 5 primeros pasos verificables (cursos CAPACITA-T y centros autorizados) para los oficios de Rosa y Jhon
+- [ ] Curar de 3 a 5 primeros pasos verificables (cursos CAPACITA-T y centros autorizados) para las cinco ocupaciones y sus transiciones
 - [x] Pitch de 1 minuto para presentar la idea al equipo en el Open Day (22-10): [guion](docs/pitch/pitch_open_day.md) y hoja de una página para el celular (página privada en claude.ai; el enlace está en el guion)
 - [ ] Confirmar las decisiones marcadas "por confirmar" (sección 17)
 - [x] Auditoría del plan vigente v0.7, incluida la Red de oportunidades y la formalización (22-10). [Informe y acciones propuestas](docs/auditoria/12_AUDITORIA_PLAN_PROYECTO.md); registro en sección 19.4. No implica implementación ni adopción automática de recomendaciones.
@@ -608,20 +576,23 @@ La calidad de la voz a texto se mide con la **tasa de error por palabra (WER)**:
 - [ ] Repartir roles (sección 14) e invitar al equipo al repositorio
 
 ### Fase 2: Workshops (sáb 24-10)
-- [ ] Decidir con el equipo el reenfoque en las transiciones entre ocupaciones (D-037)
+- [x] Reenfoque en las transiciones entre ocupaciones (24-10): lo confirmó Santiago (D-037 a D-042)
+- [ ] Contarle al equipo el reenfoque y ajustarlo con sus ideas
+- [ ] Pedir al MTPE el mapa funcional de auxiliares administrativos, los perfiles completos y las transiciones que consideran válidas (preguntas 17 y 18)
+- [ ] Buscar una fuente confiable sobre automatización por ocupación antes de usarla en el pitch (D-044, R30)
 - [ ] Pedir al MTPE o a Innova Ulima la presentación del Open Day en PDF (fuente de C-49 y C-50)
 - [ ] Revisar cómo conectar con Computrabajo y LinkedIn: si ofrecen alguna vía oficial o solo enlaces a sus búsquedas, respetando sus términos de uso
 - [ ] Validar el flujo con facilitadores de Innova Ulima y Tether
-- [ ] Resolver dudas técnicas de QVAC con Tether
-- [ ] Decidir con el equipo qué parte de la Red se construye y qué se simula
-- [ ] Cerrar el alcance del prototipo (qué pantallas y qué parte funciona de verdad), considerando la propuesta de alcance acotado de la auditoría (sección 19.2)
+- [ ] Resolver dudas técnicas de QVAC con Tether (pregunta 19)
+- [ ] Confirmar con el equipo que la Red usa empleos simulados (D-038)
+- [ ] Cerrar el alcance: las siete pantallas (secciones 5.1 y 6.2) y qué funciona de verdad
 
 ### Fase 3: Desarrollo (lun 26 – jue 29-10)
 *Propuesta; el reparto final se decide con el equipo (D-019).*
-- [ ] 26-10: estructura del prototipo con la guía de estilos de gob.pe (sección 10.1) + backend QVAC mínimo (⚠️ Santiago tiene el comité de Pampa Verde ese día)
-- [ ] 27-10: Parte 1 completa (voz o texto → revisión y corrección → competencias → opciones cercanas → primer paso → pasaporte)
-- [ ] 28-10: Parte 2 con datos simulados (publicar → avisar → postular → elegir → confirmar → calificar → referencia en el pasaporte) e identidad por niveles (D-034) + pruebas con usuarios reales (al menos 3 personas)
-- [ ] 29-10: pitch, ensayo con cronómetro (3 min) y respuestas a preguntas probables
+- [ ] 26-10: estructura del prototipo con la guía de estilos de gob.pe (sección 10.1) y base de conocimiento de las cinco ocupaciones (⚠️ Santiago tiene el comité de Pampa Verde ese día)
+- [ ] 27-10: pantallas 1 a 4 con QVAC: ocupación, confirmación de competencias, mapa de transiciones y detalle con qué falta y cómo conseguirlo
+- [ ] 28-10: pantallas 5 a 7 (Red de empleos formales con datos simulados), validación de las transiciones (D-042) y pruebas con al menos 3 personas, incluida alguien que usa poco la tecnología (D-043)
+- [ ] 29-10: pitch de 3 minutos, ensayo con cronómetro, mockup y PPT, que son entregables (C-50)
 
 ### Fase 4: Demo Day (vie 30-10)
 - [ ] Pitch y demo
@@ -636,12 +607,12 @@ Equipo de 5, asignado en el Open Day. Roles propuestos (se ajustan con el equipo
 | Rol | Qué hace | Qué entrega y cuándo | Persona |
 |---|---|---|---|
 | **Producto y datos** | Cuida que todo responda al reto, decide con el equipo y registra las decisiones en este plan. Se ocupa de los datos oficiales y las cifras con fuente, y coordina el desarrollo con Claude y Codex desde su Mac, donde corre QVAC | Alcance cerrado el sáb 24; plan al día; cifras del pitch verificadas | Santiago Calderón |
-| **Desarrollo** | Arma las pantallas web pensadas para el celular y las conecta con el servidor de QVAC; deja un enlace para probar la app | Estructura el lun 26, Parte 1 el mar 27, Parte 2 e identidad el mié 28 | por definir (con Santiago y apoyo de IA: Claude, Codex) |
-| **Diseño de la experiencia** | Dibuja las pantallas de las dos partes y de la identidad antes de programarlas, cuida que las entienda alguien que no escribe mucho y escribe los textos de la interfaz | Bocetos el dom 25; revisión de las pantallas cada día | por definir |
-| **Investigación y demanda** | Entrevista a trabajadores reales y a quienes publicarían pedidos (vecinos, talleres, empresas). Valida las hipótesis abiertas, como el arranque de la Red (R12), el temor al RUC (R16) y si aceptarían registrar su DNI y tomarse una selfie (D-034), y consigue frases reales para el pitch | 3 a 5 entrevistas hasta el mar 27; pruebas del prototipo con al menos 3 personas el mié 28 | por definir |
-| **Pitch y demo** | Escribe el guion de 3 minutos, arma las diapositivas y el recorrido de la demo, ensaya con cronómetro y prepara respuestas a las preguntas probables del jurado | Borrador del guion el mar 27; ensayo final el jue 29 | por definir |
+| **Desarrollo** | Arma las pantallas web pensadas para el celular y las conecta con el servidor de QVAC; deja un enlace para probar la app | Estructura y base de conocimiento el lun 26, pantallas 1 a 4 el mar 27, Red de empleos el mié 28 | por definir (con Santiago y apoyo de IA: Claude, Codex) |
+| **Diseño de la experiencia** | Dibuja las siete pantallas antes de programarlas, sobre todo el mapa de transiciones; cuida que las use sin ayuda alguien que usa poco la tecnología (D-043) y escribe los textos de la interfaz | Bocetos el dom 25 y el mockup, que es un entregable, el jue 29 | por definir |
+| **Investigación y demanda** | Entrevista a personas que trabajan en las cinco ocupaciones y a empresas que las contratan. Valida qué transiciones les parecen realistas, qué les falta para dar el paso y si usarían la app, y consigue frases reales para el pitch | 3 a 5 entrevistas hasta el mar 27; pruebas del prototipo con al menos 3 personas el mié 28 | por definir |
+| **Pitch y demo** | Escribe el guion de 3 minutos, arma el PPT, que es un entregable, y el recorrido de la demo; ensaya con cronómetro y prepara respuestas a las preguntas probables del jurado | Borrador del guion el mar 27; ensayo final el jue 29 | por definir |
 
-Si nadie del equipo programa, el código lo hacen Santiago, Claude y Codex, y Desarrollo prepara los datos simulados de la demo (sección 11) y prueba cada pantalla. *v0.18: se pasa de seis a cinco roles, uno por persona; Alianzas y demanda se une a Investigación.*
+Si nadie del equipo programa, el código lo hacen Santiago, Claude y Codex, y Desarrollo prepara los datos simulados de la demo (sección 11) y prueba cada pantalla. *v0.18: se pasa de seis a cinco roles, uno por persona; Alianzas y demanda se une a Investigación. v0.22: tareas ajustadas al reenfoque.*
 
 ---
 
@@ -651,7 +622,7 @@ Si nadie del equipo programa, el código lo hacen Santiago, Claude y Codex, y De
 |---|---|---|---|
 | R1 | El equipo prefiere otra idea | **Resuelto el 23-10** / alto | El equipo aceptó la idea (D-036). Antes: llevarla con datos y co-crear |
 | R2 | Los insights del MTPE cambian el foco | **Ocurrió el 23-10** / alto | El MTPE centró el reto en las transiciones entre ocupaciones (sección 16). Se propone reenfocar el prototipo (D-037). Como no se construyó el producto antes (D-002), no hay código que rehacer |
-| R3 | La IA local se equivoca al relacionar competencias | Alta con 4B (comprobado); con 8B, sin medir (solo 2 casos) / alto | La persona revisa y corrige (D-004, D-012); 8B como candidato (D-010); búsqueda por perfil; set de pruebas con respuestas correctas |
+| R3 | La IA local se equivoca al relacionar competencias u ocupaciones | Media, baja con D-039 / alto | La IA traduce frases breves dentro de la ocupación que eligió la persona (D-039); la IA propone y la persona confirma (D-004, D-012); cada conexión muestra su sustento y se valida con transiciones conocidas (D-042); 8B como candidato (D-010) |
 | R4 | Oficios sin estándar oficial | Alta (indicio: C-24) / medio | Derecho a no encajar (D-011); ocupación puente solo como exploración; a futuro, datos agregados para el MTPE |
 | R5 | Audio real con ruido, acento o lenguas originarias | Media / alto | Probar con voces reales; alternativa por texto; preguntar por quechua en el Open Day |
 | R6 | Poco tiempo de Santiago (clases, comité del 26-10) | Alta / medio | Adelantar la Fase 0 y repartir roles |
@@ -660,20 +631,25 @@ Si nadie del equipo programa, el código lo hacen Santiago, Claude y Codex, y De
 | R9 | Usar datos personales reales | Baja / alto | Personas ficticias en las pruebas. Audios reales solo con consentimiento, sin apellido, DNI ni dirección; el audio y sus resultados quedan en `spike-qvac/audio/reales/` (excluida de git, D-017) y se borran al terminar. Al revisar resultados con un asistente de IA (Claude o Codex), el texto pasa por ese servicio: se revisan métricas y códigos, no el relato completo |
 | R10 | Prometer más de lo que la solución hace: certificación, integración oficial, vacantes o porcentajes | Media / alto | Niveles de respaldo (D-014), sin porcentajes (D-015), primer paso solo verificable (D-016) y rótulo de prototipo (R8) |
 | R11 | Intentar cumplir en 4 días exigencias de un producto real (seguridad, accesibilidad, pruebas automáticas) y no llegar al Demo Day | Media / alto | Las recomendaciones de construcción se revisan después del Open Day (D-019). En el concurso se muestran como ruta a producción, sin construirlas |
-| R12 | La Red arranca vacía: sin pedidos no llegan trabajadores, y sin trabajadores no llegan pedidos | Alta / alto | Empezar con demanda institucional (D-024), un oficio y una región; entrada sin exigir referencias ni certificación, para que haya trabajadores desde el inicio (D-029) |
-| R13 | Inseguridad en servicios a domicilio | Media / alto | Identidad por niveles y revisión del DNI al llegar (D-033, D-034), calificaciones y botón de reporte (sección 6.4) |
-| R14 | Sesgos o discriminación al elegir o al calificar | Media / alto | La IA no elige ni ordena (D-025); se califica el trabajo, no a la persona; criterios visibles; reportes |
-| R15 | Que la Red se vea como una app de cachuelos que mantiene la informalidad | Media / alto | Formalidad por dos lados (D-022) y empleos en planilla (D-023) |
-| R16 | Temor al RUC y a los impuestos (hipótesis) | Media / medio | Explicación simple y paso a paso; obligatorio solo para servicios a empresas e instituciones, nunca para empleos (D-032); validarlo con trabajadores |
-| R17 | La Red duplica el alcance del prototipo para 4 días | Alta / alto | Parte 2 con datos simulados y rotulados; lo que se construye se decide con el equipo (D-019, R11) |
-| R18 | Responsabilidad legal de la plataforma si un servicio sale mal | Media / alto | La app conecta y no emplea; términos claros; consultarlo con mentores (sección 16, pregunta 13) |
+| R12 | La Red arranca sin empleos | Media / medio | En el prototipo, empleos simulados y rotulados; en la versión real, vacantes de Empleos Perú y de la bolsa de trabajo del MTPE (D-035, D-038) |
+| R13 | Inseguridad en servicios a domicilio | **Fuera del prototipo** (D-038) / alto | Ya no hay servicios entre personas. Si vuelven: identidad por niveles y revisión del DNI al llegar (D-033, D-034), calificaciones y botón de reporte (sección 9) |
+| R14 | Sesgos o discriminación al elegir postulantes | Media / alto | La IA no elige ni ordena (D-025); postulantes en orden de llegada; criterios visibles; reportes |
+| R15 | Que la Red se vea como una app de cachuelos que mantiene la informalidad | **Resuelto por D-038** / alto | La Red solo conecta con empleos formales en planilla |
+| R16 | Temor al RUC y a los impuestos (hipótesis) | **Fuera del prototipo** (D-038) / medio | En planilla no se pide RUC [C-37]. Si vuelven los servicios: explicación simple y paso a paso (D-032) |
+| R17 | La Red duplica el alcance del prototipo para 4 días | Media / alto | La Red queda en tres pantallas con empleos simulados (D-038), y el centro es el mapa de transiciones (D-037); lo demás va a la visión a futuro (R28) |
+| R18 | Responsabilidad legal de la plataforma | Baja / medio, bajó con D-038 | Sin servicios entre personas, la app solo conecta con empleos formales; en la versión real la operaría el MTPE como servicio público (sección 19.4) |
 | R19 | La auditoría del 20-10 no evaluó la Red de oportunidades | Revisión realizada el 22-10 / medio | Auditoría del plan v0.7 completada (sección 19.4). AP-01 ya se atendió (D-032); los demás hallazgos de reglas, reputación y operación siguen pendientes de decisión y resolución; la revisión no acredita un piloto seguro |
-| R20 | Los nuevos no consiguen su primer trabajo porque quien publica elige siempre a los de más estrellas | Alta / alto | Postulantes por orden de llegada, etiqueta "Nuevo en la Red" y referencias externas visibles (D-030) |
-| R21 | Reseñas falsas, calificaciones infladas o comentarios injustos | Media / medio | Solo califica quien contrató por la Red, el trabajador puede responder y hay revisión humana antes de cualquier sanción (D-030) |
+| R20 | Los nuevos no consiguen su primer trabajo porque quien publica elige siempre a los de más estrellas | **Fuera del prototipo** (D-038) / alto | Sin calificaciones no hay estrellas; los postulantes se muestran en orden de llegada (D-025). Si vuelven las calificaciones: reglas de D-030 |
+| R21 | Reseñas falsas, calificaciones infladas o comentarios injustos | **Fuera del prototipo** (D-038) / medio | Sin calificaciones en el prototipo. Si vuelven: reglas de D-030 |
 | R22 | Que Santiago no esté entre los 60 admitidos (se inscribió el último día) | Media / alto | Consultar a Innova Ulima, preguntar por lista de espera y asistir al Open Day; plan B: Ideathon RAEE-CICLA (cierra el 29-10) o la siguiente Innovathon, reutilizando este plan |
-| R23 | Fotos antiguas del DNI: la comparación de rostros puede fallar, y desde los 60 años el DNI no caduca [C-42] | Alta, sin medir / medio | Identidad por niveles: si no coincide, no bloquea; queda como "DNI registrado" y suma confirmaciones de clientes (D-034). Medir el efecto con fotos del equipo (sección 12.2) |
-| R24 | Que alguien publique pedidos falsos para juntar nombres, fotos y DNI de trabajadores | Media / alto | El DNI se muestra solo cuando los dos aceptaron, con aviso previo al trabajador, a un cliente con DNI registrado y hasta que termina el trabajo (D-033); botón de reporte |
-| R25 | Tratar datos biométricos, que la ley considera sensibles [C-41] | Media / alto | Consentimiento por escrito antes de la selfie; comparación en nuestro backend, sin nube de terceros; fotos borradas después de verificar; en las pruebas, solo fotos del equipo con su consentimiento (R9) |
+| R23 | Fotos antiguas del DNI: la comparación de rostros puede fallar, y desde los 60 años el DNI no caduca [C-42] | **Fuera del prototipo** (D-038) / medio | El prototipo no verifica identidad (sección 6.3). Si vuelve: identidad por niveles (D-034) |
+| R24 | Que alguien publique pedidos falsos para juntar nombres, fotos y DNI de trabajadores | Baja / alto, bajó con D-038 | El DNI no se muestra en la app: la empresa lo pide al contratar (sección 6.3); solo publican empresas e instituciones; botón de reporte |
+| R25 | Tratar datos biométricos, que la ley considera sensibles [C-41] | **Fuera del prototipo** (D-038) / alto | El prototipo no usa selfies. Si vuelve la verificación facial: consentimiento por escrito, comparación en nuestro backend y fotos borradas después (D-034) |
+| R26 | Conexiones con poco sustento, porque la matriz tiene una sola línea por estándar | Alta / alto | Conseguir los perfiles detallados de las cinco ocupaciones y sus relacionadas (sección 11); mostrar el sustento disponible y decir cuando es poco (D-042) |
+| R27 | Auxiliares administrativos no tiene perfil propio en la matriz [C-51] | Alta / medio | Pedir al MTPE el mapa funcional que mencionó (sección 16, pregunta 17); mientras tanto, mostrar el perfil cercano, Compras-Adquisiciones, diciendo que es aproximado (D-011) |
+| R28 | Querer abarcar demasiado y quedar flojos en todo | Media / alto | Alcance fijo de siete pantallas (secciones 5.1 y 6.2); lo demás va a la visión a futuro (sección 9); cada pantalla nueva se decide con el equipo |
+| R29 | Que la app sea difícil para personas que usan poco la tecnología | Media / alto | Reglas de D-043 (sección 4.2); pruebas con al menos 3 personas de las cinco ocupaciones, incluida alguien que usa poco la tecnología (sección 13) |
+| R30 | Afirmar sin sustento que una ocupación va a desaparecer por la automatización | Media / alto | Mencionarlo solo con una fuente confiable citada, sin fechas ni porcentajes inventados; si no hay fuente, no se muestra (D-044) |
 
 ---
 
@@ -689,13 +665,16 @@ Si nadie del equipo programa, el código lo hacen Santiago, Claude y Codex, y De
 7. Proponemos integrarnos en tres niveles (sección 10.1): seguir la guía de estilos de gob.pe, usar los datos abiertos de vacantes y simular ID gob.pe y el módulo de notificaciones. ¿Eso cuenta como "integración demostrable" en un prototipo de concurso, o esperan algo más?
 8. ¿El MTPE puede compartir, en formato de datos, el catálogo de cursos y de centros de certificación por región?
 9. ¿Cuánto tarda y cuánto cuesta certificarse en un centro autorizado?
-10. ¿Al MTPE le interesaría una red de servicios con trabajadores verificados, o prefiere enfocarse en vacantes formales de Empleos Perú?
-11. ¿El MTPE ya usa ID gob.pe [C-45] o el servicio de verificación facial de RENIEC [C-40], o podría usarlos en un piloto?
-12. ¿Se podría enlazar con SUNAT para guiar la obtención del RUC y la emisión del recibo por honorarios?
-13. Para los mentores: ¿qué responsabilidad tendría la plataforma si un servicio sale mal?
+10. ~~¿Al MTPE le interesaría una red de servicios con trabajadores verificados, o prefiere enfocarse en vacantes formales de Empleos Perú?~~ *Respondida en el Open Day: el MTPE prioriza las transiciones, y la Red queda solo para empleos formales (D-038).*
+11. *(Ya no aplica al prototipo, D-038.)* ¿El MTPE ya usa ID gob.pe [C-45] o el servicio de verificación facial de RENIEC [C-40], o podría usarlos en un piloto?
+12. *(Ya no aplica al prototipo, D-038.)* ¿Se podría enlazar con SUNAT para guiar la obtención del RUC y la emisión del recibo por honorarios?
+13. *(Ya no aplica al prototipo, D-038.)* Para los mentores: ¿qué responsabilidad tendría la plataforma si un servicio sale mal?
 14. ¿Un centro de certificación aceptaría como prueba de experiencia las constancias o calificaciones de trabajos hechos en la Red? Hoy la experiencia se acredita con contratos, constancias o declaración jurada [C-38].
-15. Para Tether: ¿QVAC tiene, o tendrá, un modelo para comparar rostros o leer documentos? Hoy no trae reconocimiento facial [C-43].
-16. ¿Hay un entorno de pruebas de ID gob.pe o de Empleos Perú que podamos usar en el concurso?
+15. *(Ya no aplica al prototipo, D-038.)* Para Tether: ¿QVAC tiene, o tendrá, un modelo para comparar rostros o leer documentos? Hoy no trae reconocimiento facial [C-43].
+16. ¿Hay un entorno de pruebas de Empleos Perú, o de ID gob.pe para la versión real, que podamos usar en el concurso?
+17. ¿Pueden compartirnos el mapa funcional de auxiliares administrativos y los perfiles completos de las cinco ocupaciones, con unidades de competencia y criterios de desempeño?
+18. ¿Qué transiciones entre estas ocupaciones consideran válidas? Nos servirían para validar las conexiones (D-042).
+19. Para Tether: ¿qué modelos de QVAC recomiendan para comparar textos de competencias y explicar conexiones en español con buena calidad?
 
 **Insights del Open Day (23-10-2026).** Lo que presentaron el MTPE e Innova Ulima [C-49] [C-50], resumido, y lo que anotó Santiago:
 
@@ -710,11 +689,7 @@ Si nadie del equipo programa, el código lo hacen Santiago, Claude y Codex, y De
 - **Innova Ulima:** los entregables son un mockup, el PPT del pitch y un MVP navegable. La rúbrica es la misma de las bases (sección 2) [C-50].
 - **Notas de Santiago en la charla:** se espera algo declarativo, y la solución no tiene que validar necesariamente lo que dice el usuario. Está dirigida a la ciudadanía, no al personal del Ministerio. También anotó "Computrabajo, LinkedIn, redes de trabajo sirven": lo dijo el personal del MTPE, y Santiago entiende que podría servir conectar esas plataformas con la solución (es su interpretación, no una cita).
 
-**Qué cambia para nuestra propuesta** (análisis de Claude; la decisión es D-037, por confirmar):
-- **Lo que ya encaja:** identificar las competencias con las palabras de la persona (Parte 1), que la IA no certifique (D-014), el derecho a no encajar (D-011) y los datos de demanda y capacitación que ya tenemos (secciones 10.1 y 11).
-- **Lo que cambia de peso:** las opciones cercanas (Parte 1, paso 5), que hoy son un paso secundario y "solo exploración", pasarían a ser el centro del prototipo, con sustento técnico y un mecanismo de validación. La Red de oportunidades no es lo que pide el MTPE: pasaría a visión a futuro, o a una versión liviana que, en lugar de una bolsa propia, conecte cada transición con vacantes reales de plataformas que ya funcionan: Empleos Perú y los datos abiertos del MTPE (sección 10.1), y quizá Computrabajo o LinkedIn.
-- **Lo que quedaría fuera del prototipo** si se aprueba D-037: las reglas de identidad, reputación y RUC de la Red (D-022, D-029, D-030 y D-032 a D-034). Quedan registradas para una versión posterior.
-- **Ejemplos:** la demo usaría las cinco ocupaciones del MTPE en lugar de costura, carpintería y celulares (D-031).
+**Cómo se resolvió** (v0.22): Santiago confirmó el reenfoque (D-037) con estos ajustes: la Red de oportunidades sigue, pero solo para empleos formales en planilla (D-038); primero se elige la ocupación y luego la persona escribe brevemente qué sabe hacer, guiada por ejemplos (D-039); se empieza con las cinco ocupaciones del MTPE (D-040); en cada transición, la app dice qué hacer para conseguir lo que falta, idea de un compañero del equipo (D-041); cada conexión muestra su sustento y se valida (D-042); la app ayuda a reinventarse si un trabajo está cambiando, idea de Santiago (D-044); y tiene que ser sumamente fácil de usar (D-043). La Parte II se reescribió con este enfoque, y la versión anterior quedó en `docs/historial/parte_II_v0.21.md`.
 
 ---
 
@@ -738,35 +713,42 @@ Si nadie del equipo programa, el código lo hacen Santiago, Claude y Codex, y De
 | D-012 | 21-10-2026 | Trazabilidad y corrección en cascada: cada propuesta muestra la frase de la que salió; la persona responde *Sí, lo hago*, *A veces o con ayuda*, *No* o *No estoy seguro*, sin nada marcado de antemano; corregir o borrar una frase retira lo que dependía de ella | Evita que la persona acepte por autoridad y que la IA decida sola; en la prueba, la "confirmación" la hacía la IA (sección 12). Auditoría: I11, UX-02, IA-02 | Confirmar con sí/no sin mostrar el origen | Santiago, sobre propuesta de Claude (21-10) · vigente |
 | D-013 | 21-10-2026 | Voz y texto con las mismas funciones; la persona revisa y corrige la transcripción antes de seguir | Incluye a quien no puede o no quiere hablar, tiene el micrófono bloqueado o está en un lugar ruidoso o sin privacidad. Auditoría: UX-04 | Solo voz | Santiago, sobre propuesta de Claude (21-10) · vigente |
 | D-014 | 21-10-2026 | Pasaporte con niveles de respaldo por afirmación (declarado, con material aportado, con referencia, certificado oficialmente), privado por defecto. Antes de compartir se muestra exactamente lo que verá el empleador. Nunca "certificado por IA" | Credibilidad ante el empleador sin prometer más de lo que se prueba: una foto, una referencia o un QR no certifican una competencia. Auditoría: I05, I10, I15, SEG-04 | Pasaporte único con un QR "verificable" y sin niveles | Santiago, sobre propuesta de Claude (21-10) · vigente |
-| D-015 | 21-10-2026 | Opciones cercanas sin porcentajes ni "perfil completo": se muestran por separado lo que ya hace, lo que falta o no se ha evaluado y la demanda en su región con fuente, año y territorio | Contar estándares no mide aptitud ni probabilidad de contratación, y una proyección de demanda no es una vacante. Auditoría: IA-05, UX-03, INT-02 | "Estás a X pasos" o un porcentaje de compatibilidad | Santiago, sobre propuesta de Claude (21-10) · vigente |
+| D-015 | 21-10-2026 | Opciones cercanas sin porcentajes ni "perfil completo": se muestran por separado lo que ya hace, lo que falta o no se ha evaluado y la demanda en su región con fuente, año y territorio | Contar estándares no mide aptitud ni probabilidad de contratación, y una proyección de demanda no es una vacante. Auditoría: IA-05, UX-03, INT-02 | "Estás a X pasos" o un porcentaje de compatibilidad | Santiago, sobre propuesta de Claude (21-10) · vigente · ajustada en v0.22: se muestra cuántas competencias se comparten y cuántas faltan, sin porcentajes |
 | D-016 | 21-10-2026 | Primer paso solo con ofertas verificables (CAPACITA-T, centros autorizados u otra fuente oficial), filtradas por el horario, el presupuesto y el desplazamiento que declare la persona. Si no hay opción compatible, se dice | No inventar cursos ni condiciones; el reto pide un primer paso "realista". Auditoría: I04, INT-03 | Recomendar cursos genéricos redactados por la IA | Santiago, sobre propuesta de Claude (21-10) · vigente |
 | D-017 | 21-10-2026 | Los resultados de pruebas con audio real se guardan en `spike-qvac/audio/reales/resultados/`, excluida de git | Los scripts guardaban el relato completo en `resultados/`, que sí se sube a GitHub. Auditoría: SEG-01 | Confiar en no hacer commit de esos archivos | Santiago, sobre propuesta de Claude (21-10) · vigente |
 | D-018 | 21-10-2026 | La calidad de la voz a texto se mide con la tasa de error por palabra (WER) | La medida original ("% de palabras del guion") no penaliza las palabras de más ni el orden, y exageraba la calidad [C-26]. Auditoría: IA-01 | Seguir usando "% de palabras del guion" | Santiago, sobre propuesta de Claude (21-10) · vigente |
 | D-019 | 21-10-2026 | Las recomendaciones de construcción de la auditoría (arquitectura, backlog B01–B34, seguridad, pruebas, estimaciones) y su propuesta de demo y pitch se revisan con el equipo después del Open Day; no se adoptan ahora | Todavía no hay equipo ni alcance acordado, y antes del Open Day solo se prepara (D-002) | Adoptarlas ahora | Santiago, sobre propuesta de Claude (21-10) · vigente |
-| D-020 | 22-10-2026 | La app tiene dos partes conectadas: **Mi pasaporte** (inscripción, perfil, respaldos, certificación y formalización) y **Red de oportunidades** (quien necesita un servicio o personal publica un pedido, la app avisa a quienes califican, ellos postulan y quien publica elige a una o varias personas) | El pasaporte solo no genera ingresos y nadie lo usa "del otro lado". La Red le da uso inmediato y responde a las bases: avanzar "sin dejar de generar ingresos mientras lo logra" | Solo el pasaporte (v0.4) | Santiago (idea suya, 22-10) · vigente |
+| D-020 | 22-10-2026 | La app tiene dos partes conectadas: **Mi pasaporte** (inscripción, perfil, respaldos, certificación y formalización) y **Red de oportunidades** (quien necesita un servicio o personal publica un pedido, la app avisa a quienes califican, ellos postulan y quien publica elige a una o varias personas) | El pasaporte solo no genera ingresos y nadie lo usa "del otro lado". La Red le da uso inmediato y responde a las bases: avanzar "sin dejar de generar ingresos mientras lo logra" | Solo el pasaporte (v0.4) | Santiago (idea suya, 22-10) · vigente · ajustada por D-037 y D-038 (v0.22): las dos partes son el mapa de transiciones y la Red de empleos formales |
 | D-021 | 22-10-2026 | Acceso a la Red por niveles: **declarado** (todavía no aparece), **verificado** con identidad y al menos una referencia (servicios puntuales, "en camino a certificarse") y **certificado** (destacado y también empleos). Quien publica puede filtrar "solo certificados" | Mantiene la certificación como gran premio sin dejar fuera a quien aún no se certifica ni a oficios sin estándar (D-011). Con solo certificados, la Red arrancaría casi vacía [C-31] | Solo personas certificadas (planteamiento inicial de Santiago); acceso libre | Claude (propuesta) · **reemplazada por D-029** (22-10) |
-| D-022 | 22-10-2026 | Formalización en el camino: la app guía para sacar RUC y emitir el recibo por honorarios electrónico. Es obligatorio para postular a pedidos de empresas e instituciones y recomendado para pedidos de personas | Según el INEI, un independiente sin registro en SUNAT es informal aunque esté certificado [C-34] [C-35]. Las empresas e instituciones suelen pedir comprobante | No tocar la formalización tributaria; exigir RUC a todos | Santiago aprobó la idea de un trabajo independiente formal (22-10) · vigente. La regla de obligatoriedad fue **reemplazada por D-032** (22-10) |
-| D-023 | 22-10-2026 | Dos tipos de oportunidades: **servicios puntuales** (tipo freelance, con recibo por honorarios) y **empleos** (en planilla, conectados con Empleos Perú) | Los servicios dan ingresos mientras se avanza; los empleos son el destino formal que busca el MTPE | Solo servicios puntuales; solo empleos | Claude (propuesta), confirmada por Santiago con sus ejemplos (22-10) · vigente. La conexión con Empleos Perú, que seguía como propuesta, la confirmó Santiago al aprobar D-035 (23-10) |
-| D-024 | 22-10-2026 | Publican personas y, sobre todo, empresas e instituciones (talleres, colegios, municipalidades). Para arrancar se prioriza la demanda institucional | Publica pedidos más grandes y recurrentes, está más cerca del empleo formal y ayuda a que la Red no arranque vacía (R12) | Solo hogares; solo empresas | Claude (propuesta) · **por confirmar** |
-| D-025 | 22-10-2026 | Elige quien publica. La IA no elige ni ordena candidatos: la app avisa según reglas visibles (competencias confirmadas, nivel de acceso, zona y RUC cuando corresponde). *v0.13: los niveles de acceso de D-021 ya no existen; en su lugar cuentan la entrada a la Red de D-030 y el nivel de identidad que pida el pedido (D-034, v0.15).* | Aplica el principio de D-004 (la IA propone, las personas deciden) y evita sesgos y decisiones automáticas sobre quién consigue trabajo, terreno que la auditoría señala como delicado | Ordenar candidatos con IA | Santiago (quien publica elige) y Claude (reglas sin IA) · vigente |
-| D-026 | 22-10-2026 | Al terminar un trabajo, quien publicó lo califica y esa calificación entra al pasaporte como referencia de un trabajo real. Se califica el trabajo, no a la persona. Además, el trabajador califica a quien lo contrató | Construye el historial laboral que hoy no tienen los informales (círculo virtuoso) y protege también al trabajador | Calificaciones sin vínculo con el pasaporte; calificar solo al trabajador | Santiago (calificaciones y opiniones) y Claude (vínculo con el pasaporte) · vigente. La calificación de ida y vuelta es propuesta de Claude · **por confirmar** |
-| D-027 | 22-10-2026 | Sin pagos dentro de la app en la primera versión, tampoco con USDT | Los pagos suman complejidad, riesgos y regulación, y no son lo que evalúa el reto | Pagos protegidos en la app; pagos en USDT | Claude (propuesta) · **por confirmar** |
-| D-028 | 22-10-2026 | Publicar un pedido usa el mismo "traductor" de la Parte 1: quien publica lo describe con sus palabras, la IA propone las competencias oficiales requeridas y quien publica las confirma | Permite avisar por competencias oficiales sin que nadie tenga que conocer el catálogo, y reutiliza la misma tecnología | Formulario con una lista de oficios | Claude (propuesta) · **por confirmar** |
-| D-029 | 22-10-2026 | La reputación en la Red se construye trabajando: cantidad de trabajos completados, calificaciones y comentarios de los clientes, como los repartidores en las apps. Las referencias previas son opcionales: si el trabajador las tiene, suman desde el primer día. Reemplaza los niveles de acceso de D-021 | Exigir referencias o certificación para entrar dejaba fuera justamente a quien más necesita empezar. La reputación ganada en trabajos reales es el historial que hoy no tienen los informales | Niveles de acceso con referencias obligatorias (D-021); solo personas certificadas | Santiago (22-10) · vigente |
-| D-030 | 22-10-2026 | Reglas de entrada y reputación: para entrar bastan identidad verificada y al menos una competencia confirmada; solo califica quien contrató por la Red; se califica el trabajo, no a la persona; el trabajador puede responder; nadie es expulsado automáticamente por una calificación baja; los postulantes se muestran por orden de llegada, con la etiqueta "Nuevo en la Red"; la certificación suma una insignia y los empleos quedan abiertos a todos, con filtro "solo certificados" | A diferencia de las apps de reparto, aquí elige quien publica: sin estas reglas, los nuevos no conseguirían su primer trabajo y la reputación podría ser injusta o falsa (R20, R21) | Ordenar por estrellas; permitir calificar sin un trabajo hecho en la Red; expulsión automática | Claude (propuesta), confirmada por Santiago (22-10) · vigente. La exigencia de identidad verificada para entrar fue **reemplazada por D-034** (22-10) |
-| D-031 | 22-10-2026 | Los ejemplos de oportunidades son empresas que buscan personal (por ejemplo, una empresa de confecciones que necesita costureras) y vecinos que necesitan un servicio en su casa (albañilería, carpintería, reparar un celular). Se retira el ejemplo del colegio que encarga uniformes | Reflejan mejor los dos tipos de oportunidad (empleo y servicio) y evitan un caso de producción y venta de bienes que la auditoría de Codex (AP-02) señaló como ambiguo en lo tributario | Colegio que encarga uniformes como ejemplo central | Santiago (22-10) · vigente |
-| D-032 | 22-10-2026 | Regla del RUC: obligatorio para prestar servicios a empresas e instituciones; recomendado para servicios a personas; no se pide para postular a un empleo en planilla | Quien solo trabaja como dependiente no debe inscribirse en el RUC, salvo excepciones puntuales [C-37]. Exigirlo según quién publica habría excluido a quienes postulan a un empleo (hallazgo AP-01 de la auditoría de Codex) | RUC obligatorio para todo pedido de empresas e instituciones (regla anterior de D-022) | Santiago, sobre propuesta de Claude (22-10) · vigente |
-| D-033 | 22-10-2026 | Qué ve quien publica, según el momento: al postular, foto, nombre completo, zonas donde el trabajador busca trabajo, nivel de identidad, competencias y reputación, sin DNI; cuando lo contrata y el trabajador confirma que va, además sus datos de contacto y su número de DNI, solo hasta que termina el trabajo; al llegar, quien contrata revisa el DNI físico y confirma en la app que es la persona del perfil; si es un empleo, la empresa pide el DNI directamente. Nunca se muestran la dirección ni la fecha de nacimiento | Quien contrata necesita saber a quién recibe, pero el DNI a la vista de todos los que reciben una postulación facilitaría la suplantación y la recolección de datos (R24). La ley pide que los datos sean adecuados, relevantes y no excesivos para su finalidad [C-41]. Como contratar en la app es solo un clic (D-027), el DNI aparece cuando los dos aceptaron, con aviso previo al trabajador y solo para un cliente que también registró su DNI | DNI visible en el perfil; mostrar solo los últimos 3 dígitos del DNI; mostrar dónde vive el trabajador | Santiago (nombre completo, zonas donde busca trabajo, DNI solo al contratar y revisión al llegar) y Claude (sin DNI antes de contratar y las salvaguardas), 22-10 · vigente |
-| D-034 | 22-10-2026 | Identidad por niveles de respaldo, sin bloquear la entrada: **DNI registrado** (foto del DNI; la IA lee el nombre y el número, y el nombre del perfil sale del DNI), **rostro verificado** (una IA compara una selfie con la foto del DNI; si no coincide, la persona se queda en el nivel anterior) y **confirmado en persona** (al calificar, cada cliente confirma que quien llegó era la persona del perfil; si dice que no, se reporta y lo revisa una persona). Para entrar a la Red basta el primer nivel; quien publica ve el nivel y puede pedir uno mínimo. Consentimiento por escrito antes de la selfie y fotos borradas después de verificar. En la versión real, el rostro se compara con RENIEC. *v0.19: también puede usarse ID gob.pe [C-45] (D-035).* | Muchas fotos del DNI tienen años, y desde los 60 el DNI no caduca [C-42]: exigir que el rostro coincida habría dejado fuera a muchas personas. Los datos biométricos son sensibles y su consentimiento debe darse por escrito [C-41]. El servicio de RENIEC requiere convenio y se paga por consulta [C-40], así que no se puede usar en el concurso. La exigencia de identidad verificada de D-030 se reemplaza por el primer nivel | Selfie contra la foto del DNI como filtro obligatorio; videollamada con una persona cuando el rostro no coincide (Santiago la descartó: "una traba gigante"); solo RENIEC; verificación simulada | Claude (niveles) y Santiago (revisión del DNI al llegar), confirmada por Santiago (22-10) · vigente. Que el trabajador también confirme a quien lo recibió: propuesta de Claude, confirmada por Santiago (22-10) · vigente |
-| D-035 | 23-10-2026 | Integración con gob.pe en tres niveles: el prototipo sigue la guía de estilos de gob.pe, rotulado como prototipo; usa piezas del Estado, como ID gob.pe y el módulo de notificaciones, simuladas en el concurso y conectadas por el MTPE en la versión real; y usa datos del Ministerio: los avisos y competencias de su bolsa de trabajo, y los empleos se conectan con Empleos Perú | Las bases piden una integración al portal de empleo de gob.pe. El Estado publica guías y componentes reutilizables para eso [C-44] [C-45], y el MTPE publica datos abiertos de vacantes con sus competencias [C-47]. ID gob.pe usa tres niveles de confianza, la misma idea que D-034 | Una maqueta libre que no siga la guía; solo un enlace a Empleos Perú | Claude (propuesta), aprobada por Santiago (23-10) · vigente. Se valida con el MTPE (pregunta 7) |
+| D-022 | 22-10-2026 | Formalización en el camino: la app guía para sacar RUC y emitir el recibo por honorarios electrónico. Es obligatorio para postular a pedidos de empresas e instituciones y recomendado para pedidos de personas | Según el INEI, un independiente sin registro en SUNAT es informal aunque esté certificado [C-34] [C-35]. Las empresas e instituciones suelen pedir comprobante | No tocar la formalización tributaria; exigir RUC a todos | Santiago aprobó la idea de un trabajo independiente formal (22-10) · vigente. La regla de obligatoriedad fue **reemplazada por D-032** (22-10) · **fuera del prototipo** (D-038) |
+| D-023 | 22-10-2026 | Dos tipos de oportunidades: **servicios puntuales** (tipo freelance, con recibo por honorarios) y **empleos** (en planilla, conectados con Empleos Perú) | Los servicios dan ingresos mientras se avanza; los empleos son el destino formal que busca el MTPE | Solo servicios puntuales; solo empleos | Claude (propuesta), confirmada por Santiago con sus ejemplos (22-10) · vigente. La conexión con Empleos Perú, que seguía como propuesta, la confirmó Santiago al aprobar D-035 (23-10) · desde D-038, solo empleos |
+| D-024 | 22-10-2026 | Publican personas y, sobre todo, empresas e instituciones (talleres, colegios, municipalidades). Para arrancar se prioriza la demanda institucional | Publica pedidos más grandes y recurrentes, está más cerca del empleo formal y ayuda a que la Red no arranque vacía (R12) | Solo hogares; solo empresas | Claude (propuesta) · resuelta por D-038: publican solo empresas e instituciones |
+| D-025 | 22-10-2026 | Elige quien publica. La IA no elige ni ordena candidatos: la app avisa según reglas visibles (competencias confirmadas, nivel de acceso, zona y RUC cuando corresponde). *v0.13: los niveles de acceso de D-021 ya no existen; en su lugar cuentan la entrada a la Red de D-030 y el nivel de identidad que pida el pedido (D-034, v0.15).* | Aplica el principio de D-004 (la IA propone, las personas deciden) y evita sesgos y decisiones automáticas sobre quién consigue trabajo, terreno que la auditoría señala como delicado | Ordenar candidatos con IA | Santiago (quien publica elige) y Claude (reglas sin IA) · vigente · aplica a la Red de empleos formales |
+| D-026 | 22-10-2026 | Al terminar un trabajo, quien publicó lo califica y esa calificación entra al pasaporte como referencia de un trabajo real. Se califica el trabajo, no a la persona. Además, el trabajador califica a quien lo contrató | Construye el historial laboral que hoy no tienen los informales (círculo virtuoso) y protege también al trabajador | Calificaciones sin vínculo con el pasaporte; calificar solo al trabajador | Santiago (calificaciones y opiniones) y Claude (vínculo con el pasaporte) · vigente. La calificación de ida y vuelta queda sin efecto. Toda D-026 queda **fuera del prototipo** (D-038) y se adapta como referencias de empleadores (sección 9) |
+| D-027 | 22-10-2026 | Sin pagos dentro de la app en la primera versión, tampoco con USDT | Los pagos suman complejidad, riesgos y regulación, y no son lo que evalúa el reto | Pagos protegidos en la app; pagos en USDT | Claude (propuesta) · sin efecto desde D-038: en empleos formales no hay pagos en la app |
+| D-028 | 22-10-2026 | Publicar un pedido usa el mismo "traductor" de la Parte 1: quien publica lo describe con sus palabras, la IA propone las competencias oficiales requeridas y quien publica las confirma | Permite avisar por competencias oficiales sin que nadie tenga que conocer el catálogo, y reutiliza la misma tecnología | Formulario con una lista de oficios | Claude (propuesta), confirmada por Santiago al aprobar las pantallas (24-10) · vigente |
+| D-029 | 22-10-2026 | La reputación en la Red se construye trabajando: cantidad de trabajos completados, calificaciones y comentarios de los clientes, como los repartidores en las apps. Las referencias previas son opcionales: si el trabajador las tiene, suman desde el primer día. Reemplaza los niveles de acceso de D-021 | Exigir referencias o certificación para entrar dejaba fuera justamente a quien más necesita empezar. La reputación ganada en trabajos reales es el historial que hoy no tienen los informales | Niveles de acceso con referencias obligatorias (D-021); solo personas certificadas | Santiago (22-10) · vigente · **fuera del prototipo** (D-038); se adapta como referencias de empleadores (sección 9) |
+| D-030 | 22-10-2026 | Reglas de entrada y reputación: para entrar bastan identidad verificada y al menos una competencia confirmada; solo califica quien contrató por la Red; se califica el trabajo, no a la persona; el trabajador puede responder; nadie es expulsado automáticamente por una calificación baja; los postulantes se muestran por orden de llegada, con la etiqueta "Nuevo en la Red"; la certificación suma una insignia y los empleos quedan abiertos a todos, con filtro "solo certificados" | A diferencia de las apps de reparto, aquí elige quien publica: sin estas reglas, los nuevos no conseguirían su primer trabajo y la reputación podría ser injusta o falsa (R20, R21) | Ordenar por estrellas; permitir calificar sin un trabajo hecho en la Red; expulsión automática | Claude (propuesta), confirmada por Santiago (22-10) · vigente. La exigencia de identidad verificada para entrar fue **reemplazada por D-034** (22-10) · **fuera del prototipo** (D-038) |
+| D-031 | 22-10-2026 | Los ejemplos de oportunidades son empresas que buscan personal (por ejemplo, una empresa de confecciones que necesita costureras) y vecinos que necesitan un servicio en su casa (albañilería, carpintería, reparar un celular). Se retira el ejemplo del colegio que encarga uniformes | Reflejan mejor los dos tipos de oportunidad (empleo y servicio) y evitan un caso de producción y venta de bienes que la auditoría de Codex (AP-02) señaló como ambiguo en lo tributario | Colegio que encarga uniformes como ejemplo central | Santiago (22-10) · vigente · **reemplazada por D-040** |
+| D-032 | 22-10-2026 | Regla del RUC: obligatorio para prestar servicios a empresas e instituciones; recomendado para servicios a personas; no se pide para postular a un empleo en planilla | Quien solo trabaja como dependiente no debe inscribirse en el RUC, salvo excepciones puntuales [C-37]. Exigirlo según quién publica habría excluido a quienes postulan a un empleo (hallazgo AP-01 de la auditoría de Codex) | RUC obligatorio para todo pedido de empresas e instituciones (regla anterior de D-022) | Santiago, sobre propuesta de Claude (22-10) · vigente · **fuera del prototipo** (D-038) |
+| D-033 | 22-10-2026 | Qué ve quien publica, según el momento: al postular, foto, nombre completo, zonas donde el trabajador busca trabajo, nivel de identidad, competencias y reputación, sin DNI; cuando lo contrata y el trabajador confirma que va, además sus datos de contacto y su número de DNI, solo hasta que termina el trabajo; al llegar, quien contrata revisa el DNI físico y confirma en la app que es la persona del perfil; si es un empleo, la empresa pide el DNI directamente. Nunca se muestran la dirección ni la fecha de nacimiento | Quien contrata necesita saber a quién recibe, pero el DNI a la vista de todos los que reciben una postulación facilitaría la suplantación y la recolección de datos (R24). La ley pide que los datos sean adecuados, relevantes y no excesivos para su finalidad [C-41]. Como contratar en la app es solo un clic (D-027), el DNI aparece cuando los dos aceptaron, con aviso previo al trabajador y solo para un cliente que también registró su DNI | DNI visible en el perfil; mostrar solo los últimos 3 dígitos del DNI; mostrar dónde vive el trabajador | Santiago (nombre completo, zonas donde busca trabajo, DNI solo al contratar y revisión al llegar) y Claude (sin DNI antes de contratar y las salvaguardas), 22-10 · vigente · simplificada por D-038 (sección 6.3) |
+| D-034 | 22-10-2026 | Identidad por niveles de respaldo, sin bloquear la entrada: **DNI registrado** (foto del DNI; la IA lee el nombre y el número, y el nombre del perfil sale del DNI), **rostro verificado** (una IA compara una selfie con la foto del DNI; si no coincide, la persona se queda en el nivel anterior) y **confirmado en persona** (al calificar, cada cliente confirma que quien llegó era la persona del perfil; si dice que no, se reporta y lo revisa una persona). Para entrar a la Red basta el primer nivel; quien publica ve el nivel y puede pedir uno mínimo. Consentimiento por escrito antes de la selfie y fotos borradas después de verificar. En la versión real, el rostro se compara con RENIEC. *v0.19: también puede usarse ID gob.pe [C-45] (D-035).* | Muchas fotos del DNI tienen años, y desde los 60 el DNI no caduca [C-42]: exigir que el rostro coincida habría dejado fuera a muchas personas. Los datos biométricos son sensibles y su consentimiento debe darse por escrito [C-41]. El servicio de RENIEC requiere convenio y se paga por consulta [C-40], así que no se puede usar en el concurso. La exigencia de identidad verificada de D-030 se reemplaza por el primer nivel | Selfie contra la foto del DNI como filtro obligatorio; videollamada con una persona cuando el rostro no coincide (Santiago la descartó: "una traba gigante"); solo RENIEC; verificación simulada | Claude (niveles) y Santiago (revisión del DNI al llegar), confirmada por Santiago (22-10) · vigente. Que el trabajador también confirme a quien lo recibió: propuesta de Claude, confirmada por Santiago (22-10) · vigente · **fuera del prototipo** (D-038) |
+| D-035 | 23-10-2026 | Integración con gob.pe en tres niveles: el prototipo sigue la guía de estilos de gob.pe, rotulado como prototipo; usa piezas del Estado, como ID gob.pe y el módulo de notificaciones, simuladas en el concurso y conectadas por el MTPE en la versión real; y usa datos del Ministerio: los avisos y competencias de su bolsa de trabajo, y los empleos se conectan con Empleos Perú | Las bases piden una integración al portal de empleo de gob.pe. El Estado publica guías y componentes reutilizables para eso [C-44] [C-45], y el MTPE publica datos abiertos de vacantes con sus competencias [C-47]. ID gob.pe usa tres niveles de confianza, la misma idea que D-034 | Una maqueta libre que no siga la guía; solo un enlace a Empleos Perú | Claude (propuesta), aprobada por Santiago (23-10) · vigente. Se valida con el MTPE (pregunta 7) · la parte de identidad del nivel 2 queda para la versión real (D-038) |
 | D-036 | 23-10-2026 | El equipo adopta Pasaporte de Oficio como su idea para el concurso y acuerda desarrollarla | Al equipo le gustó la idea cuando Santiago la presentó en el Open Day | Otra idea del equipo | Equipo de Santiago (23-10) · vigente |
-| D-037 | 24-10-2026 | Reenfocar el prototipo en las transiciones entre ocupaciones: la persona cuenta su trabajo o elige su ocupación, la IA identifica sus competencias y la app muestra ocupaciones relacionadas, qué competencias comparte, cuáles le faltan y la ruta para llegar, con sustento técnico y un mecanismo de validación. Se empieza con las cinco ocupaciones que propuso el MTPE. La demanda territorial y la capacitación se suman de a pocos. La Red de oportunidades pasa a visión a futuro o a una versión liviana que conecte con vacantes reales de Empleos Perú y de plataformas como Computrabajo o LinkedIn | Es el mínimo que fijó el MTPE y la prioridad que marcó en sus respuestas [C-49]. La comprensión del reto pesa 25 % en la rúbrica | Mantener la Red de oportunidades como centro del prototipo | Claude (propuesta) · **por confirmar** con Santiago y el equipo |
+| D-037 | 24-10-2026 | Reenfocar el prototipo en las transiciones entre ocupaciones: la persona cuenta su trabajo o elige su ocupación, la IA identifica sus competencias y la app muestra ocupaciones relacionadas, qué competencias comparte, cuáles le faltan y la ruta para llegar, con sustento técnico y un mecanismo de validación. Se empieza con las cinco ocupaciones que propuso el MTPE. La demanda territorial y la capacitación se suman de a pocos. La Red de oportunidades pasa a visión a futuro o a una versión liviana que conecte con vacantes reales de Empleos Perú y de plataformas como Computrabajo o LinkedIn | Es el mínimo que fijó el MTPE y la prioridad que marcó en sus respuestas [C-49]. La comprensión del reto pesa 25 % en la rúbrica | Mantener la Red de oportunidades como centro del prototipo | Claude (propuesta), confirmada por Santiago (24-10), con la Red solo para empleos formales (D-038) · vigente |
+| D-038 | 24-10-2026 | La Red de oportunidades sigue, pero solo para empleos formales en planilla: publican empresas e instituciones, y no hay servicios entre personas. Pasa a llamarse Red de empleos formales (Parte 2) | Santiago la ve como el complemento del mapa de transiciones: muestra empleos formales para cada transición. Los servicios entre personas exigían identidad, reputación y RUC, que no pide el MTPE y sobrecargarían el prototipo (R28) | Quitar la Red del prototipo, como proponía Claude en D-037; mantener los servicios entre personas | Santiago (24-10) · vigente |
+| D-039 | 24-10-2026 | Primero se elige la ocupación; después, la persona escribe brevemente qué sabe hacer, guiada por ejemplos de su ocupación (para un cajero: manejar la caja registradora, hacer boletas a mano, llevar las cuentas en un Excel). Puede tocar los ejemplos o dictarlo por voz. La IA lo traduce a competencias oficiales y la persona confirma | Elegir la ocupación es el mínimo que pidió el MTPE [C-49]. La descripción breve recoge lo que la persona sabe, también fuera del perfil oficial, y baja el riesgo técnico: la IA traduce frases cortas dentro de una ocupación conocida, en vez de deducir el oficio desde un relato largo, que en la prueba no fue confiable (sección 12) | Empezar por un relato largo; que la descripción sea opcional (propuesta de Claude) | Santiago (24-10), sobre propuesta de Claude · vigente |
+| D-040 | 24-10-2026 | Se empieza con las cinco ocupaciones que propuso el MTPE (personal de limpieza, auxiliares administrativos, operador de almacén, cajeros y vendedores de tienda) y sus ocupaciones relacionadas en el catálogo. Reemplaza los ejemplos de D-031 | Es el grupo acotado que pidió el MTPE [C-49]; cuatro tienen perfiles o estándares vigentes en la matriz [C-51] | Costura, carpintería y celulares (D-031) | Santiago, sobre propuesta de Claude (24-10) · vigente |
+| D-041 | 24-10-2026 | En cada transición, la app dice qué competencias le faltan a la persona y qué hacer para conseguirlas: cursos o centros de certificación que encajen con su horario, presupuesto y zona | Coincide con lo que pide el MTPE: qué hay que fortalecer y opciones de capacitación [C-49]. Amplía D-016 | Mostrar solo lo que falta, sin un camino | Un compañero del equipo (idea del 23-10), aprobada por Santiago (24-10) · vigente |
+| D-042 | 24-10-2026 | Cada conexión entre ocupaciones muestra su sustento: las competencias que se comparten y las que faltan, con el texto y el código del perfil oficial, y una explicación simple de la IA. Se valida con un set de transiciones conocidas revisadas a mano y, cuando se procesen, con los avisos de la bolsa de trabajo | El MTPE pidió sustento técnico y mecanismos de validación [C-49]. En la prueba, la similitud sola dio conexiones absurdas (sección 12) | Mostrar conexiones sin explicar de dónde salen; un porcentaje de similitud | Claude (propuesta), aprobada por Santiago (24-10) · vigente |
+| D-043 | 24-10-2026 | La app tiene que ser sumamente fácil e intuitiva para todo tipo de público, en especial para quienes no están muy conectados con la tecnología. Las reglas para aplicarlo están en la sección 4.2 | El MTPE pidió una herramienta útil, práctica y amigable [C-49]; la rúbrica evalúa qué tan fácil es usar el prototipo; y muchas personas de las cinco ocupaciones usan poco la tecnología | Diseñar primero para usuarios con experiencia digital | Santiago (24-10) · vigente; las reglas de la sección 4.2 son propuesta de Claude |
+| D-044 | 24-10-2026 | Transiciones para reinventarse: si un trabajo está cambiando, por ejemplo por la automatización de las cajas, la app muestra a qué ocupaciones relacionadas puede pasar la persona y qué competencias extra necesita, según lo que piden los avisos reales de la bolsa de trabajo. Primero van las transiciones cercanas, como cajero → auxiliar contable; las que exigen estudios largos, como contador, aparecen como metas a más largo plazo. El riesgo de automatización solo se menciona con una fuente confiable | Responde a la pregunta del reto, que habla de reinventarse en ocupaciones afines (sección 2). Los avisos reales permiten ver lo que falta incluso cuando no hay estándar del MTPE, como en contabilidad [C-53] | Mostrar solo ocupaciones del catálogo; anunciar que una ocupación desaparecerá sin fuente | Santiago (24-10) · vigente. Falta la fuente sobre automatización (R30) |
 
 ---
 
 ## 18. Tabla de control de cifras
 
-Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C-43 (**22-10-2026**) y C-44 a C-51 (**23-10-2026**). Fuentes:
+Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C-43 (**22-10-2026**) y C-44 a C-51 (**23-10-2026**) y C-52 y C-53 (**24-10-2026**). Fuentes:
 - **INEI-EPEN:** INEI, *Comportamiento de los indicadores del mercado laboral a nivel nacional y en 27 ciudades, enero-diciembre 2025* (informe técnico, febrero 2026). <https://m.inei.gob.pe/media/MenuRecursivo/boletines/01-informe-tecnico-empleo-nacional.pdf>
 - **MTPE-EDO:** MTPE-DISEL, *Demanda ocupacional en Perú* (EDO al 2026, 26-01-2026). <https://cdn.www.gob.pe/uploads/document/file/9787299/7490464-peru_informe-edo-al-2026-26-01-2026.pdf>
 - **MTPE-CERT:** MTPE, nota de prensa del 02-04-2023. <https://www.gob.pe/institucion/mtpe/noticias/737109-mtpe-cerca-de-60-mil-personas-certificaron-formalmente-sus-competencias-laborales-en-el-pais>
@@ -843,6 +825,8 @@ Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C
 | C-49 | Lo que presentó el MTPE: el reto como transiciones entre ocupaciones a partir de competencias; los cinco pasos que espera; el prototipo funcional mínimo; las cinco ocupaciones para empezar; sus respuestas a preguntas frecuentes; y lo que podrían desarrollar los equipos | (cualitativo) | OPEN-DAY | Diapositivas 3, 5, 6, 12 y 13, y las tituladas "No es solo recomendar otro trabajo", "¿Qué podrías desarrollar?", "Prototipo funcional" y "Ocupaciones para empezar" |
 | C-50 | Innova Ulima: entregables (mockup, PPT del pitch y MVP navegable), puntos a tener en cuenta (trabajo en equipo, entendimiento del desafío, solución basada en datos y MVP navegable) y la misma rúbrica de las bases, con 3 minutos de pitch y preguntas del jurado | (cualitativo) | OPEN-DAY | Diapositivas "Entregables", "¡A tener en cuenta!" y "¿Cómo se evalúa?" |
 | C-51 | Ocupaciones para empezar que tienen perfiles o estándares vigentes en la matriz del MTPE (**cálculo propio**): limpieza (Servicios de Limpieza, M2981001), operador de almacén (Operaciones de Almacén, H2452001), cajeros (Caja en Establecimientos Comerciales, G2347002) y vendedores (estándares Ventas, G2347007, y Post Ventas, G2347008). Para auxiliares administrativos solo aparece un perfil cercano (Compras-Adquisiciones, H2452004) | 4 de 5 | MTPE-MATRIZ (**cálculo propio**) | Búsqueda en perfil, nombre y descripción de `datos/procesados/mtpe_estandares_competencia.json`. Todos los citados están vigentes al 20-10-2026 |
+| C-52 | Perfiles relacionados en la matriz para los ejemplos de Carmen y Luis (**cálculo propio**): Servicios de Limpieza (M2981001) y Operaciones de Housekeeping (I2555002) comparten la limpieza de las áreas asignadas, y housekeeping agrega acondicionar habitaciones e interactuar con el cliente. Caja en Establecimientos Comerciales (G2347002) y Operaciones de Caja en Entidades Financieras (K2764001) comparten ejecutar y controlar operaciones de caja, y la financiera agrega las operaciones de bóveda | (cualitativo) | MTPE-MATRIZ (**cálculo propio**) | Descripciones de los estándares en `datos/procesados/mtpe_estandares_competencia.json`, vigentes al 20-10-2026. Es una lectura de una línea por estándar: el sustento completo requiere los perfiles detallados (R26) |
+| C-53 | Avisos de la bolsa de trabajo con "auxiliar contable", "asistente contable", "asistente de contabilidad" o "auxiliar de contabilidad" en el nombre / con "cajero" o "cajera" (**cálculo propio**), y competencias más pedidas en cada grupo. Auxiliar o asistente contable: archivar documentos, organizar los documentos de la empresa, gestionar cuentas, utilizar sistemas administrativos, conservar la documentación financiera y preparar estados financieros. Cajero: servicio al cliente, comunicarse con los clientes, emitir facturas de venta, llevar la caja, contar el dinero y llevar registro de transacciones financieras. La matriz del MTPE no tiene estándares que mencionen contabilidad | 773 / 656 avisos | DATOS-MTPE y MTPE-MATRIZ (**cálculo propio**) | Búsqueda en NOMBREAVISO de los archivos descargados el 23-10-2026 y conteo de NOMBRECOMPETENCIA por aviso; búsqueda de "contab", "tesorer" y "facturaci" en la matriz. Es un indicio: un aviso puede nombrar el puesto de otra forma |
 
 ---
 
@@ -897,6 +881,8 @@ Este registro únicamente documenta la revisión solicitada. No modifica las dec
 
 **Seguimiento de los hallazgos** (v0.13, 22-10-2026): AP-01 se atendió con D-032 (v0.12). AP-02 se atendió en parte: D-031 retiró el ejemplo del colegio que encarga uniformes, pero falta orientar según el tipo de actividad (empleo dependiente, servicio personal o actividad empresarial). AP-03 a AP-12 siguen pendientes de revisión con Santiago o el equipo (sección 13, Fase 1).
 
+**Efecto del reenfoque** (v0.22): con D-038, los hallazgos ligados a los servicios entre personas, como AP-02 (recibo por honorarios) y AP-03 (reputación), quedan fuera del prototipo. AP-07 sigue aplicando a la Red de empleos formales: en la versión real la operaría el MTPE como servicio público, junto a Empleos Perú.
+
 ---
 
 ## 20. Bitácora de cambios
@@ -924,3 +910,4 @@ Este registro únicamente documenta la revisión solicitada. No modifica las dec
 | 0.19 | 23-10-2026 | Integración con gob.pe en tres niveles, aprobada por Santiago (D-035): que se vea como gob.pe, que use las piezas del Estado (ID gob.pe, notificaciones) y que use datos del Ministerio (Empleos Perú y los datos abiertos de su bolsa de trabajo). Con D-035, Santiago confirma la conexión con Empleos Perú que estaba pendiente en D-023, y la versión real de D-034 suma ID gob.pe. Nueva sección 10.1, fuentes C-44 a C-48, R8 sube, cambian las preguntas 7 y 11 y se agrega la 16. Se actualizan las secciones 1, 5.1, 6.4, 8.3, 8.4, 10, 11, 12.2, 13, 15, 16 y 17 | Santiago Calderón (con Claude) |
 | 0.20 | 24-10-2026 | Open Day: el equipo aceptó la idea (D-036) y se registran los insights del MTPE y de Innova Ulima a partir de las fotos de Santiago (C-49 y C-50). El MTPE centra el reto en las transiciones entre ocupaciones y pide como mínimo elegir una ocupación, ver las relacionadas y las competencias que las conectan, empezando por cinco ocupaciones; cuatro tienen perfiles vigentes en la matriz (C-51). Claude propone reenfocar el prototipo (D-037, por confirmar). R1 se resuelve y R2 ocurrió. Se actualizan las secciones 1, 2, 13, 15, 16 y 17 | Santiago Calderón (con Claude) |
 | 0.21 | 24-10-2026 | Santiago aclara su nota del Open Day: el MTPE mencionó que plataformas como Computrabajo y LinkedIn sirven, y él entiende que podría servir conectarlas con la solución. D-037 (por confirmar) incluye conectar las transiciones con vacantes reales de esas plataformas en lugar de una bolsa propia. Nueva tarea en la Fase 2. Se actualizan las secciones 13, 16 y 17 | Santiago Calderón (con Claude) |
+| 0.22 | 24-10-2026 | **Reenfoque en las transiciones entre ocupaciones**, confirmado por Santiago a partir de lo que pidió el MTPE en el Open Day (D-037). La Red sigue solo para empleos formales en planilla (D-038); primero se elige la ocupación y luego se escribe brevemente qué sabe hacer, guiada por ejemplos (D-039); se empieza con las cinco ocupaciones del MTPE (D-040); en cada transición, la app dice qué hacer para conseguir lo que falta, idea de un compañero del equipo (D-041); cada conexión muestra su sustento y se valida (D-042); la app ayuda a reinventarse si un trabajo está cambiando, por ejemplo por la automatización (D-044); y tiene que ser sumamente fácil de usar, también para quien usa poco la tecnología (D-043). La Parte II se reescribe con siete pantallas, y su versión anterior queda en `docs/historial/parte_II_v0.21.md`. Servicios entre personas, identidad, reputación y RUC quedan fuera del prototipo, sin borrarse (sección 9). Se resuelven o cierran D-024, D-026, D-027 y D-028; nuevas fuentes C-52 y C-53; riesgos R26 a R30; preguntas 17 a 19. Se actualizan las secciones 1 a 16, el README y el guion del Open Day | Santiago Calderón (con Claude) |

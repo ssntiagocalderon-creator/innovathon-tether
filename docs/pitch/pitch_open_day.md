@@ -1,5 +1,7 @@
 # Pitch de 1 minuto: Open Day (23-10-2026)
 
+> Este guion se usó en el Open Day del 23-10. Desde la v0.22 del plan, el enfoque cambió a las transiciones entre ocupaciones (D-037): el pitch del Demo Day se arma con el nuevo enfoque.
+
 Sirve para presentar la propuesta a los compañeros de equipo cuando se formen los grupos. No es el pitch oficial: el que se califica es el del Demo Day (3 minutos, 30-10), y se arma con el equipo durante la semana.
 
 **Hoja de una página para mostrar en el celular:** <https://claude.ai/artifact/S9fDwgwBcv9FurNf1KuRSK>. Es una página privada de Santiago en claude.ai: para que otra persona la abra, hay que compartirla desde el menú "Compartir" de la página.

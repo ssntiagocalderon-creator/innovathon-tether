@@ -19,14 +19,14 @@ Lo plantea el Ministerio de Trabajo y Promoción del Empleo (MTPE). La solución
 
 Rúbrica: comprensión del reto 25 % · prototipo 25 % · creatividad 20 % · viabilidad 20 % · presentación 10 %.
 
-## Idea de trabajo (provisional): "Pasaporte de Oficio"
+## Idea de trabajo: "Pasaporte de Oficio"
 
-Una app con **dos partes conectadas**:
+Muestra a cada persona **a qué otros trabajos puede pasar con lo que ya sabe hacer**: qué competencias tiene, cuáles le faltan y qué hacer para conseguirlas. Es lo que el Ministerio fijó como centro del reto en el Open Day: las transiciones entre ocupaciones.
 
-1. **Mi pasaporte**, para el trabajador. Cuenta por voz o por escrito lo que hace; la IA le **propone** competencias oficiales del MTPE y él las **revisa y corrige**. Arma un **pasaporte con niveles de respaldo** (declarado, con material, con referencia o certificado oficialmente) y recibe un **primer paso verificable** hacia la certificación.
-2. **Red de oportunidades**, para quien necesita un servicio o personal. Personas, empresas e instituciones publican un pedido; la app avisa a los trabajadores que califican; ellos postulan y quien publica elige. Al terminar, la calificación vuelve al pasaporte como referencia.
+1. **Mi pasaporte y mapa de transiciones**, para el trabajador. Elige su ocupación, escribe en pocas palabras qué sabe hacer, confirma sus competencias y ve las ocupaciones a las que puede pasar, con el sustento de cada conexión y un primer paso para conseguir lo que le falta.
+2. **Red de empleos formales**, para empresas e instituciones que contratan en planilla. La IA traduce lo que piden a competencias oficiales, la app avisa a quienes las tienen y la empresa elige mirando su pasaporte.
 
-*El trabajo que haces hoy se convierte en la prueba que te faltaba.* En el camino, la app ayuda a formalizarse por dos lados: competencias certificadas (MTPE) y trabajo registrado (RUC y recibo por honorarios cuando trabaja por su cuenta; planilla cuando lo contratan como empleado). La idea final se define con el equipo en el Open Day; el detalle está en la Parte II del plan.
+Para empezar, cinco ocupaciones que propuso el Ministerio: personal de limpieza, auxiliares administrativos, operador de almacén, cajeros y vendedores de tienda. También le ayuda a reinventarse si su trabajo está cambiando, por ejemplo por la automatización. Y tiene que ser muy fácil de usar, también para quien usa poco la tecnología. El detalle está en la Parte II del plan.
 
 ## Estructura
 
