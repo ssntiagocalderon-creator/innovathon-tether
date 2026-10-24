@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.29 |
+| Versión | 0.30 |
 | Última actualización | 24-10-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 2: workshops (24-10).** Alcance reenfocado en las transiciones entre ocupaciones (v0.22) |
@@ -614,7 +614,7 @@ La calidad de la voz a texto se mide con la **tasa de error por palabra (WER)**:
 - [x] Presentar la idea al equipo y decidir juntos (23-10): el equipo aceptó la idea (D-036)
 - [ ] Presentar al equipo las dos partes de la app y las decisiones por confirmar (sección 17)
 - [ ] Revisar con el equipo las recomendaciones pendientes de la auditoría (sección 19.2) y los hallazgos AP-02 a AP-12 de la auditoría del plan (sección 19.4), y registrar cuáles se adoptan
-- [ ] Repartir roles (sección 14) e invitar al equipo al repositorio
+- [ ] Repartir roles (sección 14) e invitar al equipo al repositorio. César (usuario de GitHub `cesarecheandianunz-arch`), que también programa con Claude Code, fue invitado el 24-10 con permiso de escritura
 
 ### Fase 2: Workshops (sáb 24-10)
 - [x] Reenfoque en las transiciones entre ocupaciones (24-10): lo confirmó Santiago (D-037 a D-042)
@@ -988,3 +988,4 @@ Este registro únicamente documenta la revisión solicitada. No modifica las dec
 | 0.27 | 24-10-2026 | Se registra en la sección 16 que los dos puntos de v0.26 (los dos panoramas, público objetivo y mercado laboral, y el público sin estudios) vienen de lo que van diciendo los organizadores, según Santiago. D-047 y D-048 siguen por confirmar hasta que el equipo lo defina | Santiago Calderón (con Claude) |
 | 0.28 | 24-10-2026 | Según Santiago, el equipo apunta sobre todo a personas en riesgo de perder su trabajo por la automatización o la tecnología. Fuente verificada: el Foro Económico Mundial pone a cajeros y asistentes administrativos entre los empleos que más caerán hacia 2030, y a los vendedores entre los que más crecerán (C-57). Se pone en revisión el ejemplo de cajero a auxiliar contable, porque ese informe también espera menos puestos contables. Se actualizan las secciones 3.6, 5.4, 13, 15, 16, 17 y 18 | Santiago Calderón (con Claude) |
 | 0.29 | 24-10-2026 | Documentos del concurso revisados y guardados en `docs/concurso/`: la presentación del MTPE con las notas del expositor (C-58, C-61) y el taller de investigación de Innova Ulima (C-60); la presentación de Tether es institucional. Estudio del INEI sobre exposición a la automatización y a la IA verificado (C-59). Se actualizan el público objetivo (tres grupos), las cinco ocupaciones (orden de prioridad y diferencia almacén/reponedores), la historia del pitch, los datos, las tareas y las preguntas (nueva 20) | Santiago Calderón (con Claude) |
+| 0.30 | 24-10-2026 | Primer compañero en el repositorio: se invita a César (`cesarecheandianunz-arch`) con permiso de escritura, a pedido de Santiago (D-001). Su rol se define con el equipo (sección 14) | Santiago Calderón (con Claude) |
