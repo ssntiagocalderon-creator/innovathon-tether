@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.30 |
+| Versión | 0.31 |
 | Última actualización | 24-10-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 2: workshops (24-10).** Alcance reenfocado en las transiciones entre ocupaciones (v0.22) |
@@ -519,6 +519,28 @@ Las bases piden que la solución sea una integración al portal de empleo de gob
 - **Otra forma de nombrar las competencias.** Cada aviso trae una ocupación en el campo ESCO, que el diccionario de datos define como el clasificador ocupacional de la vacante, y competencias con nombres como "coser telas" o "arreglar prendas de vestir" [C-47] [C-48]. No son los estándares del MTPE que usa el pasaporte, así que para cruzarlos la IA tendría que relacionar ambos (por probar, sección 12.2).
 - Si esto cuenta como "integración demostrable", se valida con el MTPE (sección 16, pregunta 7).
 
+### 10.2 Propuesta técnica de César (23-10, por confirmar con el equipo)
+
+César, compañero del equipo, escribió una propuesta de arquitectura: [`docs/arquitectura/Arquitectura_con_QVAC_Cesar.pdf`](docs/arquitectura/Arquitectura_con_QVAC_Cesar.pdf) (D-049).
+
+- **Qué propone:** una API en Node.js (Fastify) con Postgres y pgvector, y QVAC como servidor HTTP compatible con OpenAI para transcribir la voz, extraer competencias con salida JSON, generar embeddings y recuperar el fragmento del perfil que sustenta cada conexión (RAG). Como extras, texto a voz para quien lee con dificultad (D-043) y OCR para leer la foto de una constancia antigua.
+- **Regla de diseño:** la cercanía entre ocupaciones se calcula con una fórmula fija y verificable, la cobertura ponderada de las competencias de la ocupación de destino que la persona ya tiene (similitud de embeddings sobre un umbral). La IA solo extrae competencias y explica; nunca certifica. Coincide con D-004 y D-042.
+- **Modelo de datos:** ocho tablas, entre ellas un grafo de transiciones precalculado y, para cada competencia detectada, la frase exacta del relato que la respalda (D-012).
+- **Conexión con empleadores en dos fases:** en el prototipo, "vacantes para ti" (5 o 6 vacantes reales de Empleos Perú por ocupación de destino, cargadas a mano, con enlace) y "compartir mi perfil" (enlace o QR de solo lectura, rotulado "competencias identificadas"). El lado de la empresa queda como visión para el pitch (D-050).
+- **Plan por días y roles:** cerca del de la sección 13, con un plan B grabado en video por si falla el modelo (R32).
+
+**Verificado en la documentación de QVAC** (CLI v0.16) [C-62]:
+- El servidor compatible con OpenAI ofrece las rutas que la propuesta necesita: chat (`/v1/chat/completions`), embeddings (`/v1/embeddings`), transcripción (`/v1/audio/transcriptions`), texto a voz (`/v1/audio/speech`) y RAG (`/v1/files` y `/v1/vector_stores`). QVAC también tiene OCR y el modelo de embeddings GTE Large (1024 dimensiones).
+- `qvac serve openai` está obsoleto: se usa `qvac serve --openai`.
+- El servidor escucha por defecto en 127.0.0.1:11434. Para atender a otro contenedor necesita `--host 0.0.0.0` con `--api-key-file`, y aceptar el nombre del servicio con `--allowed-host qvac`; si no, rechaza las llamadas (`403 host_not_allowed`).
+- Además, Docker en una Mac no usa la GPU de Apple: conviene correr QVAC directamente en la Mac, donde se hizo la prueba técnica con GPU, y dejar en Docker solo Postgres.
+
+**Diferencias con el plan, por decidir con el equipo:**
+1. **El lado de la empresa.** El plan construye las pantallas 6 y 7 con empleos simulados (D-038); la propuesta lo deja como visión y muestra vacantes reales (D-050).
+2. **Porcentajes.** La propuesta muestra el porcentaje de cobertura; el plan muestra cuántas competencias se comparten y cuántas faltan, sin porcentajes (D-015). La fórmula puede usarse por dentro para ordenar.
+3. **Umbral de similitud.** La propuesta parte de 0,8; en la prueba técnica, los puntajes con EmbeddingGemma fueron de 0,28 a 0,54 (sección 12). Hay que calibrarlo con las transiciones conocidas (D-042, R33).
+4. **Tipo de app.** La propuesta dice Expo o web móvil; las bases piden una integración al portal de gob.pe, que es una web (sección 10.1).
+
 ---
 
 ## 11. Datos
@@ -694,6 +716,8 @@ Si nadie del equipo programa, el código lo hacen Santiago, Claude y Codex, y De
 | R29 | Que la app sea difícil para personas que usan poco la tecnología | Media / alto | Reglas de D-043 (sección 4.2); pruebas con al menos 3 personas de las cinco ocupaciones, incluida alguien que usa poco la tecnología (sección 13) |
 | R30 | Afirmar sin sustento que una ocupación va a desaparecer por la automatización | Media / alto | Mencionarlo solo con una fuente confiable citada, sin fechas ni porcentajes inventados; si no hay fuente, no se muestra (D-044). Fuente encontrada: Foro Económico Mundial [C-57]; se cita como estudio global basado en encuestas a empresas |
 | R31 | Que Computrabajo o LinkedIn no permitan conectarse con la app | Media / medio | Usar enlaces a sus búsquedas públicas, sin copiar sus datos; si tampoco se puede, quedan Empleos Perú y los datos abiertos del MTPE (D-045) |
+| R32 | Que QVAC falle o vaya lento durante la demo | Media / alto | Correr QVAC directamente en la Mac con GPU, porque Docker en Mac no la usa (sección 10.2); tener un video de respaldo grabado, como propone César |
+| R33 | Que el umbral de similitud de la fórmula no calce con los puntajes reales del modelo | Alta / alto | En la prueba, los puntajes con EmbeddingGemma fueron de 0,28 a 0,54 (sección 12), lejos del 0,8 propuesto: calibrar con las transiciones conocidas antes de mostrar resultados (D-042) |
 
 ---
 
@@ -802,12 +826,14 @@ Si nadie del equipo programa, el código lo hacen Santiago, Claude y Codex, y De
 | D-046 | 24-10-2026 | Público objetivo: personas sin estudios superiores que aprendieron su oficio en la práctica, en las cinco ocupaciones; las empresas que contratan para ellas son el usuario secundario (sección 3.6) | La informalidad es mayor con menos estudios [C-06], y la mayoría de los puestos nuevos solo pide hasta secundaria [C-16] | Público general; personas con estudios superiores | Santiago (24-10) · vigente. El detalle de la sección 3.6 es propuesta de Claude |
 | D-047 | 24-10-2026 | La demo se centra en Lima | Lima concentra la mayor parte de los avisos de las cinco ocupaciones [C-55] | Otra región; todo el país | Claude (propuesta) · **por confirmar** |
 | D-048 | 24-10-2026 | Escalar sin certificado de tres formas: subir de nivel dentro del mismo oficio, pasar a un oficio cercano y mostrar el tiempo de experiencia, con una pregunta en la pantalla 2 que se compara con lo que pide cada empleo | Las empresas piden experiencia y habilidades prácticas, no certificados [C-55], y el catálogo tiene niveles dentro de cada oficio [C-56] | Que el certificado sea el único camino | Claude (propuesta) · **por confirmar** |
+| D-049 | 24-10-2026 | Base técnica: la arquitectura de César (API Node.js, Postgres con pgvector y QVAC como servidor compatible con OpenAI; cercanía con fórmula fija; la IA solo extrae y explica) | Cubre el mínimo del MTPE y la voz con piezas verificadas en la documentación de QVAC [C-62] | Arquitectura de la auditoría (`docs/auditoria/07_ARQUITECTURA_PROPUESTA.md`) | César (propuesta, 23-10) · **por confirmar** con el equipo |
+| D-050 | 24-10-2026 | El lado de la empresa pasa a ser visión para el pitch. El prototipo muestra vacantes reales de Empleos Perú para cada ocupación de destino y permite compartir el perfil con un enlace de solo lectura | Es más liviano para cuatro días (R28) y usa datos reales en lugar de simulados. Cambiaría las pantallas 6 y 7 de D-038 | Construir las pantallas de la empresa con datos simulados (D-038) | César (propuesta, 23-10) · **por confirmar** con Santiago y el equipo |
 
 ---
 
 ## 18. Tabla de control de cifras
 
-Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C-43 (**22-10-2026**) y C-44 a C-51 (**23-10-2026**) y C-52 a C-61 (**24-10-2026**). Fuentes:
+Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C-43 (**22-10-2026**) y C-44 a C-51 (**23-10-2026**) y C-52 a C-62 (**24-10-2026**). Fuentes:
 - **INEI-EPEN:** INEI, *Comportamiento de los indicadores del mercado laboral a nivel nacional y en 27 ciudades, enero-diciembre 2025* (informe técnico, febrero 2026). <https://m.inei.gob.pe/media/MenuRecursivo/boletines/01-informe-tecnico-empleo-nacional.pdf>
 - **MTPE-EDO:** MTPE-DISEL, *Demanda ocupacional en Perú* (EDO al 2026, 26-01-2026). <https://cdn.www.gob.pe/uploads/document/file/9787299/7490464-peru_informe-edo-al-2026-26-01-2026.pdf>
 - **MTPE-CERT:** MTPE, nota de prensa del 02-04-2023. <https://www.gob.pe/institucion/mtpe/noticias/737109-mtpe-cerca-de-60-mil-personas-certificaron-formalmente-sus-competencias-laborales-en-el-pais>
@@ -825,6 +851,7 @@ Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C
 - **LEY-29733:** Ley N.° 29733, Ley de Protección de Datos Personales, texto con concordancias publicado por el MINSA. <https://www.minsa.gob.pe/Recursos/OGTI/SINADEF/Ley-29733.pdf>
 - **RENIEC-60:** RENIEC, nota del 26-08-2026 sobre los DNI que no caducan. <https://identidad.reniec.gob.pe/b/mas-de-5-3-millones-de-ciudadanos-de-60-anos-a-mas-cuentan-con-dni-que-no-caduca>
 - **QVAC-DOCS:** Tether, documentación de QVAC (SDK v0.22), índice para agentes. <https://docs.qvac.tether.io/llms.txt>
+- **QVAC-CLI:** Tether, documentación del CLI de QVAC (v0.16), página "HTTP server" y referencia de `qvac serve`. <https://docs.qvac.tether.io/cli/http-server/>
 - **GUIAS-GOBPE:** Plataforma de guías de gob.pe, "Estándares y guías para la digitalización": [guía de estilos](https://guias.servicios.gob.pe/creacion-servicios-digitales/estilos/index), [cabecera](https://guias.servicios.gob.pe/creacion-servicios-digitales/estilos/cabecera), [componentes reutilizables](https://guias.servicios.gob.pe/creacion-servicios-digitales/reutilizables/index) e [ID gob.pe](https://guias.servicios.gob.pe/creacion-servicios-digitales/reutilizables/idgobpe).
 - **EMPLEOS-PERU:** gob.pe, servicio "Buscar trabajo en el portal Empleos Perú" del MTPE (último cambio: 07-05-2025). <https://www.gob.pe/23475-buscar-trabajo-en-el-portal-empleos-peru>
 - **DATOS-MTPE:** Plataforma Nacional de Datos Abiertos, conjuntos del MTPE "[Vacantes de la Bolsa de Trabajo](https://www.datosabiertos.gob.pe/dataset/vacantes-de-la-bolsa-de-trabajo-ministerio-de-trabajo-y-promoci%C3%B3n-del-empleo-mtpe)" (archivo Dataset_Vacantes_07.08.2025.csv y su diccionario de datos) y "[Competencias de las vacantes de la Bolsa de Trabajo](https://www.datosabiertos.gob.pe/dataset/competencias-de-las-vacantes-de-la-bolsa-de-trabajo-ministerio-de-trabajo-y-promoci%C3%B3n-del)" (archivo DataSet_Datos_Competencia_29.04.2025.csv).
@@ -897,6 +924,7 @@ Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C
 | C-59 | Estudio del INEI: el 20,0 % de la fuerza laboral está en el cuadrante de alta exposición relativa a la automatización tradicional, concentrado en ocupaciones manuales y rutinarias, y el 24,1 % en el de alta exposición relativa a la IA generativa, sobre todo en funciones técnico-administrativas del sector formal. La exposición a la automatización tradicional se concentra en independientes, familiares no remunerados y empleados de microempresas. Usa las funciones de cajero como ejemplo de tareas muy automatizables | 20,0 % / 24,1 % | INEI-IA | Sección de resultados por cuadrantes y anexo metodológico (categoría A2, "altamente automatizable"). Son posiciones relativas, no niveles absolutos de exposición |
 | C-60 | Taller de investigación de Innova Ulima: público objetivo, personas que aprendieron su oficio en la práctica, sin certificados, en planilla o no, con su trabajo en riesgo por la reducción de su ocupación, en tres grupos (sin empleo, con empleo informal, en planilla pero en riesgo); las cinco ocupaciones (limpieza, auxiliares administrativos, reponedores y abastecedores, cajeros y vendedores de tienda); mercado objetivo, el mercado laboral en el que esas personas participan o podrían insertarse; conectar con Empleos Perú y la capacitación gratuita del MTPE; método de entrevistas; y un ejemplo de insight marcado como ilustrativo | (cualitativo) | TALLER-INV | Diapositivas "Público objetivo", "¿A quién buscamos entender?", "Mercado objetivo", "Alineamiento e integración con plataformas estratégicas", "Foco 1" y "Foco 2", y "La anatomía de un insight" |
 | C-61 | Presentación del MTPE: ejemplo de una persona con 5 años como cajera; solución imaginada como un mapa interactivo de ocupaciones con demanda afines al perfil; fuentes de información (perfiles y estándares como fuente principal, EDO, oferta de capacitación y estudios del INEI); las conexiones deben poder explicarse y sustentarse con información verificable; las cinco ocupaciones en orden de prioridad, con énfasis en supermercados y tiendas de ropa para cajeros; y los enlaces a los insumos, incluido el Catálogo Nacional de Perfiles Ocupacionales | (cualitativo) | OPEN-DAY | Diapositivas 7 a 11 y 15 a 16, y sus notas |
+| C-62 | Servidor HTTP de QVAC: `qvac serve --openai` (el alias `qvac serve openai` está obsoleto); escucha por defecto en 127.0.0.1, puerto 11434; un host que no sea local exige `--api-key` o `--api-key-file`; las llamadas deben traer un encabezado Host local, una IP, el host de escucha o uno permitido con `--allowed-host`, o reciben 403. Rutas compatibles con OpenAI: chat, embeddings, decisiones, RAG (files y vector stores), imágenes, video, transcripción, texto a voz y traducción de audio. QVAC tiene OCR (`@qvac/ocr-ggml`) y el modelo GTE Large de 1024 dimensiones | (cualitativo) | QVAC-CLI y QVAC-DOCS | Referencia de `qvac serve`, secciones "AI capabilities" y de seguridad del servidor; páginas de OCR y RAG de la documentación completa. Consultado el 24-10-2026 |
 
 ---
 
@@ -989,3 +1017,4 @@ Este registro únicamente documenta la revisión solicitada. No modifica las dec
 | 0.28 | 24-10-2026 | Según Santiago, el equipo apunta sobre todo a personas en riesgo de perder su trabajo por la automatización o la tecnología. Fuente verificada: el Foro Económico Mundial pone a cajeros y asistentes administrativos entre los empleos que más caerán hacia 2030, y a los vendedores entre los que más crecerán (C-57). Se pone en revisión el ejemplo de cajero a auxiliar contable, porque ese informe también espera menos puestos contables. Se actualizan las secciones 3.6, 5.4, 13, 15, 16, 17 y 18 | Santiago Calderón (con Claude) |
 | 0.29 | 24-10-2026 | Documentos del concurso revisados y guardados en `docs/concurso/`: la presentación del MTPE con las notas del expositor (C-58, C-61) y el taller de investigación de Innova Ulima (C-60); la presentación de Tether es institucional. Estudio del INEI sobre exposición a la automatización y a la IA verificado (C-59). Se actualizan el público objetivo (tres grupos), las cinco ocupaciones (orden de prioridad y diferencia almacén/reponedores), la historia del pitch, los datos, las tareas y las preguntas (nueva 20) | Santiago Calderón (con Claude) |
 | 0.30 | 24-10-2026 | Primer compañero en el repositorio: se invita a César (`cesarecheandianunz-arch`) con permiso de escritura, a pedido de Santiago (D-001). Su rol se define con el equipo (sección 14) | Santiago Calderón (con Claude) |
+| 0.31 | 24-10-2026 | Propuesta técnica de César guardada en `docs/arquitectura/` y resumida en la nueva sección 10.2 (D-049, por confirmar). Su idea de dejar el lado de la empresa como visión y mostrar vacantes reales queda como D-050, por confirmar. Se verifican en la documentación de QVAC el servidor, sus opciones y las rutas que usa la propuesta (C-62). Nuevos riesgos R32 (falla en la demo) y R33 (umbral de similitud) | Santiago Calderón (con Claude) |
