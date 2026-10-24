@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.26 |
+| Versión | 0.27 |
 | Última actualización | 24-10-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 2: workshops (24-10).** Alcance reenfocado en las transiciones entre ocupaciones (v0.22) |
@@ -724,6 +724,10 @@ Si nadie del equipo programa, el código lo hacen Santiago, Claude y Codex, y De
 - **Innova Ulima:** los entregables son un mockup, el PPT del pitch y un MVP navegable. La rúbrica es la misma de las bases (sección 2) [C-50].
 - **Notas de Santiago en la charla:** se espera algo declarativo, y la solución no tiene que validar necesariamente lo que dice el usuario. Está dirigida a la ciudadanía, no al personal del Ministerio. También anotó "Computrabajo, LinkedIn, redes de trabajo sirven": lo dijo el personal del MTPE, y Santiago entiende que podría servir conectar esas plataformas con la solución (es su interpretación, no una cita).
 
+**Datos que van dando los organizadores (24-10-2026, según Santiago).** Santiago los envía mientras el equipo sigue trabajando; las decisiones se toman después:
+- El reto no busca entender solo al público objetivo, sino también el mercado laboral en el que las personas pueden escalar. Hay que entender los dos panoramas y cómo aportar a que la persona escale en su carrera sin necesidad de obtener un certificado (secciones 3.6 y 3.7, D-048).
+- El público objetivo son, sobre todo, personas sin estudios y sin amplia trayectoria académica (D-046).
+
 **Cómo se resolvió** (v0.22): Santiago confirmó el reenfoque (D-037) con estos ajustes: la Red de oportunidades sigue, pero solo para empleos formales en planilla (D-038); primero se elige la ocupación y luego la persona escribe brevemente qué sabe hacer, guiada por ejemplos (D-039); se empieza con las cinco ocupaciones del MTPE (D-040); en cada transición, la app dice qué hacer para conseguir lo que falta, idea de un compañero del equipo (D-041); cada conexión muestra su sustento y se valida (D-042); la app ayuda a reinventarse si un trabajo está cambiando, idea de Santiago (D-044); y tiene que ser sumamente fácil de usar (D-043). La Parte II se reescribió con este enfoque, y la versión anterior quedó en `docs/historial/parte_II_v0.21.md`.
 
 ---
@@ -957,3 +961,4 @@ Este registro únicamente documenta la revisión solicitada. No modifica las dec
 | 0.24 | 24-10-2026 | La hoja de una página se publica para el equipo en <https://pasaporte-de-oficio.vercel.app>, en el equipo de Vercel velcore de Santiago (su único espacio en Vercel), marcada para que los buscadores no la muestren. La fuente está en `~/Developer/pasaporte-de-oficio/fuente/`, fuera del repositorio. Se actualiza la sección 13 y el guion del Open Day | Santiago Calderón (con Claude) |
 | 0.25 | 24-10-2026 | Trabajo previo: las bases no lo prohíben (C-54), y Santiago indicó en la inscripción que venía a reforzar un proyecto en el que ya trabajaba. Se reformula la pregunta 5 para confirmarlo en los workshops, se actualiza R7 y se anota que la licencia de los datos abiertos obliga a citar al MTPE. Se actualizan las secciones 2, 11, 15, 16 y 18 | Santiago Calderón (con Claude) |
 | 0.26 | 24-10-2026 | Público objetivo definido por Santiago: personas sin estudios superiores que aprendieron su oficio en la práctica (D-046). Nueva sección 3.7 con el mercado laboral de las cinco ocupaciones según los avisos reales (C-55) y los niveles del catálogo (C-56). Claude propone centrar la demo en Lima (D-047) y escalar sin certificado de tres formas (D-048), ambas por confirmar | Santiago Calderón (con Claude) |
+| 0.27 | 24-10-2026 | Se registra en la sección 16 que los dos puntos de v0.26 (los dos panoramas, público objetivo y mercado laboral, y el público sin estudios) vienen de lo que van diciendo los organizadores, según Santiago. D-047 y D-048 siguen por confirmar hasta que el equipo lo defina | Santiago Calderón (con Claude) |
