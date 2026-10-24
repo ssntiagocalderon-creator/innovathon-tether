@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.23 |
+| Versión | 0.24 |
 | Última actualización | 24-10-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 2: workshops (24-10).** Alcance reenfocado en las transiciones entre ocupaciones (v0.22) |
@@ -563,7 +563,7 @@ La calidad de la voz a texto se mide con la **tasa de error por palabra (WER)**:
 - [ ] Demanda ocupacional del territorio de la demo (informe EDO 2026 regional)
 - [ ] Procesar los datos abiertos de vacantes y competencias de la bolsa de trabajo (sección 11)
 - [ ] Curar de 3 a 5 primeros pasos verificables (cursos CAPACITA-T y centros autorizados) para las cinco ocupaciones y sus transiciones
-- [x] Pitch de 1 minuto para presentar la idea al equipo en el Open Day (22-10): [guion](docs/pitch/pitch_open_day.md) y hoja de una página para el celular (página privada en claude.ai; el enlace está en el guion)
+- [x] Pitch de 1 minuto para presentar la idea al equipo en el Open Day (22-10): [guion](docs/pitch/pitch_open_day.md) y hoja de una página para el celular (página privada en claude.ai; el enlace está en el guion). Desde el 24-10, la hoja también está publicada para el equipo en <https://pasaporte-de-oficio.vercel.app>
 - [ ] Confirmar las decisiones marcadas "por confirmar" (sección 17)
 - [x] Auditoría del plan vigente v0.7, incluida la Red de oportunidades y la formalización (22-10). [Informe y acciones propuestas](docs/auditoria/12_AUDITORIA_PLAN_PROYECTO.md); registro en sección 19.4. No implica implementación ni adopción automática de recomendaciones.
 
@@ -914,3 +914,4 @@ Este registro únicamente documenta la revisión solicitada. No modifica las dec
 | 0.21 | 24-10-2026 | Santiago aclara su nota del Open Day: el MTPE mencionó que plataformas como Computrabajo y LinkedIn sirven, y él entiende que podría servir conectarlas con la solución. D-037 (por confirmar) incluye conectar las transiciones con vacantes reales de esas plataformas en lugar de una bolsa propia. Nueva tarea en la Fase 2. Se actualizan las secciones 13, 16 y 17 | Santiago Calderón (con Claude) |
 | 0.22 | 24-10-2026 | **Reenfoque en las transiciones entre ocupaciones**, confirmado por Santiago a partir de lo que pidió el MTPE en el Open Day (D-037). La Red sigue solo para empleos formales en planilla (D-038); primero se elige la ocupación y luego se escribe brevemente qué sabe hacer, guiada por ejemplos (D-039); se empieza con las cinco ocupaciones del MTPE (D-040); en cada transición, la app dice qué hacer para conseguir lo que falta, idea de un compañero del equipo (D-041); cada conexión muestra su sustento y se valida (D-042); la app ayuda a reinventarse si un trabajo está cambiando, por ejemplo por la automatización (D-044); y tiene que ser sumamente fácil de usar, también para quien usa poco la tecnología (D-043). La Parte II se reescribe con siete pantallas, y su versión anterior queda en `docs/historial/parte_II_v0.21.md`. Servicios entre personas, identidad, reputación y RUC quedan fuera del prototipo, sin borrarse (sección 9). Se resuelven o cierran D-024, D-026, D-027 y D-028; nuevas fuentes C-52 y C-53; riesgos R26 a R30; preguntas 17 a 19. Se actualizan las secciones 1 a 16, el README y el guion del Open Day | Santiago Calderón (con Claude) |
 | 0.23 | 24-10-2026 | Idea de Santiago: conectar a la persona también con ofertas de Computrabajo y LinkedIn según las habilidades que reconoce la IA (D-045), con su riesgo R31. Hoja de una página (versión 7) reescrita con el nuevo enfoque: lo que pidió el Ministerio, las siete pantallas, una transición de ejemplo (Carmen), la de un cajero que se reinventa con datos de avisos reales (Luis) y un guion de 1 minuto. Se actualizan las secciones 6.1, 6.2, 15 y 17, y el guion del Open Day | Santiago Calderón (con Claude) |
+| 0.24 | 24-10-2026 | La hoja de una página se publica para el equipo en <https://pasaporte-de-oficio.vercel.app>, en el equipo de Vercel velcore de Santiago (su único espacio en Vercel), marcada para que los buscadores no la muestren. La fuente está en `~/Developer/pasaporte-de-oficio/fuente/`, fuera del repositorio. Se actualiza la sección 13 y el guion del Open Day | Santiago Calderón (con Claude) |
