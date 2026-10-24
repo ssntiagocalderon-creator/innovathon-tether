@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.33 |
+| Versión | 0.34 |
 | Última actualización | 24-10-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 2: workshops (24-10).** Alcance reenfocado en las transiciones entre ocupaciones (v0.22). Base técnica decidida (D-049, v0.33) |
@@ -314,7 +314,7 @@ No es una escala automática: subir una foto o recibir una referencia no convier
 - **Base de conocimiento.** Se arma estructurando los perfiles ocupacionales oficiales de las cinco ocupaciones y de las relacionadas, como permite el MTPE [C-49]. Hoy tenemos una línea por estándar en la matriz; falta conseguir los perfiles detallados, con sus unidades de competencia y criterios (sección 11, R26).
 - **Cómo se encuentra una conexión.** Dos ocupaciones se relacionan por las competencias que comparten y las que no [C-49]. La búsqueda por significado de QVAC compara las competencias de los perfiles, unas reglas visibles cuentan las compartidas y las faltantes, y la IA explica la conexión en lenguaje simple, sin decidir sola. Cuando el MTPE no tiene un estándar para la ocupación de destino, como pasa con contabilidad, se usan las competencias que piden los avisos reales de la bolsa de trabajo (D-044) [C-53].
 - **El sustento que ve la persona.** Cada competencia compartida o faltante muestra el texto y el código del perfil oficial.
-- **Cómo se valida.** Con un set de transiciones conocidas, revisadas a mano y, si se puede, por el MTPE (sección 16, pregunta 18), medimos si la app las encuentra y si propone conexiones absurdas. Cuando se procesen los avisos de la bolsa de trabajo, también se revisará si los empleos de destino piden las competencias que la app señala (sección 10.1). Los resultados se registran como en la prueba técnica (sección 12).
+- **Cómo se valida.** Con un set de transiciones que investiga el equipo (D-053, sección 10.3), medimos si la app las encuentra y si propone conexiones absurdas. Cuando se procesen los avisos de la bolsa de trabajo, también se revisará si los empleos de destino piden las competencias que la app señala (sección 10.1). Los resultados se registran como en la prueba técnica (sección 12).
 
 **Ejemplos del catálogo, por validar** [C-52]:
 - *Limpieza → housekeeping en hoteles.* Los dos perfiles incluyen la limpieza de las áreas asignadas. Housekeeping agrega acondicionar habitaciones e interactuar con el huésped.
@@ -560,11 +560,29 @@ La idea sirve, pero nuestros datos son distintos, así que la fórmula se valida
 |---|---|---|
 | **El umbral**, que decide si una competencia "ya la tienes" | LinkedIn compara habilidades de su propia lista, de más de 41 000 [C-63]. Nosotros comparamos frases distintas, lo que dice la persona y los textos de los perfiles del MTPE, con embeddings, y cada modelo tiene su propia escala: en la prueba, EmbeddingGemma dio puntajes de 0,28 a 0,54, lejos del 0,8 de la propuesta (sección 12) | Con un set de pares de competencias marcados a mano como "es la misma" o "no es la misma", y con el modelo que se vaya a usar, se elige el umbral que mejor los separa y se anotan los aciertos y errores que deja (R33) |
 | **Los pesos**, cuánto importa cada competencia | LinkedIn los saca de sus datos [C-63]; para el Perú no tenemos algo así | En el prototipo todas pesan igual, para que "3 de 4" y "75 %" coincidan (D-052). Después se puede probar si conviene dar más peso a lo que más piden los avisos de la bolsa de trabajo |
-| **Las transiciones que salen** | LinkedIn también mide cuántos de sus miembros pasan de verdad de un empleo a otro [C-63]. En el Perú no existe una base de transiciones (sección 16) | Con un set de transiciones conocidas (D-042): las del catálogo [C-52], las que el MTPE considere válidas (pregunta 18) y los casos de los workshops, más pares absurdos, como cajero → operador de excavadora. Las conocidas tienen que salir arriba y las absurdas, abajo |
+| **Las transiciones que salen** | LinkedIn también mide cuántos de sus miembros pasan de verdad de un empleo a otro [C-63]. En el Perú no existe una base de transiciones, y encontrarlas es parte de la innovación (sección 16) | Con un set de transiciones que investiga el equipo (D-053): las que respaldan al menos dos de las tres fuentes de abajo, las del catálogo [C-52] y pares absurdos, como cajero → operador de excavadora. Las del set tienen que salir arriba y las absurdas, abajo |
 
 - **Dos cálculos con la misma fórmula.** El mapa (pantalla 3) compara una ocupación con otra, como LinkedIn. "Tienes 3 de 4" (pantallas 4 y 5) compara lo que confirmó la persona (D-012, D-039) con lo que pide la ocupación de destino o el empleo (D-052).
 - **Cuándo:** apenas estén cargadas las competencias de las cinco ocupaciones y antes de mostrar el mapa (sección 13, lun 26). Los resultados se registran como en la prueba técnica (sección 12).
-- **Insumos que se piden en los workshops del 24-10:** a Tether, qué modelo de embeddings conviene para comparar competencias en español (pregunta 19); al MTPE, qué transiciones considera válidas (pregunta 18).
+- **Insumo que se pide en los workshops del 24-10:** a Tether, qué modelo de embeddings conviene para comparar competencias en español (pregunta 19).
+
+**Cómo investigamos qué ocupaciones se parecen más (D-053).** Con tres fuentes que no usan la fórmula. Una transición entra al set si la respaldan al menos dos (propuesta de Claude, por confirmar):
+1. **Lo que piden los avisos:** qué ocupaciones piden competencias parecidas en la bolsa de trabajo del MTPE [C-64].
+2. **Lo que cuentan las personas:** en las entrevistas, si conocen a alguien que pasó de su ocupación a otra, y a cuál.
+3. **Referencias externas:** las transiciones que muestra LinkedIn Career Explorer para ocupaciones equivalentes [C-63].
+
+**Primer cruce con los avisos (24-10)** [C-64]: las ocupaciones que más se parecen a cada una de las cinco, de más a menos parecida, y un ejemplo de lo que falta.
+
+| Ocupación | Más parecidas según los avisos | Ejemplo de lo que falta |
+|---|---|---|
+| Limpieza | Camarera de piso en hoteles. Mantenimiento queda lejos | Preparar habitaciones y hacer las camas · para mantenimiento, usar herramientas eléctricas |
+| Auxiliar administrativo | Secretaria · empleado de oficina · asistente de gerencia bilingüe | Comunicarse por teléfono · digitalizar documentos |
+| Operador de almacén | Operario de carga y descarga · operario de montacargas · coordinador de inventario | Empaquetar mercancías · llevar un control preciso del inventario |
+| Cajero de supermercado | Auxiliar de tienda multifuncional · asistente de ventas · atención al cliente | Colocar mercancías en las estanterías · ventas activas y escucha activa |
+| Vendedor de tienda | Auxiliar de tienda multifuncional · grifero · impulsador | Cumplir objetivos de ventas · manejar una caja registradora |
+| Reponedor | Mercaderista · auxiliar de tienda multifuncional · asistente de ventas | Planificar el espacio de la tienda · ventas activas |
+
+Es un indicio de lo que piden las empresas, no de los cambios que la gente hace de verdad. Por eso se cruza con las otras dos fuentes.
 
 ---
 
@@ -581,7 +599,7 @@ La idea sirve, pero nuestros datos son distintos, así que la fórmula se valida
 | Centros de certificación autorizados | ⏳ Pendiente | — | [Directorio "Certifícate" del MTPE](https://mtpe.trabajo.gob.pe/certificatuscompetencias/certificate/). Hay más de 400 centros [C-33]. Curar los del oficio y territorio de la demo, verificando autorización, costo, lugar y contacto |
 | Cursos gratuitos CAPACITA-T | ⏳ Pendiente | — | [Catálogo oficial del MTPE](https://capacitacionlaboral.trabajo.gob.pe/cursos/). Un certificado de curso no equivale a una certificación de competencias |
 | Perfiles ocupacionales detallados (unidades de competencia y criterios) de las cinco ocupaciones y sus relacionadas | ⏳ Pendiente | — | El MTPE los publica en el [Catálogo Nacional de Perfiles Ocupacionales](https://www2.trabajo.gob.pe/el-ministerio-2/sector-empleo/dir-gen-form-cap-lab/c-n-p-o/estructura-del-c-n-p-o/), el enlace que dio en el Open Day [C-61]. Hay que bajarlos y estructurarlos para la base de conocimiento (D-042, R26). Para auxiliares administrativos, pedir el mapa funcional (sección 16, pregunta 17) |
-| Set de transiciones conocidas para validar | ⏳ Pendiente | — | Revisadas a mano y, si se puede, por el MTPE (pregunta 18). Sirve para medir si la app encuentra las conexiones correctas (D-042) |
+| Set de transiciones conocidas para validar | ⏳ En curso | — | Lo investiga el equipo con tres fuentes (D-053, sección 10.3); el primer cruce con los avisos se hizo el 24-10 [C-64]. Sirve para medir si la app encuentra las conexiones correctas (D-042) |
 | Empleos formales de ejemplo para la Red | ⏳ Pendiente | — | Datos **simulados** y rotulados, con empresas ficticias, para las cinco ocupaciones (D-038) |
 
 Reglas: `datos/fuentes/` no se edita; todo lo procesado sale de `datos/scripts/`.
@@ -666,9 +684,10 @@ La calidad de la voz a texto se mide con la **tasa de error por palabra (WER)**:
 ### Fase 2: Workshops (sáb 24-10)
 - [x] Reenfoque en las transiciones entre ocupaciones (24-10): lo confirmó Santiago (D-037 a D-042)
 - [ ] Contarle al equipo el reenfoque y ajustarlo con sus ideas
-- [ ] Entrevistas con el método del taller de investigación (docs/concurso/): de 3 a 5 personas de los tres grupos (sin empleo, informal y en planilla pero en riesgo), con las preguntas de los focos "reconocer lo que ya sabe hacer" y "el riesgo y la ruta hacia otra ocupación" [C-60]
+- [ ] Entrevistas con el método del taller de investigación (docs/concurso/): de 3 a 5 personas de los tres grupos (sin empleo, informal y en planilla pero en riesgo), con las preguntas de los focos "reconocer lo que ya sabe hacer" y "el riesgo y la ruta hacia otra ocupación" [C-60], y si conocen a alguien que pasó de su ocupación a otra, y a cuál (sección 10.3)
 - [ ] Confirmar si "Capacítate Perú", como lo llamó el taller, es la plataforma de capacitación laboral del MTPE que usa el plan
-- [ ] Pedir al MTPE el mapa funcional de auxiliares administrativos, los perfiles completos y las transiciones que consideran válidas (preguntas 17 y 18)
+- [ ] Pedir al MTPE el mapa funcional de auxiliares administrativos y los perfiles completos (pregunta 17). Las transiciones las investiga el equipo (D-053)
+- [ ] Investigar qué ocupaciones se parecen más a cada una de las cinco, con tres fuentes (sección 10.3, D-053). El primer cruce con los avisos se hizo el 24-10 [C-64]; faltan las entrevistas y las referencias externas
 - [x] Buscar una fuente confiable sobre automatización por ocupación (24-10): Foro Económico Mundial, Future of Jobs Report 2025 [C-57]
 - [ ] Pedir al MTPE o a Innova Ulima la presentación del Open Day en PDF (fuente de C-49 y C-50)
 - [ ] Revisar cómo conectar con Computrabajo y LinkedIn: si ofrecen alguna vía oficial o solo enlaces a sus búsquedas, respetando sus términos de uso
@@ -766,7 +785,7 @@ Si nadie del equipo programa, el código lo hacen Santiago, Claude y Codex, y De
 15. *(Ya no aplica al prototipo, D-038.)* Para Tether: ¿QVAC tiene, o tendrá, un modelo para comparar rostros o leer documentos? Hoy no trae reconocimiento facial [C-43].
 16. ¿Hay un entorno de pruebas de Empleos Perú, o de ID gob.pe para la versión real, que podamos usar en el concurso?
 17. ¿Pueden compartirnos el mapa funcional de auxiliares administrativos y los perfiles completos de las cinco ocupaciones, con unidades de competencia y criterios de desempeño?
-18. ¿Qué transiciones entre estas ocupaciones consideran válidas? Nos servirían para validar las conexiones (D-042).
+18. ~~¿Qué transiciones entre estas ocupaciones consideran válidas?~~ *Ya no se pregunta (D-053): las transiciones las investiga el equipo, porque encontrarlas es parte de la innovación. Si hay ocasión, se le muestran al MTPE las encontradas, con su sustento, para recibir comentarios.*
 19. Para Tether: ¿qué modelos de QVAC recomiendan para comparar textos de competencias y explicar conexiones en español con buena calidad?
 20. La presentación del MTPE dice "operador de almacén" y el taller, "reponedores y abastecedores": ¿cuál de las dos es la cuarta ocupación?
 
@@ -855,12 +874,13 @@ Si nadie del equipo programa, el código lo hacen Santiago, Claude y Codex, y De
 | D-050 | 24-10-2026 | El lado de la empresa pasa a ser visión para el pitch. El prototipo muestra vacantes reales de Empleos Perú para cada ocupación de destino y permite compartir el perfil con un enlace de solo lectura | Es más liviano para cuatro días (R28) y usa datos reales en lugar de simulados. Cambiaría las pantallas 6 y 7 de D-038 | Construir las pantallas de la empresa con datos simulados (D-038) | César (propuesta, 23-10) · **por confirmar** con Santiago y el equipo |
 | D-051 | 24-10-2026 | El prototipo es una web pensada para el celular, como sección del portal de gob.pe, y no una app para instalar | Las bases piden una integración al portal de empleo de gob.pe (sección 2), y una web se abre con un enlace, sin instalar nada (D-043) | App con Expo | Santiago (24-10) · vigente |
 | D-052 | 24-10-2026 | Se muestran las dos cosas: cuántas competencias tiene la persona de las que pide la ocupación o el empleo, y qué porcentaje representan ("3 de 4 competencias · 75 %"). Para que coincidan, en el prototipo todas las competencias pesan igual. El porcentaje se rotula como parte de las competencias pedidas, nunca como compatibilidad ni probabilidad de contratación. Ajusta D-015 | La fórmula de César da un porcentaje (sección 10.2) y el conteo es más fácil de entender; con pesos distintos, los dos números podrían contradecirse | Solo el conteo (D-015); solo el porcentaje | Santiago (24-10) · vigente. El peso igual y la forma de rotular son propuesta de Claude |
+| D-053 | 24-10-2026 | Las transiciones para validar la fórmula las investiga el equipo: buscamos qué ocupaciones se parecen más a cada una de las cinco, en vez de pedirle al MTPE la lista de las que considera válidas | El MTPE dijo que no existe una base de transiciones y que encontrarlas es parte de la innovación (sección 16) | Pedirle al MTPE las transiciones válidas (pregunta 18) | Santiago (24-10) · vigente. Las tres fuentes y la regla de dos de tres (sección 10.3) son propuesta de Claude, por confirmar |
 
 ---
 
 ## 18. Tabla de control de cifras
 
-Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C-43 (**22-10-2026**) y C-44 a C-51 (**23-10-2026**) y C-52 a C-63 (**24-10-2026**). Fuentes:
+Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C-43 (**22-10-2026**) y C-44 a C-51 (**23-10-2026**) y C-52 a C-64 (**24-10-2026**). Fuentes:
 - **INEI-EPEN:** INEI, *Comportamiento de los indicadores del mercado laboral a nivel nacional y en 27 ciudades, enero-diciembre 2025* (informe técnico, febrero 2026). <https://m.inei.gob.pe/media/MenuRecursivo/boletines/01-informe-tecnico-empleo-nacional.pdf>
 - **MTPE-EDO:** MTPE-DISEL, *Demanda ocupacional en Perú* (EDO al 2026, 26-01-2026). <https://cdn.www.gob.pe/uploads/document/file/9787299/7490464-peru_informe-edo-al-2026-26-01-2026.pdf>
 - **MTPE-CERT:** MTPE, nota de prensa del 02-04-2023. <https://www.gob.pe/institucion/mtpe/noticias/737109-mtpe-cerca-de-60-mil-personas-certificaron-formalmente-sus-competencias-laborales-en-el-pais>
@@ -954,6 +974,7 @@ Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C
 | C-61 | Presentación del MTPE: ejemplo de una persona con 5 años como cajera; solución imaginada como un mapa interactivo de ocupaciones con demanda afines al perfil; fuentes de información (perfiles y estándares como fuente principal, EDO, oferta de capacitación y estudios del INEI); las conexiones deben poder explicarse y sustentarse con información verificable; las cinco ocupaciones en orden de prioridad, con énfasis en supermercados y tiendas de ropa para cajeros; y los enlaces a los insumos, incluido el Catálogo Nacional de Perfiles Ocupacionales | (cualitativo) | OPEN-DAY | Diapositivas 7 a 11 y 15 a 16, y sus notas |
 | C-62 | Servidor HTTP de QVAC: `qvac serve --openai` (el alias `qvac serve openai` está obsoleto); escucha por defecto en 127.0.0.1, puerto 11434; un host que no sea local exige `--api-key` o `--api-key-file`; las llamadas deben traer un encabezado Host local, una IP, el host de escucha o uno permitido con `--allowed-host`, o reciben 403. Rutas compatibles con OpenAI: chat, embeddings, decisiones, RAG (files y vector stores), imágenes, video, transcripción, texto a voz y traducción de audio. QVAC tiene OCR (`@qvac/ocr-ggml`) y el modelo GTE Large de 1024 dimensiones | (cualitativo) | QVAC-CLI y QVAC-DOCS | Referencia de `qvac serve`, secciones "AI capabilities" y de seguridad del servidor; páginas de OCR y RAG de la documentación completa. Consultado el 24-10-2026 |
 | C-63 | LinkedIn Career Explorer: a partir del puesto más reciente, muestra posibles transiciones, las habilidades en común, las que habría que construir, empleos abiertos y miembros que pueden ayudar. Su "similitud de habilidades" va de 0 a 100 y refleja las habilidades en común y la importancia relativa de cada una en cada empleo, según el Skills Genome de LinkedIn. La popularidad de una transición sale de los cambios de puesto de sus miembros. Usa datos anónimos y agregados de los perfiles de más de 1000 millones de miembros, de los últimos 5 años, y mide más de 41 000 habilidades en más de 6000 puestos. Ejemplo: mesero de restaurante → especialista en atención al cliente, 62 | 0 a 100 / más de 1000 millones / más de 41 000 / más de 6000 / 62 | LINKEDIN-CE | Introducción, ejemplos y sección "Methodology" de la página. Consultado el 24-10-2026. En 2020, la prensa citó 71 para un par parecido (mesero → atención al cliente; TechXplore, 29-10-2020, <https://techxplore.com/news/2020-10-linkedin-tool-users-career-overlapping.html>): el puntaje cambia cuando LinkedIn actualiza sus datos |
+| C-64 | Ocupaciones que más se parecen a las cinco del MTPE según lo que piden los avisos (**cálculo propio**). Los avisos se agrupan por su ocupación ESCO y solo entran las que tienen 30 avisos o más. Cada ocupación se describe por la parte de sus avisos que pide cada competencia; las competencias que piden muchas ocupaciones pesan menos (frecuencia inversa), y la cercanía es la similitud coseno entre esas descripciones. Lo que falta son competencias que están entre las 10 más pedidas del destino y que piden menos del 10 % de los avisos del origen. Para limpieza no se cuentan otras variantes de limpieza | 198 ocupaciones comparadas. La más cercana a cada origen: limpieza → camarera de piso, 0,23 (mantenimiento, 0,09) · auxiliar administrativo → secretaria, 0,70 · almacén → carga y descarga, 0,79 · cajero → auxiliar de tienda multifuncional, 0,27 · vendedor → auxiliar de tienda multifuncional, 0,48 · reponedor → mercaderista, 0,45 | DATOS-MTPE (**cálculo propio**) | Campo ESCO de vacantes.csv y NOMBRECOMPETENCIA de competencias.csv, descargados el 23-10-2026. Orígenes: "operario de limpieza de edificios", "asistente administrativo", "operario de almacén", "cajero de supermercado", "asistente de ventas" y "reponedor". Los nombres de los destinos salen de los avisos de cada ocupación ESCO: por ejemplo, "camarero/camarera" agrupa avisos de camarera, housekeeper y cuartelero de hotel, y "multifuncional", de auxiliar de tienda. Es un indicio de demanda, no de transiciones reales |
 
 ---
 
@@ -1049,3 +1070,4 @@ Este registro únicamente documenta la revisión solicitada. No modifica las dec
 | 0.31 | 24-10-2026 | Propuesta técnica de César guardada en `docs/arquitectura/` y resumida en la nueva sección 10.2 (D-049, por confirmar). Su idea de dejar el lado de la empresa como visión y mostrar vacantes reales queda como D-050, por confirmar. Se verifican en la documentación de QVAC el servidor, sus opciones y las rutas que usa la propuesta (C-62). Nuevos riesgos R32 (falla en la demo) y R33 (umbral de similitud) | Santiago Calderón (con Claude) |
 | 0.32 | 24-10-2026 | Santiago resuelve dos diferencias con la propuesta de César: el prototipo será web (D-051) y se mostrarán el conteo y el porcentaje de cobertura (D-052, que ajusta D-015). Se actualizan las secciones 5.1, 6.2, 8.2, 10.2, 15 y 17 | Santiago Calderón (con Claude) |
 | 0.33 | 24-10-2026 | Santiago confirma la propuesta de César como base técnica concreta (D-049): es la implementación inicial del backend, que todavía no existe, y se conservan las validaciones, la privacidad y la corrección humana. La fórmula sale de LinkedIn Career Explorer, una app parecida a nuestra solución: se verifica su metodología (C-63) y la nueva sección 10.3 explica cómo validar la fórmula antes de mostrar resultados. Se actualizan el encabezado, el índice y las secciones 8.1, 10, 10.2, 13, 15, 17 y 18 | Santiago Calderón (con Claude) |
+| 0.34 | 24-10-2026 | Santiago decide que las transiciones para validar la fórmula las investiga el equipo, en vez de pedírselas al MTPE (D-053). En la sección 10.3 se proponen tres fuentes que no usan la fórmula y se registra el primer cruce con los avisos de la bolsa de trabajo (C-64). Se actualizan las secciones 5.3, 10.3, 11, 13, 16, 17 y 18 | Santiago Calderón (con Claude) |
