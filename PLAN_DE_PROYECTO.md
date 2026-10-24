@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.25 |
+| Versión | 0.26 |
 | Última actualización | 24-10-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 2: workshops (24-10).** Alcance reenfocado en las transiciones entre ocupaciones (v0.22) |
@@ -87,7 +87,7 @@ En el concurso es un prototipo, no un servicio oficial.
 - Open Day (23-10): el equipo aceptó la idea (D-036) y el MTPE presentó lo que espera del reto (sección 16).
 - Reenfoque en las transiciones entre ocupaciones, con la Red solo para empleos formales (v0.22, D-037 a D-042).
 
-**Lo que falta decidir.** No quedan decisiones marcadas **por confirmar** (sección 17). Con el equipo falta repartir los roles (sección 14) y cerrar el alcance de las siete pantallas (sección 13).
+**Lo que falta decidir.** Siguen **por confirmar** la zona de la demo (D-047) y cómo escalar sin certificado (D-048), en la sección 3. Con el equipo falta repartir los roles (sección 14) y cerrar el alcance de las siete pantallas (sección 13).
 
 ---
 
@@ -179,6 +179,39 @@ Requisitos que piden las bases:
 ### 3.5 Insight central
 
 El trabajador informal **sí tiene** lo que piden las empresas (experiencia, responsabilidad, oficio). Lo que le falta es **traducirlo** al lenguaje oficial y **probarlo**. El Estado ya tiene la forma de validarlo, la certificación, pero casi nadie llega a ella. En el Open Day, el MTPE sumó otra cara del problema: mucha gente no sabe a qué otras ocupaciones podría pasar con lo que ya sabe [C-49].
+
+### 3.6 Público objetivo (D-046)
+
+- **Usuario principal: personas sin estudios superiores** que aprendieron su oficio en la práctica y trabajan o han trabajado en una de las cinco ocupaciones (sección 5.5). Muchas trabajaron en negocios pequeños o informales. Usan el celular, pero poco la tecnología (D-043). Quieren ganar más, subir de puesto o cambiar de trabajo, y algunas temen perder el suyo por la automatización (D-044).
+- **Por qué este grupo:** la informalidad llega al 94,6 % entre quienes estudiaron hasta primaria y al 81,2 % entre quienes tienen secundaria [C-06], y el 77,9 % de los puestos nuevos que proyecta el MTPE solo exige hasta secundaria [C-16]. El empleo formal existe; lo que les falta es mostrar lo que saben. El 96,0 % de los hogares tiene celular [C-22].
+- **Usuario secundario:** empresas e instituciones que contratan en planilla para esas ocupaciones, como supermercados, hoteles, empresas de logística, oficinas y tiendas (D-038).
+- **Zona para la demo** (propuesta, **por confirmar**, D-047): Lima, que concentra la mayor parte de los avisos (sección 3.7).
+
+### 3.7 El mercado laboral de las cinco ocupaciones
+
+Avisos publicados en la bolsa de trabajo del MTPE entre 2022 y octubre de 2024 [C-55]. Son avisos pasados: muestran cómo se mueve el mercado, no vacantes abiertas.
+
+| Ocupación | Avisos (puestos) | En Lima | No piden experiencia | Sí la piden | Experiencia típica que piden | Lo que más piden |
+|---|---|---|---|---|---|---|
+| Vendedor (incluye ventas a domicilio y por teléfono) | 3 788 (40 342) | 1 956 | 21 % | 30 % | 6 meses | Atención y satisfacción del cliente, ventas activas, trabajo en equipo |
+| Personal de limpieza | 1 903 (10 122) | 1 173 | 8 % | 34 % | 6 meses | Desinfectar superficies, limpiar ambientes, manejar residuos |
+| Operador de almacén | 1 844 (8 996) | 1 105 | 8 % | 35 % | 1 año | Revisar productos, preparar y cargar pedidos, controlar el stock |
+| Auxiliar administrativo | 907 (1 188) | 363 | 3 % | 40 % | 1 año | Gestionar y archivar documentos, usar Microsoft Office |
+| Cajero | 656 (1 751) | 282 | 4 % | 40 % | 1 año | Atención al cliente, emitir facturas, llevar la caja |
+
+El resto de los avisos no precisa si pide experiencia. La experiencia típica es la mediana entre los avisos que sí la piden.
+
+**Qué muestra:**
+- Las empresas piden **experiencia y habilidades prácticas**, no certificados. Justo la experiencia informal es la que el trabajador no puede demostrar.
+- La experiencia que piden suele ser de 6 meses a 1 año.
+- El catálogo oficial tiene **niveles dentro de cada oficio**: por ejemplo, en caja se pasa de hacer transacciones a controlar las operaciones y luego a administrar el área; en almacén y en limpieza se llega a supervisar [C-56].
+
+**Cómo escalar sin necesidad de un certificado** (propuesta de Claude, **por confirmar**, D-048):
+1. **Subir dentro de su oficio:** el mapa muestra también el siguiente nivel de su ocupación y qué le falta para llegar.
+2. **Pasar a un oficio cercano,** con las transiciones de la sección 5.3 (D-044).
+3. **Mostrar su experiencia,** que es lo que más piden: en la pantalla 2, una pregunta simple, "¿Cuánto tiempo llevas haciéndolo?", y en la pantalla 5, "Este empleo pide 6 meses de experiencia: tú tienes más de 1 año".
+
+El certificado queda como un plus que suma confianza, no como requisito.
 
 ---
 
@@ -400,7 +433,7 @@ Sigue la numeración de las pantallas de la sección 5.1:
 
 | Criterio | Cómo lo cubrimos |
 |---|---|
-| Comprensión del reto (25 %) | Las transiciones al centro, como pidió el MTPE [C-49]; las cinco ocupaciones; datos oficiales verificados; insights del Open Day |
+| Comprensión del reto (25 %) | Público objetivo y mercado laboral definidos con datos (secciones 3.6 y 3.7); las transiciones al centro, como pidió el MTPE [C-49]; las cinco ocupaciones; datos oficiales verificados; insights del Open Day |
 | Prototipo (25 %) | MVP navegable de siete pantallas, pensado para gente que usa poco la tecnología (D-043): las cuatro del mapa funcionando con el catálogo real y QVAC, y la Red con empleos simulados y rotulados |
 | Creatividad (20 %) | Conexiones con sustento visible; empezar por las palabras de la persona; qué hacer para conseguir lo que falta; puente directo a empleos formales |
 | Viabilidad (20 %) | Datos oficiales (perfiles, demanda y bolsa de trabajo), capacitación y certificación que ya existen [C-33], Empleos Perú y componentes del Estado [C-45] [C-46] [C-47]; IA local factible (sección 12) |
@@ -746,12 +779,15 @@ Si nadie del equipo programa, el código lo hacen Santiago, Claude y Codex, y De
 | D-043 | 24-10-2026 | La app tiene que ser sumamente fácil e intuitiva para todo tipo de público, en especial para quienes no están muy conectados con la tecnología. Las reglas para aplicarlo están en la sección 4.2 | El MTPE pidió una herramienta útil, práctica y amigable [C-49]; la rúbrica evalúa qué tan fácil es usar el prototipo; y muchas personas de las cinco ocupaciones usan poco la tecnología | Diseñar primero para usuarios con experiencia digital | Santiago (24-10) · vigente; las reglas de la sección 4.2 son propuesta de Claude |
 | D-044 | 24-10-2026 | Transiciones para reinventarse: si un trabajo está cambiando, por ejemplo por la automatización de las cajas, la app muestra a qué ocupaciones relacionadas puede pasar la persona y qué competencias extra necesita, según lo que piden los avisos reales de la bolsa de trabajo. Primero van las transiciones cercanas, como cajero → auxiliar contable; las que exigen estudios largos, como contador, aparecen como metas a más largo plazo. El riesgo de automatización solo se menciona con una fuente confiable | Responde a la pregunta del reto, que habla de reinventarse en ocupaciones afines (sección 2). Los avisos reales permiten ver lo que falta incluso cuando no hay estándar del MTPE, como en contabilidad [C-53] | Mostrar solo ocupaciones del catálogo; anunciar que una ocupación desaparecerá sin fuente | Santiago (24-10) · vigente. Falta la fuente sobre automatización (R30) |
 | D-045 | 24-10-2026 | Según las habilidades y los oficios que la IA reconoce, la app conecta a la persona también con ofertas de Computrabajo y LinkedIn, además de Empleos Perú | Idea de Santiago. En el Open Day, el MTPE mencionó que esas plataformas sirven (sección 16). Amplía las oportunidades sin construir una bolsa propia para todo | Solo empleos publicados en nuestra app | Santiago (24-10) · vigente. Cómo conectar, con enlaces a sus búsquedas o con una vía oficial, se verifica respetando sus términos de uso (sección 13, R31) |
+| D-046 | 24-10-2026 | Público objetivo: personas sin estudios superiores que aprendieron su oficio en la práctica, en las cinco ocupaciones; las empresas que contratan para ellas son el usuario secundario (sección 3.6) | La informalidad es mayor con menos estudios [C-06], y la mayoría de los puestos nuevos solo pide hasta secundaria [C-16] | Público general; personas con estudios superiores | Santiago (24-10) · vigente. El detalle de la sección 3.6 es propuesta de Claude |
+| D-047 | 24-10-2026 | La demo se centra en Lima | Lima concentra la mayor parte de los avisos de las cinco ocupaciones [C-55] | Otra región; todo el país | Claude (propuesta) · **por confirmar** |
+| D-048 | 24-10-2026 | Escalar sin certificado de tres formas: subir de nivel dentro del mismo oficio, pasar a un oficio cercano y mostrar el tiempo de experiencia, con una pregunta en la pantalla 2 que se compara con lo que pide cada empleo | Las empresas piden experiencia y habilidades prácticas, no certificados [C-55], y el catálogo tiene niveles dentro de cada oficio [C-56] | Que el certificado sea el único camino | Claude (propuesta) · **por confirmar** |
 
 ---
 
 ## 18. Tabla de control de cifras
 
-Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C-43 (**22-10-2026**) y C-44 a C-51 (**23-10-2026**) y C-52 a C-54 (**24-10-2026**). Fuentes:
+Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C-43 (**22-10-2026**) y C-44 a C-51 (**23-10-2026**) y C-52 a C-56 (**24-10-2026**). Fuentes:
 - **INEI-EPEN:** INEI, *Comportamiento de los indicadores del mercado laboral a nivel nacional y en 27 ciudades, enero-diciembre 2025* (informe técnico, febrero 2026). <https://m.inei.gob.pe/media/MenuRecursivo/boletines/01-informe-tecnico-empleo-nacional.pdf>
 - **MTPE-EDO:** MTPE-DISEL, *Demanda ocupacional en Perú* (EDO al 2026, 26-01-2026). <https://cdn.www.gob.pe/uploads/document/file/9787299/7490464-peru_informe-edo-al-2026-26-01-2026.pdf>
 - **MTPE-CERT:** MTPE, nota de prensa del 02-04-2023. <https://www.gob.pe/institucion/mtpe/noticias/737109-mtpe-cerca-de-60-mil-personas-certificaron-formalmente-sus-competencias-laborales-en-el-pais>
@@ -831,6 +867,8 @@ Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C
 | C-52 | Perfiles relacionados en la matriz para los ejemplos de Carmen y Luis (**cálculo propio**): Servicios de Limpieza (M2981001) y Operaciones de Housekeeping (I2555002) comparten la limpieza de las áreas asignadas, y housekeeping agrega acondicionar habitaciones e interactuar con el cliente. Caja en Establecimientos Comerciales (G2347002) y Operaciones de Caja en Entidades Financieras (K2764001) comparten ejecutar y controlar operaciones de caja, y la financiera agrega las operaciones de bóveda | (cualitativo) | MTPE-MATRIZ (**cálculo propio**) | Descripciones de los estándares en `datos/procesados/mtpe_estandares_competencia.json`, vigentes al 20-10-2026. Es una lectura de una línea por estándar: el sustento completo requiere los perfiles detallados (R26) |
 | C-53 | Avisos de la bolsa de trabajo con "auxiliar contable", "asistente contable", "asistente de contabilidad" o "auxiliar de contabilidad" en el nombre / con "cajero" o "cajera" (**cálculo propio**), y competencias más pedidas en cada grupo. Auxiliar o asistente contable: archivar documentos, organizar los documentos de la empresa, gestionar cuentas, utilizar sistemas administrativos, conservar la documentación financiera y preparar estados financieros. Cajero: servicio al cliente, comunicarse con los clientes, emitir facturas de venta, llevar la caja, contar el dinero y llevar registro de transacciones financieras. La matriz del MTPE no tiene estándares que mencionen contabilidad | 773 / 656 avisos | DATOS-MTPE y MTPE-MATRIZ (**cálculo propio**) | Búsqueda en NOMBREAVISO de los archivos descargados el 23-10-2026 y conteo de NOMBRECOMPETENCIA por aviso; búsqueda de "contab", "tesorer" y "facturaci" en la matriz. Es un indicio: un aviso puede nombrar el puesto de otra forma |
 | C-54 | Reglas de las bases sobre los proyectos: no se permite concursar con ideas premiadas en emprendimientos o startups de otras incubadoras o de la Universidad de Lima; los proyectos deben seguir los procedimientos y formatos definidos durante el concurso; las propuestas deben resolver los retos asignados y respetar los derechos de autor y la propiedad intelectual de terceros. No hay una regla sobre el trabajo previo | (cualitativo) | BASES | Sección "Sobre los proyectos" |
+| C-55 | Avisos de la bolsa de trabajo por ocupación, de 2022 a octubre de 2024 (**cálculo propio**): avisos y puestos, avisos en Lima, porcentaje que no pide experiencia y que sí la pide, mediana de experiencia pedida entre los que la piden, y competencias más pedidas | Vendedor 3 788 (40 342), Lima 1 956, 21 % / 30 %, 6 meses · Limpieza 1 903 (10 122), Lima 1 173, 8 % / 34 %, 6 meses · Almacén 1 844 (8 996), Lima 1 105, 8 % / 35 %, 12 meses · Auxiliar administrativo 907 (1 188), Lima 363, 3 % / 40 %, 12 meses · Cajero 656 (1 751), Lima 282, 4 % / 40 %, 12 meses | DATOS-MTPE (**cálculo propio**) | Búsqueda en NOMBREAVISO (limpieza; auxiliar o asistente administrativo; almacén; cajero o cajera; vendedor, asesor o promotor de ventas) y campos VACANTES, DEPARTAMENTO, SINEXPERIENCIA, TIEMPOEXPERIENCIA y TIPOTIEMPOEXPERIENCIA de los archivos descargados el 23-10-2026. Es un indicio: un aviso puede nombrar el puesto de otra forma |
+| C-56 | Niveles de competencia dentro de los perfiles de la matriz (**cálculo propio**): Caja en Establecimientos Comerciales, G2347002-1 y -2 en nivel 2 y -3 (administrar el área de caja) en nivel 3; Operaciones de Almacén, H2452001-1 y -2 en nivel 2 y -3 (supervisar) en nivel 3; Servicios de Limpieza, M2981001-1 en nivel 1 y -2 (supervisar) en nivel 2; Operaciones de Housekeeping, I2555002 en nivel 1, y Gestión de las operaciones de housekeeping, I2555004 en nivel 3 | (cualitativo) | MTPE-MATRIZ (**cálculo propio**) | Campo nivel_competencia de `datos/procesados/mtpe_estandares_competencia.json`, vigentes al 20-10-2026 |
 
 ---
 
@@ -918,3 +956,4 @@ Este registro únicamente documenta la revisión solicitada. No modifica las dec
 | 0.23 | 24-10-2026 | Idea de Santiago: conectar a la persona también con ofertas de Computrabajo y LinkedIn según las habilidades que reconoce la IA (D-045), con su riesgo R31. Hoja de una página (versión 7) reescrita con el nuevo enfoque: lo que pidió el Ministerio, las siete pantallas, una transición de ejemplo (Carmen), la de un cajero que se reinventa con datos de avisos reales (Luis) y un guion de 1 minuto. Se actualizan las secciones 6.1, 6.2, 15 y 17, y el guion del Open Day | Santiago Calderón (con Claude) |
 | 0.24 | 24-10-2026 | La hoja de una página se publica para el equipo en <https://pasaporte-de-oficio.vercel.app>, en el equipo de Vercel velcore de Santiago (su único espacio en Vercel), marcada para que los buscadores no la muestren. La fuente está en `~/Developer/pasaporte-de-oficio/fuente/`, fuera del repositorio. Se actualiza la sección 13 y el guion del Open Day | Santiago Calderón (con Claude) |
 | 0.25 | 24-10-2026 | Trabajo previo: las bases no lo prohíben (C-54), y Santiago indicó en la inscripción que venía a reforzar un proyecto en el que ya trabajaba. Se reformula la pregunta 5 para confirmarlo en los workshops, se actualiza R7 y se anota que la licencia de los datos abiertos obliga a citar al MTPE. Se actualizan las secciones 2, 11, 15, 16 y 18 | Santiago Calderón (con Claude) |
+| 0.26 | 24-10-2026 | Público objetivo definido por Santiago: personas sin estudios superiores que aprendieron su oficio en la práctica (D-046). Nueva sección 3.7 con el mercado laboral de las cinco ocupaciones según los avisos reales (C-55) y los niveles del catálogo (C-56). Claude propone centrar la demo en Lima (D-047) y escalar sin certificado de tres formas (D-048), ambas por confirmar | Santiago Calderón (con Claude) |
