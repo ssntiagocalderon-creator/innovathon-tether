@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.22 |
+| Versión | 0.23 |
 | Última actualización | 24-10-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 2: workshops (24-10).** Alcance reenfocado en las transiciones entre ocupaciones (v0.22) |
@@ -312,13 +312,13 @@ Si no hay ninguna opción compatible, la app lo dice y ofrece ajustar las condic
 
 Publican empresas e instituciones que contratan **en planilla, con seguridad social** [C-34], y no se pide RUC [C-37]. No hay servicios entre personas: esa parte queda para una versión posterior (sección 9). Ejemplos con las cinco ocupaciones: un hotel que busca personal de housekeeping, un supermercado que busca cajeros o una empresa de logística que busca operadores de almacén.
 
-En el concurso, los empleos son simulados y se rotulan así. La demanda real sale de los avisos de la bolsa de trabajo del MTPE, y cada transición tiene un botón para ver ofertas en Empleos Perú y, si es posible, en otras plataformas (D-035).
+En el concurso, los empleos son simulados y se rotulan así. La demanda real sale de los avisos de la bolsa de trabajo del MTPE, y cada transición tiene un botón para ver ofertas en Empleos Perú, Computrabajo y LinkedIn, con la ocupación y la zona de la persona (D-035, D-045).
 
 ### 6.2 Flujo
 
 Sigue la numeración de las pantallas de la sección 5.1:
 
-5. **Empleos para ti.** El trabajador ve empleos de su ocupación y de las ocupaciones de su mapa, con cuántas de las competencias pedidas tiene ("tienes 3 de las 4") y cuáles le faltan, enlazadas a cómo conseguirlas (sección 5.4). Puede activar avisos por ocupación y zona, y postular.
+5. **Empleos para ti.** El trabajador ve empleos de su ocupación y de las ocupaciones de su mapa, con cuántas de las competencias pedidas tiene ("tienes 3 de las 4") y cuáles le faltan, enlazadas a cómo conseguirlas (sección 5.4). Puede activar avisos por ocupación y zona, y postular. También puede abrir ofertas de esos trabajos en Empleos Perú, Computrabajo o LinkedIn (D-045).
 6. **Publicar un empleo.** La empresa describe el puesto con sus palabras. Con el mismo traductor de la Parte 1, la IA propone las competencias oficiales que se requieren, y la empresa las confirma o corrige (D-028). También indica la zona, las condiciones y si exige certificación.
 7. **Ver postulantes y elegir.** La empresa ve a quienes postularon, con su pasaporte, en orden de llegada. Ninguna IA elige ni ordena a las personas (D-025). Al elegir a alguien, recibe sus datos de contacto; el DNI se lo pide directamente al contratarlo, como en cualquier empleo (D-033).
 
@@ -650,6 +650,7 @@ Si nadie del equipo programa, el código lo hacen Santiago, Claude y Codex, y De
 | R28 | Querer abarcar demasiado y quedar flojos en todo | Media / alto | Alcance fijo de siete pantallas (secciones 5.1 y 6.2); lo demás va a la visión a futuro (sección 9); cada pantalla nueva se decide con el equipo |
 | R29 | Que la app sea difícil para personas que usan poco la tecnología | Media / alto | Reglas de D-043 (sección 4.2); pruebas con al menos 3 personas de las cinco ocupaciones, incluida alguien que usa poco la tecnología (sección 13) |
 | R30 | Afirmar sin sustento que una ocupación va a desaparecer por la automatización | Media / alto | Mencionarlo solo con una fuente confiable citada, sin fechas ni porcentajes inventados; si no hay fuente, no se muestra (D-044) |
+| R31 | Que Computrabajo o LinkedIn no permitan conectarse con la app | Media / medio | Usar enlaces a sus búsquedas públicas, sin copiar sus datos; si tampoco se puede, quedan Empleos Perú y los datos abiertos del MTPE (D-045) |
 
 ---
 
@@ -743,6 +744,7 @@ Si nadie del equipo programa, el código lo hacen Santiago, Claude y Codex, y De
 | D-042 | 24-10-2026 | Cada conexión entre ocupaciones muestra su sustento: las competencias que se comparten y las que faltan, con el texto y el código del perfil oficial, y una explicación simple de la IA. Se valida con un set de transiciones conocidas revisadas a mano y, cuando se procesen, con los avisos de la bolsa de trabajo | El MTPE pidió sustento técnico y mecanismos de validación [C-49]. En la prueba, la similitud sola dio conexiones absurdas (sección 12) | Mostrar conexiones sin explicar de dónde salen; un porcentaje de similitud | Claude (propuesta), aprobada por Santiago (24-10) · vigente |
 | D-043 | 24-10-2026 | La app tiene que ser sumamente fácil e intuitiva para todo tipo de público, en especial para quienes no están muy conectados con la tecnología. Las reglas para aplicarlo están en la sección 4.2 | El MTPE pidió una herramienta útil, práctica y amigable [C-49]; la rúbrica evalúa qué tan fácil es usar el prototipo; y muchas personas de las cinco ocupaciones usan poco la tecnología | Diseñar primero para usuarios con experiencia digital | Santiago (24-10) · vigente; las reglas de la sección 4.2 son propuesta de Claude |
 | D-044 | 24-10-2026 | Transiciones para reinventarse: si un trabajo está cambiando, por ejemplo por la automatización de las cajas, la app muestra a qué ocupaciones relacionadas puede pasar la persona y qué competencias extra necesita, según lo que piden los avisos reales de la bolsa de trabajo. Primero van las transiciones cercanas, como cajero → auxiliar contable; las que exigen estudios largos, como contador, aparecen como metas a más largo plazo. El riesgo de automatización solo se menciona con una fuente confiable | Responde a la pregunta del reto, que habla de reinventarse en ocupaciones afines (sección 2). Los avisos reales permiten ver lo que falta incluso cuando no hay estándar del MTPE, como en contabilidad [C-53] | Mostrar solo ocupaciones del catálogo; anunciar que una ocupación desaparecerá sin fuente | Santiago (24-10) · vigente. Falta la fuente sobre automatización (R30) |
+| D-045 | 24-10-2026 | Según las habilidades y los oficios que la IA reconoce, la app conecta a la persona también con ofertas de Computrabajo y LinkedIn, además de Empleos Perú | Idea de Santiago. En el Open Day, el MTPE mencionó que esas plataformas sirven (sección 16). Amplía las oportunidades sin construir una bolsa propia para todo | Solo empleos publicados en nuestra app | Santiago (24-10) · vigente. Cómo conectar, con enlaces a sus búsquedas o con una vía oficial, se verifica respetando sus términos de uso (sección 13, R31) |
 
 ---
 
@@ -911,3 +913,4 @@ Este registro únicamente documenta la revisión solicitada. No modifica las dec
 | 0.20 | 24-10-2026 | Open Day: el equipo aceptó la idea (D-036) y se registran los insights del MTPE y de Innova Ulima a partir de las fotos de Santiago (C-49 y C-50). El MTPE centra el reto en las transiciones entre ocupaciones y pide como mínimo elegir una ocupación, ver las relacionadas y las competencias que las conectan, empezando por cinco ocupaciones; cuatro tienen perfiles vigentes en la matriz (C-51). Claude propone reenfocar el prototipo (D-037, por confirmar). R1 se resuelve y R2 ocurrió. Se actualizan las secciones 1, 2, 13, 15, 16 y 17 | Santiago Calderón (con Claude) |
 | 0.21 | 24-10-2026 | Santiago aclara su nota del Open Day: el MTPE mencionó que plataformas como Computrabajo y LinkedIn sirven, y él entiende que podría servir conectarlas con la solución. D-037 (por confirmar) incluye conectar las transiciones con vacantes reales de esas plataformas en lugar de una bolsa propia. Nueva tarea en la Fase 2. Se actualizan las secciones 13, 16 y 17 | Santiago Calderón (con Claude) |
 | 0.22 | 24-10-2026 | **Reenfoque en las transiciones entre ocupaciones**, confirmado por Santiago a partir de lo que pidió el MTPE en el Open Day (D-037). La Red sigue solo para empleos formales en planilla (D-038); primero se elige la ocupación y luego se escribe brevemente qué sabe hacer, guiada por ejemplos (D-039); se empieza con las cinco ocupaciones del MTPE (D-040); en cada transición, la app dice qué hacer para conseguir lo que falta, idea de un compañero del equipo (D-041); cada conexión muestra su sustento y se valida (D-042); la app ayuda a reinventarse si un trabajo está cambiando, por ejemplo por la automatización (D-044); y tiene que ser sumamente fácil de usar, también para quien usa poco la tecnología (D-043). La Parte II se reescribe con siete pantallas, y su versión anterior queda en `docs/historial/parte_II_v0.21.md`. Servicios entre personas, identidad, reputación y RUC quedan fuera del prototipo, sin borrarse (sección 9). Se resuelven o cierran D-024, D-026, D-027 y D-028; nuevas fuentes C-52 y C-53; riesgos R26 a R30; preguntas 17 a 19. Se actualizan las secciones 1 a 16, el README y el guion del Open Day | Santiago Calderón (con Claude) |
+| 0.23 | 24-10-2026 | Idea de Santiago: conectar a la persona también con ofertas de Computrabajo y LinkedIn según las habilidades que reconoce la IA (D-045), con su riesgo R31. Hoja de una página (versión 7) reescrita con el nuevo enfoque: lo que pidió el Ministerio, las siete pantallas, una transición de ejemplo (Carmen), la de un cajero que se reinventa con datos de avisos reales (Luis) y un guion de 1 minuto. Se actualizan las secciones 6.1, 6.2, 15 y 17, y el guion del Open Day | Santiago Calderón (con Claude) |

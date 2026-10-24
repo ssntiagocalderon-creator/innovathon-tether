@@ -1,6 +1,6 @@
 # Pitch de 1 minuto: Open Day (23-10-2026)
 
-> Este guion se usó en el Open Day del 23-10. Desde la v0.22 del plan, el enfoque cambió a las transiciones entre ocupaciones (D-037): el pitch del Demo Day se arma con el nuevo enfoque.
+> Este guion se usó en el Open Day del 23-10. Desde la v0.22 del plan, el enfoque cambió a las transiciones entre ocupaciones (D-037): el pitch del Demo Day se arma con el nuevo enfoque. La hoja de una página ya tiene el nuevo enfoque y un guion de 1 minuto actualizado (versión 7, 24-10).
 
 Sirve para presentar la propuesta a los compañeros de equipo cuando se formen los grupos. No es el pitch oficial: el que se califica es el del Demo Day (3 minutos, 30-10), y se arma con el equipo durante la semana.
 
