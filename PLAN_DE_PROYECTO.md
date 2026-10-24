@@ -2,10 +2,10 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.19 |
-| Última actualización | 22-10-2026 |
+| Versión | 0.20 |
+| Última actualización | 24-10-2026 |
 | Responsable del documento | Santiago Calderón |
-| Estado del proyecto | **Fase 0: preparación** (antes del Open Day del 23-10) |
+| Estado del proyecto | **Fase 1: equipo formado.** Open Day hecho el 23-10; workshops el 24-10 |
 | Repositorio | `ssntiagocalderon-creator/innovathon-tether` (privado) |
 
 ## Cómo leer y auditar este documento
@@ -84,8 +84,9 @@ En el concurso es un prototipo, no un servicio oficial.
 - Reputación que se gana trabajando y reglas de entrada a la Red (v0.6 y v0.7), ejemplos de pedidos (v0.11) y regla del RUC (v0.12).
 - Segunda auditoría de Codex, sobre el plan v0.7 (sección 19.4).
 - Pitch de 1 minuto y hoja de una página para el Open Day (v0.10).
+- Open Day (23-10): el equipo aceptó la idea (D-036) y el MTPE presentó lo que espera del reto (sección 16).
 
-**Lo que falta decidir.** Varias reglas de la Red están marcadas **por confirmar** en el registro de decisiones (sección 17): D-024, D-027 y D-028, y la calificación de ida y vuelta en D-026.
+**Lo que falta decidir.** Lo más importante es D-037: si el prototipo se centra en las transiciones entre ocupaciones, que es lo que el MTPE fijó como mínimo en el Open Day (sección 16). Además siguen **por confirmar** en el registro de decisiones (sección 17) D-024, D-027 y D-028, y la calificación de ida y vuelta en D-026.
 
 ---
 
@@ -101,6 +102,7 @@ En el concurso es un prototipo, no un servicio oficial.
 | Asistencia | Para recibir constancias se exige al menos el 80 % de participación y presentar el proyecto final |
 | Propiedad intelectual | Los participantes conservan la titularidad; la Ulima puede difundir la solución mencionando al equipo |
 | Premios por equipo | 1.º USDT 1000 · 2.º USDT 600 · 3.º USDT 500. Se pagan en una billetera virtual y, según las bases, no se pueden retirar ni transferir a cuentas bancarias |
+| Entregables | Un mockup, el PPT del pitch y un MVP navegable. Innova Ulima pidió tener en cuenta el trabajo en equipo, el entendimiento del desafío y que la solución se base en datos [C-50] |
 
 ### Cronograma oficial
 
@@ -108,7 +110,7 @@ En el concurso es un prototipo, no un servicio oficial.
 |---|---|---|
 | hasta 20-10, 23:59 | Inscripción individual (**Santiago inscrito el 20-10**) | Formulario Zoho |
 | 21-10 | Anuncio de registrados confirmados | Las bases no indican el medio |
-| vie 23-10, 16–18 h | **Open Day:** el MTPE expone los insights del reto y se arman los equipos | Torre O2, piso 10 |
+| vie 23-10, 16–18 h | **Open Day:** el MTPE expone los insights del reto y se arman los equipos (**hecho**; sección 16) | Torre O2, piso 10 |
 | sáb 24-10, 9–16 h | **Workshops** con facilitadores de Innova Ulima y Tether | Torre O2, piso 10 |
 | lun 26 a jue 29-10 | **Desarrollo** + mentorías virtuales | Zoom / coworking |
 | vie 30-10, 9–13 h | **Demo Day:** pitch de 3 min + preguntas del jurado | Torre O2, piso 10 |
@@ -598,14 +600,16 @@ La calidad de la voz a texto se mide con la **tasa de error por palabra (WER)**:
 - [x] Auditoría del plan vigente v0.7, incluida la Red de oportunidades y la formalización (22-10). [Informe y acciones propuestas](docs/auditoria/12_AUDITORIA_PLAN_PROYECTO.md); registro en sección 19.4. No implica implementación ni adopción automática de recomendaciones.
 
 ### Fase 1: Open Day (vie 23-10)
-- [ ] Escuchar los insights del MTPE y anotarlos en este plan (sección 16)
+- [x] Escuchar los insights del MTPE y anotarlos en este plan (sección 16) (23-10)
 - [ ] Hacer las preguntas abiertas (sección 16)
-- [ ] Presentar la idea al equipo y decidir juntos (registrar como decisión)
+- [x] Presentar la idea al equipo y decidir juntos (23-10): el equipo aceptó la idea (D-036)
 - [ ] Presentar al equipo las dos partes de la app y las decisiones por confirmar (sección 17)
 - [ ] Revisar con el equipo las recomendaciones pendientes de la auditoría (sección 19.2) y los hallazgos AP-02 a AP-12 de la auditoría del plan (sección 19.4), y registrar cuáles se adoptan
 - [ ] Repartir roles (sección 14) e invitar al equipo al repositorio
 
 ### Fase 2: Workshops (sáb 24-10)
+- [ ] Decidir con el equipo el reenfoque en las transiciones entre ocupaciones (D-037)
+- [ ] Pedir al MTPE o a Innova Ulima la presentación del Open Day en PDF (fuente de C-49 y C-50)
 - [ ] Validar el flujo con facilitadores de Innova Ulima y Tether
 - [ ] Resolver dudas técnicas de QVAC con Tether
 - [ ] Decidir con el equipo qué parte de la Red se construye y qué se simula
@@ -644,8 +648,8 @@ Si nadie del equipo programa, el código lo hacen Santiago, Claude y Codex, y De
 
 | # | Riesgo | Probabilidad / impacto | Mitigación |
 |---|---|---|---|
-| R1 | El equipo prefiere otra idea | Media / alto | Llevar la idea con datos, pero co-crear; la investigación y los datos sirven para cualquier variante |
-| R2 | Los insights del MTPE cambian el foco | Media / medio | No construir el producto antes del Open Day (D-002) |
+| R1 | El equipo prefiere otra idea | **Resuelto el 23-10** / alto | El equipo aceptó la idea (D-036). Antes: llevarla con datos y co-crear |
+| R2 | Los insights del MTPE cambian el foco | **Ocurrió el 23-10** / alto | El MTPE centró el reto en las transiciones entre ocupaciones (sección 16). Se propone reenfocar el prototipo (D-037). Como no se construyó el producto antes (D-002), no hay código que rehacer |
 | R3 | La IA local se equivoca al relacionar competencias | Alta con 4B (comprobado); con 8B, sin medir (solo 2 casos) / alto | La persona revisa y corrige (D-004, D-012); 8B como candidato (D-010); búsqueda por perfil; set de pruebas con respuestas correctas |
 | R4 | Oficios sin estándar oficial | Alta (indicio: C-24) / medio | Derecho a no encajar (D-011); ocupación puente solo como exploración; a futuro, datos agregados para el MTPE |
 | R5 | Audio real con ruido, acento o lenguas originarias | Media / alto | Probar con voces reales; alternativa por texto; preguntar por quechua en el Open Day |
@@ -692,7 +696,24 @@ Si nadie del equipo programa, el código lo hacen Santiago, Claude y Codex, y De
 15. Para Tether: ¿QVAC tiene, o tendrá, un modelo para comparar rostros o leer documentos? Hoy no trae reconocimiento facial [C-43].
 16. ¿Hay un entorno de pruebas de ID gob.pe o de Empleos Perú que podamos usar en el concurso?
 
-**Insights del Open Day:** *(completar el 23-10)*
+**Insights del Open Day (23-10-2026).** Lo que presentaron el MTPE e Innova Ulima [C-49] [C-50], resumido, y lo que anotó Santiago:
+
+- **El centro del reto son las transiciones entre ocupaciones.** El MTPE pide una solución que identifique y visualice posibles transiciones entre ocupaciones, a partir de las competencias que la persona ya tiene y de las que tendría que fortalecer o desarrollar. Lo plantea como hacer visibles las conexiones entre ocupaciones: "no es solo recomendar otro trabajo".
+- **Lo que no se ve:** mucha gente no sabe en qué otras ocupaciones podría trabajar con lo que ya sabe, y la experiencia informal es difícil de demostrar.
+- **Una transición no depende solo de las competencias.** También cuentan la demanda laboral en su territorio, la capacitación accesible y el perfil vocacional y los intereses de la persona.
+- **Lo que esperan, en cinco pasos:** identificar las competencias de la persona; descubrir conexiones con otras ocupaciones; ver qué competencias se aprovechan y cuáles hay que fortalecer; visualizar las transiciones posibles; y sumar de a pocos la demanda territorial y la capacitación.
+- **Mínimo esperado, un prototipo funcional:** elegir una ocupación, identificar ocupaciones relacionadas y entender qué competencias sustentan esa conexión. No se espera cubrir todas las ocupaciones del Perú; basta un grupo acotado de perfiles.
+- **Ocupaciones para empezar:** personal de limpieza, auxiliares administrativos (con un mapa funcional), operador de almacén, cajeros y vendedores de tiendas. Cuatro tienen perfiles o estándares vigentes en la matriz que ya procesamos; para auxiliares administrativos solo aparece un perfil cercano, Compras-Adquisiciones [C-51].
+- **Respuestas del MTPE a preguntas frecuentes:** no existe una base de transiciones, y encontrarlas es parte de la innovación; dos ocupaciones se relacionan por las competencias que comparten y las que no, y hay que mostrar sustento técnico y mecanismos de validación; se puede armar una base de conocimiento propia estructurando la información oficial; la demanda y la capacitación son deseables, pero la prioridad es la conexión entre ocupaciones; y la IA puede identificar competencias de forma preliminar, pero eso no es una evaluación ni una certificación.
+- **Lo que podrían desarrollar los equipos, según el MTPE:** procesar los perfiles ocupacionales para compararlos, usar IA para encontrar conexiones según las competencias, una herramienta interactiva que muestre qué competencias se comparten, cuáles faltan y las rutas de transición, y vincular de a pocos la demanda y la capacitación.
+- **Innova Ulima:** los entregables son un mockup, el PPT del pitch y un MVP navegable. La rúbrica es la misma de las bases (sección 2) [C-50].
+- **Notas de Santiago en la charla:** se espera algo declarativo, y la solución no tiene que validar necesariamente lo que dice el usuario. Está dirigida a la ciudadanía, no al personal del Ministerio. También anotó "Computrabajo, LinkedIn, redes de trabajo sirven": *falta aclarar qué se dijo exactamente*.
+
+**Qué cambia para nuestra propuesta** (análisis de Claude; la decisión es D-037, por confirmar):
+- **Lo que ya encaja:** identificar las competencias con las palabras de la persona (Parte 1), que la IA no certifique (D-014), el derecho a no encajar (D-011) y los datos de demanda y capacitación que ya tenemos (secciones 10.1 y 11).
+- **Lo que cambia de peso:** las opciones cercanas (Parte 1, paso 5), que hoy son un paso secundario y "solo exploración", pasarían a ser el centro del prototipo, con sustento técnico y un mecanismo de validación. La Red de oportunidades no es lo que pide el MTPE: pasaría a visión a futuro, o a una versión liviana que muestre vacantes reales para la ocupación de destino (sección 10.1).
+- **Lo que quedaría fuera del prototipo** si se aprueba D-037: las reglas de identidad, reputación y RUC de la Red (D-022, D-029, D-030 y D-032 a D-034). Quedan registradas para una versión posterior.
+- **Ejemplos:** la demo usaría las cinco ocupaciones del MTPE en lugar de costura, carpintería y celulares (D-031).
 
 ---
 
@@ -737,12 +758,14 @@ Si nadie del equipo programa, el código lo hacen Santiago, Claude y Codex, y De
 | D-033 | 22-10-2026 | Qué ve quien publica, según el momento: al postular, foto, nombre completo, zonas donde el trabajador busca trabajo, nivel de identidad, competencias y reputación, sin DNI; cuando lo contrata y el trabajador confirma que va, además sus datos de contacto y su número de DNI, solo hasta que termina el trabajo; al llegar, quien contrata revisa el DNI físico y confirma en la app que es la persona del perfil; si es un empleo, la empresa pide el DNI directamente. Nunca se muestran la dirección ni la fecha de nacimiento | Quien contrata necesita saber a quién recibe, pero el DNI a la vista de todos los que reciben una postulación facilitaría la suplantación y la recolección de datos (R24). La ley pide que los datos sean adecuados, relevantes y no excesivos para su finalidad [C-41]. Como contratar en la app es solo un clic (D-027), el DNI aparece cuando los dos aceptaron, con aviso previo al trabajador y solo para un cliente que también registró su DNI | DNI visible en el perfil; mostrar solo los últimos 3 dígitos del DNI; mostrar dónde vive el trabajador | Santiago (nombre completo, zonas donde busca trabajo, DNI solo al contratar y revisión al llegar) y Claude (sin DNI antes de contratar y las salvaguardas), 22-10 · vigente |
 | D-034 | 22-10-2026 | Identidad por niveles de respaldo, sin bloquear la entrada: **DNI registrado** (foto del DNI; la IA lee el nombre y el número, y el nombre del perfil sale del DNI), **rostro verificado** (una IA compara una selfie con la foto del DNI; si no coincide, la persona se queda en el nivel anterior) y **confirmado en persona** (al calificar, cada cliente confirma que quien llegó era la persona del perfil; si dice que no, se reporta y lo revisa una persona). Para entrar a la Red basta el primer nivel; quien publica ve el nivel y puede pedir uno mínimo. Consentimiento por escrito antes de la selfie y fotos borradas después de verificar. En la versión real, el rostro se compara con RENIEC. *v0.19: también puede usarse ID gob.pe [C-45] (D-035).* | Muchas fotos del DNI tienen años, y desde los 60 el DNI no caduca [C-42]: exigir que el rostro coincida habría dejado fuera a muchas personas. Los datos biométricos son sensibles y su consentimiento debe darse por escrito [C-41]. El servicio de RENIEC requiere convenio y se paga por consulta [C-40], así que no se puede usar en el concurso. La exigencia de identidad verificada de D-030 se reemplaza por el primer nivel | Selfie contra la foto del DNI como filtro obligatorio; videollamada con una persona cuando el rostro no coincide (Santiago la descartó: "una traba gigante"); solo RENIEC; verificación simulada | Claude (niveles) y Santiago (revisión del DNI al llegar), confirmada por Santiago (22-10) · vigente. Que el trabajador también confirme a quien lo recibió: propuesta de Claude, confirmada por Santiago (22-10) · vigente |
 | D-035 | 23-10-2026 | Integración con gob.pe en tres niveles: el prototipo sigue la guía de estilos de gob.pe, rotulado como prototipo; usa piezas del Estado, como ID gob.pe y el módulo de notificaciones, simuladas en el concurso y conectadas por el MTPE en la versión real; y usa datos del Ministerio: los avisos y competencias de su bolsa de trabajo, y los empleos se conectan con Empleos Perú | Las bases piden una integración al portal de empleo de gob.pe. El Estado publica guías y componentes reutilizables para eso [C-44] [C-45], y el MTPE publica datos abiertos de vacantes con sus competencias [C-47]. ID gob.pe usa tres niveles de confianza, la misma idea que D-034 | Una maqueta libre que no siga la guía; solo un enlace a Empleos Perú | Claude (propuesta), aprobada por Santiago (23-10) · vigente. Se valida con el MTPE (pregunta 7) |
+| D-036 | 23-10-2026 | El equipo adopta Pasaporte de Oficio como su idea para el concurso y acuerda desarrollarla | Al equipo le gustó la idea cuando Santiago la presentó en el Open Day | Otra idea del equipo | Equipo de Santiago (23-10) · vigente |
+| D-037 | 24-10-2026 | Reenfocar el prototipo en las transiciones entre ocupaciones: la persona cuenta su trabajo o elige su ocupación, la IA identifica sus competencias y la app muestra ocupaciones relacionadas, qué competencias comparte, cuáles le faltan y la ruta para llegar, con sustento técnico y un mecanismo de validación. Se empieza con las cinco ocupaciones que propuso el MTPE. La demanda territorial y la capacitación se suman de a pocos. La Red de oportunidades pasa a visión a futuro o a una versión liviana con vacantes reales | Es el mínimo que fijó el MTPE y la prioridad que marcó en sus respuestas [C-49]. La comprensión del reto pesa 25 % en la rúbrica | Mantener la Red de oportunidades como centro del prototipo | Claude (propuesta) · **por confirmar** con Santiago y el equipo |
 
 ---
 
 ## 18. Tabla de control de cifras
 
-Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C-43 (**22-10-2026**) y C-44 a C-48 (**23-10-2026**). Fuentes:
+Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C-43 (**22-10-2026**) y C-44 a C-51 (**23-10-2026**). Fuentes:
 - **INEI-EPEN:** INEI, *Comportamiento de los indicadores del mercado laboral a nivel nacional y en 27 ciudades, enero-diciembre 2025* (informe técnico, febrero 2026). <https://m.inei.gob.pe/media/MenuRecursivo/boletines/01-informe-tecnico-empleo-nacional.pdf>
 - **MTPE-EDO:** MTPE-DISEL, *Demanda ocupacional en Perú* (EDO al 2026, 26-01-2026). <https://cdn.www.gob.pe/uploads/document/file/9787299/7490464-peru_informe-edo-al-2026-26-01-2026.pdf>
 - **MTPE-CERT:** MTPE, nota de prensa del 02-04-2023. <https://www.gob.pe/institucion/mtpe/noticias/737109-mtpe-cerca-de-60-mil-personas-certificaron-formalmente-sus-competencias-laborales-en-el-pais>
@@ -763,6 +786,7 @@ Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C
 - **GUIAS-GOBPE:** Plataforma de guías de gob.pe, "Estándares y guías para la digitalización": [guía de estilos](https://guias.servicios.gob.pe/creacion-servicios-digitales/estilos/index), [cabecera](https://guias.servicios.gob.pe/creacion-servicios-digitales/estilos/cabecera), [componentes reutilizables](https://guias.servicios.gob.pe/creacion-servicios-digitales/reutilizables/index) e [ID gob.pe](https://guias.servicios.gob.pe/creacion-servicios-digitales/reutilizables/idgobpe).
 - **EMPLEOS-PERU:** gob.pe, servicio "Buscar trabajo en el portal Empleos Perú" del MTPE (último cambio: 07-05-2025). <https://www.gob.pe/23475-buscar-trabajo-en-el-portal-empleos-peru>
 - **DATOS-MTPE:** Plataforma Nacional de Datos Abiertos, conjuntos del MTPE "[Vacantes de la Bolsa de Trabajo](https://www.datosabiertos.gob.pe/dataset/vacantes-de-la-bolsa-de-trabajo-ministerio-de-trabajo-y-promoci%C3%B3n-del-empleo-mtpe)" (archivo Dataset_Vacantes_07.08.2025.csv y su diccionario de datos) y "[Competencias de las vacantes de la Bolsa de Trabajo](https://www.datosabiertos.gob.pe/dataset/competencias-de-las-vacantes-de-la-bolsa-de-trabajo-ministerio-de-trabajo-y-promoci%C3%B3n-del)" (archivo DataSet_Datos_Competencia_29.04.2025.csv).
+- **OPEN-DAY:** presentación del MTPE y de Innova Ulima en el Open Day del 23-10-2026. Fuente: 13 fotos de las diapositivas tomadas por Santiago (WhatsApp, de 5:04 a 5:11 p. m.). Falta pedir la presentación en PDF.
 
 | ID | Cifra | Valor | Fuente | Ubicación en la fuente |
 |---|---|---|---|---|
@@ -815,6 +839,9 @@ Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C
 | C-46 | Empleos Perú es el portal del MTPE para buscar trabajo: pide DNI y correo, se crea una cuenta, se completa el perfil, se busca por tipo de empleo y lugar, y se postula | (cualitativo) | EMPLEOS-PERU | Secciones "Requisitos" y "Hazlo de forma digital" |
 | C-47 | Datos abiertos del MTPE: cada fila del conjunto de vacantes es un aviso publicado en la bolsa de trabajo, con lugar, sector, experiencia pedida y ocupación (campo ESCO, "clasificador ocupacional de la vacante"); el conjunto de competencias trae las competencias que pide cada aviso (0 o más). Licencia Open Data Commons Attribution | (cualitativo) | DATOS-MTPE | Fichas de los dos conjuntos y diccionario de datos de vacantes (campo ESCO) |
 | C-48 | Avisos del archivo de vacantes / creados entre 2022 y octubre de 2024 / avisos con costura, confección o textil en el nombre / de ellos, en Lima / en Puno / avisos del archivo de competencias que no están en el de vacantes (**cálculo propio**) | 53 233 / todos menos 7 de 2021 (último: 17-10-2024) / 280 / 245 / 0 / 14 926 | DATOS-MTPE (**cálculo propio**) | Archivos descargados el 23-10-2026 (SHA-256 que empieza por 327c8d0817af601b y 969b414093f72fea). Búsqueda de "costur", "confecci", "textil", "remallad" y "recubrid" en NOMBREAVISO: es un indicio, porque un aviso puede describir la costura con otras palabras |
+| C-49 | Lo que presentó el MTPE: el reto como transiciones entre ocupaciones a partir de competencias; los cinco pasos que espera; el prototipo funcional mínimo; las cinco ocupaciones para empezar; sus respuestas a preguntas frecuentes; y lo que podrían desarrollar los equipos | (cualitativo) | OPEN-DAY | Diapositivas 3, 5, 6, 12 y 13, y las tituladas "No es solo recomendar otro trabajo", "¿Qué podrías desarrollar?", "Prototipo funcional" y "Ocupaciones para empezar" |
+| C-50 | Innova Ulima: entregables (mockup, PPT del pitch y MVP navegable), puntos a tener en cuenta (trabajo en equipo, entendimiento del desafío, solución basada en datos y MVP navegable) y la misma rúbrica de las bases, con 3 minutos de pitch y preguntas del jurado | (cualitativo) | OPEN-DAY | Diapositivas "Entregables", "¡A tener en cuenta!" y "¿Cómo se evalúa?" |
+| C-51 | Ocupaciones para empezar que tienen perfiles o estándares vigentes en la matriz del MTPE (**cálculo propio**): limpieza (Servicios de Limpieza, M2981001), operador de almacén (Operaciones de Almacén, H2452001), cajeros (Caja en Establecimientos Comerciales, G2347002) y vendedores (estándares Ventas, G2347007, y Post Ventas, G2347008). Para auxiliares administrativos solo aparece un perfil cercano (Compras-Adquisiciones, H2452004) | 4 de 5 | MTPE-MATRIZ (**cálculo propio**) | Búsqueda en perfil, nombre y descripción de `datos/procesados/mtpe_estandares_competencia.json`. Todos los citados están vigentes al 20-10-2026 |
 
 ---
 
@@ -894,3 +921,4 @@ Este registro únicamente documenta la revisión solicitada. No modifica las dec
 | 0.17 | 22-10-2026 | Hoja de una página (versión 6), a pedido de Santiago: nueva sección "Qué es, en concreto", antes de las dos partes. Explica que la solución es una integración al portal de empleo de gob.pe conectada a un servidor con QVAC, y que para el usuario funciona como una app en el navegador del celular (sección 10) | Santiago Calderón (con Claude) |
 | 0.18 | 22-10-2026 | Roles para el equipo, a pedido de Santiago: cinco, uno por persona, con qué hace cada uno y qué entrega y cuándo; Alianzas y demanda se une a Investigación. Siguen siendo una propuesta que se ajusta con el equipo (sección 14) | Santiago Calderón (con Claude) |
 | 0.19 | 23-10-2026 | Integración con gob.pe en tres niveles, aprobada por Santiago (D-035): que se vea como gob.pe, que use las piezas del Estado (ID gob.pe, notificaciones) y que use datos del Ministerio (Empleos Perú y los datos abiertos de su bolsa de trabajo). Con D-035, Santiago confirma la conexión con Empleos Perú que estaba pendiente en D-023, y la versión real de D-034 suma ID gob.pe. Nueva sección 10.1, fuentes C-44 a C-48, R8 sube, cambian las preguntas 7 y 11 y se agrega la 16. Se actualizan las secciones 1, 5.1, 6.4, 8.3, 8.4, 10, 11, 12.2, 13, 15, 16 y 17 | Santiago Calderón (con Claude) |
+| 0.20 | 24-10-2026 | Open Day: el equipo aceptó la idea (D-036) y se registran los insights del MTPE y de Innova Ulima a partir de las fotos de Santiago (C-49 y C-50). El MTPE centra el reto en las transiciones entre ocupaciones y pide como mínimo elegir una ocupación, ver las relacionadas y las competencias que las conectan, empezando por cinco ocupaciones; cuatro tienen perfiles vigentes en la matriz (C-51). Claude propone reenfocar el prototipo (D-037, por confirmar). R1 se resuelve y R2 ocurrió. Se actualizan las secciones 1, 2, 13, 15, 16 y 17 | Santiago Calderón (con Claude) |
