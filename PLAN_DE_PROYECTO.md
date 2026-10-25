@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.36 |
+| Versión | 0.37 |
 | Última actualización | 24-10-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 2: workshops (24-10).** Alcance reenfocado en las transiciones entre ocupaciones (v0.22). Base técnica decidida (D-049, v0.33) |
@@ -511,6 +511,7 @@ Las cuatro ideas siguientes vienen de la auditoría (`docs/auditoria/06_PROPUEST
 - **Qué significa "local":** la IA corre dentro de la infraestructura autorizada (el backend), no en servicios de terceros. El audio sí viaja del celular al backend, y debe ir cifrado: no se promete que no salga del teléfono.
 - **Pasaporte:** privado por defecto y con niveles de respaldo (D-014). Si se comparte con un QR, este solo da acceso a lo que la persona eligió mostrar: no certifica nada ni lleva datos personales. Queda pendiente definir con el MTPE cómo se valida.
 - **Un cliente compatible con OpenAI no es usar OpenAI:** la API habla en el formato de OpenAI, pero apunta al servidor local de QVAC. Ningún relato ni dato de las personas va a OpenAI ni a otra nube (regla 4 de `AGENTS.md`).
+- **Es la opción 01 de Tether** (workshop del 24-10): web-app en el navegador, QVAC en un servidor y acceso mediante un túnel de ngrok. Tether aclaró que la interfaz y el lugar donde corre la IA se deciden por separado, que el endpoint necesita autenticación y que, en esta opción, los datos salen del dispositivo de la persona [C-67]. Por eso el túnel lleva clave, como exige QVAC cuando atiende fuera de la máquina local [C-62]. Falta saber quién pone el servidor en la demo (pregunta 21).
 - La arquitectura que propuso la auditoría (`docs/auditoria/07_ARQUITECTURA_PROPUESTA.md`) quedó como alternativa descartada al elegir la de César (D-049).
 
 ### 10.1 Integración con gob.pe en tres niveles (D-035)
@@ -564,7 +565,7 @@ La idea sirve, pero nuestros datos son distintos, así que la fórmula se valida
 
 - **Dos cálculos con la misma fórmula.** El mapa (pantalla 3) compara una ocupación con otra, como LinkedIn. "Tienes 3 de 4" (pantallas 4 y 5) compara lo que confirmó la persona (D-012, D-039) con lo que pide la ocupación de destino o el empleo (D-052).
 - **Cuándo:** apenas estén cargadas las competencias de las cinco ocupaciones y antes de mostrar el mapa (sección 13, lun 26). Los resultados se registran como en la prueba técnica (sección 12).
-- **Insumo que se pide en los workshops del 24-10:** a Tether, desde qué puntaje de EmbeddingGemma se puede decir que dos frases significan lo mismo, y qué modelo recomiendan para explicar las conexiones en español (pregunta 19).
+- **Insumo que falta pedirle a Tether:** desde qué puntaje de EmbeddingGemma se puede decir que dos frases significan lo mismo, y qué modelo recomiendan para explicar las conexiones en español (pregunta 19).
 
 **Cómo investigamos qué ocupaciones se parecen más (D-053).** Con tres fuentes que no usan la fórmula. Una transición entra al set si la respaldan al menos dos (propuesta de Claude, por confirmar):
 1. **Lo que piden los avisos:** qué ocupaciones piden competencias parecidas en la bolsa de trabajo del MTPE [C-64].
@@ -583,6 +584,18 @@ La idea sirve, pero nuestros datos son distintos, así que la fórmula se valida
 | Reponedor | Mercaderista · auxiliar de tienda multifuncional · asistente de ventas | Planificar el espacio de la tienda · ventas activas |
 
 Es un indicio de lo que piden las empresas, no de los cambios que la gente hace de verdad. Por eso se cruza con las otras dos fuentes.
+
+### 10.4 Recursos que proponemos (propuesta de Claude, por confirmar)
+
+En el workshop del 24-10, Tether pidió que, para cada recurso que se proponga, se diga su utilidad, su fuente o responsable y cómo se simula durante la Innovathon [C-67]. Así quedarían los nuestros:
+
+| Recurso | Utilidad | Fuente o responsable | Cómo se simula en el concurso |
+|---|---|---|---|
+| **Vacantes por territorio** | Mostrar qué piden las empresas y cuánta demanda hay en cada región | Datos abiertos de la bolsa de trabajo del MTPE [C-47] | Con los avisos reales de 2022 a octubre de 2024, siempre con su fecha |
+| **Catálogo de cursos** | Decir cómo conseguir lo que falta (D-041) | CAPACITA-T, del MTPE | De 3 a 5 cursos verificados a mano por ocupación (sección 13) |
+| **Grafo ocupacional** | Las transiciones, con lo que se comparte y lo que falta | Lo arma el equipo con los perfiles oficiales del MTPE y los avisos (D-042, D-049) | Precalculado para las cinco ocupaciones |
+| **Herramientas para la IA** | Que la IA explique con datos oficiales y no invente | Las rutas de nuestra API para consultar perfiles, cursos y demanda (sección 10.2) | Como rutas de la API. Usarlas por MCP queda para después, si sobra tiempo (R28) |
+| **Validación** | Medir si las transiciones tienen sentido | El equipo (D-053) y, en la versión real, especialistas del MTPE | Con el set de prueba de la sección 10.3 |
 
 ---
 
@@ -788,6 +801,7 @@ Si nadie del equipo programa, el código lo hacen Santiago, Claude y Codex, y De
 18. ~~¿Qué transiciones entre estas ocupaciones consideran válidas?~~ *Ya no se pregunta (D-053): las transiciones las investiga el equipo, porque encontrarlas es parte de la innovación. Si hay ocasión, se le muestran al MTPE las encontradas, con su sustento, para recibir comentarios.*
 19. Para Tether: el modelo para comparar competencias ya está elegido, EmbeddingGemma 300M, porque GTE Large solo sirve para inglés (D-054) [C-65]. ¿Desde qué puntaje se puede decir que dos frases significan lo mismo? ¿Qué modelo recomiendan para explicar conexiones en español con buena calidad?
 20. La presentación del MTPE dice "operador de almacén" y el taller, "reponedores y abastecedores": ¿cuál de las dos es la cuarta ocupación?
+21. Para Tether: en la opción web-app, ¿el servidor con QVAC lo ponen ustedes o lo corremos nosotros y lo exponemos con ngrok? [C-67]
 
 **Insights del Open Day (23-10-2026).** Lo que presentaron el MTPE e Innova Ulima [C-49] [C-50], resumido, y lo que anotó Santiago:
 
@@ -811,6 +825,10 @@ Si nadie del equipo programa, el código lo hacen Santiago, Claude y Codex, y De
 - **Presentación del MTPE** (PPT con notas del expositor) [C-58] [C-61]. Además de lo que ya estaba en las fotos: el trabajo está cambiando y casi la mitad de los trabajadores del Perú tiene alta exposición a la automatización o a la IA; el ejemplo es una cajera con 5 años de experiencia; la solución que imagina es "un mapa interactivo para explorar las ocupaciones con demanda laboral más afines al perfil"; las fuentes son los perfiles y estándares (la principal), la EDO, la oferta de capacitación y los estudios del INEI; y se pueden proponer distintas tecnologías, siempre que las conexiones se puedan explicar y sustentar con información verificable.
 - **Taller de investigación de Innova Ulima** [C-60]: entender antes de resolver; no cerrar todavía el formato de la solución; conectar, en lo posible, con los servicios del Estado (Empleos Perú y la capacitación gratuita del MTPE); y entrevistar con preguntas que descubren, no que confirman. Su ejemplo de insight, marcado como ilustrativo y no como hallazgo real, encaja con nuestra idea: una trabajadora de limpieza no postula a un aviso de almacén porque solo mira avisos con el nombre de su puesto, aunque le pidan lo que ya hace; la experiencia se siente atada al puesto, no a la persona. Hay que validarlo en las entrevistas.
 - **Presentación de Tether:** es institucional (USD₮ y sus negocios); no trae información técnica sobre QVAC.
+
+**Lo que mostraron los workshops del 24-10** (fotos de Santiago):
+- **Workshop de QVAC de Tether** [C-67]: el alcance inicial del prototipo es una ocupación de partida, otras relacionadas y una explicación de lo que comparten y de las brechas por cubrir, con un grupo acotado de perfiles oficiales del MTPE. Es justo nuestro mapa (D-037). Tether presentó tres formas de integrar QVAC: web-app con QVAC en un servidor y acceso por ngrok, que es la nuestra (D-049, D-051); app instalada conectada a un servidor; y app con el SDK y el modelo en el celular. También listó los recursos que los equipos pueden proponer (sección 10.4) y presentó sus modelos Psy, uno médico y otro de visión, que no nos sirven.
+- **Dinámica de cinco etapas de Innova Ulima** [C-68]: punto de partida (qué sabe hacer la persona), encontrar oportunidades (qué puesto y qué requisitos), el obstáculo (qué le impide avanzar y cómo resolverlo), convencer al empleador (cómo explica sus capacidades y con qué ejemplo) y el próximo paso (qué hará en los siguientes siete días). Coincide con el recorrido de la app: las pantallas 2 a 5, la frase que respalda cada competencia (D-012) y el primer paso (D-041). Propuesta de Claude, por confirmar: que el primer paso sea una acción concreta para los próximos siete días.
 
 **Cómo se resolvió** (v0.22): Santiago confirmó el reenfoque (D-037) con estos ajustes: la Red de oportunidades sigue, pero solo para empleos formales en planilla (D-038); primero se elige la ocupación y luego la persona escribe brevemente qué sabe hacer, guiada por ejemplos (D-039); se empieza con las cinco ocupaciones del MTPE (D-040); en cada transición, la app dice qué hacer para conseguir lo que falta, idea de un compañero del equipo (D-041); cada conexión muestra su sustento y se valida (D-042); la app ayuda a reinventarse si un trabajo está cambiando, idea de Santiago (D-044); y tiene que ser sumamente fácil de usar (D-043). La Parte II se reescribió con este enfoque, y la versión anterior quedó en `docs/historial/parte_II_v0.21.md`.
 
@@ -881,7 +899,7 @@ Si nadie del equipo programa, el código lo hacen Santiago, Claude y Codex, y De
 
 ## 18. Tabla de control de cifras
 
-Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C-43 (**22-10-2026**) y C-44 a C-51 (**23-10-2026**) y C-52 a C-66 (**24-10-2026**). Fuentes:
+Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C-43 (**22-10-2026**) y C-44 a C-51 (**23-10-2026**) y C-52 a C-68 (**24-10-2026**). Fuentes:
 - **INEI-EPEN:** INEI, *Comportamiento de los indicadores del mercado laboral a nivel nacional y en 27 ciudades, enero-diciembre 2025* (informe técnico, febrero 2026). <https://m.inei.gob.pe/media/MenuRecursivo/boletines/01-informe-tecnico-empleo-nacional.pdf>
 - **MTPE-EDO:** MTPE-DISEL, *Demanda ocupacional en Perú* (EDO al 2026, 26-01-2026). <https://cdn.www.gob.pe/uploads/document/file/9787299/7490464-peru_informe-edo-al-2026-26-01-2026.pdf>
 - **MTPE-CERT:** MTPE, nota de prensa del 02-04-2023. <https://www.gob.pe/institucion/mtpe/noticias/737109-mtpe-cerca-de-60-mil-personas-certificaron-formalmente-sus-competencias-laborales-en-el-pais>
@@ -905,6 +923,8 @@ Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C
 - **DATOS-MTPE:** Plataforma Nacional de Datos Abiertos, conjuntos del MTPE "[Vacantes de la Bolsa de Trabajo](https://www.datosabiertos.gob.pe/dataset/vacantes-de-la-bolsa-de-trabajo-ministerio-de-trabajo-y-promoci%C3%B3n-del-empleo-mtpe)" (archivo Dataset_Vacantes_07.08.2025.csv y su diccionario de datos) y "[Competencias de las vacantes de la Bolsa de Trabajo](https://www.datosabiertos.gob.pe/dataset/competencias-de-las-vacantes-de-la-bolsa-de-trabajo-ministerio-de-trabajo-y-promoci%C3%B3n-del)" (archivo DataSet_Datos_Competencia_29.04.2025.csv).
 - **OPEN-DAY:** presentación del MTPE y de Innova Ulima en el Open Day del 23-10-2026. Fuentes: 13 fotos de las diapositivas tomadas por Santiago (WhatsApp, de 5:04 a 5:11 p. m.) y, desde el 24-10, la presentación del MTPE con las notas del expositor, en `docs/concurso/PPT_MTPE.pptx`.
 - **TALLER-INV:** Innova Ulima, workshop de investigación "Entender antes de resolver: levantamiento de información" (24-10-2026), en `docs/concurso/Taller_levantamiento_de_informacion.pdf`.
+- **TALLER-QVAC:** Tether, workshop "Construcción del prototipo con QVAC" de la Innovathon (24-10-2026, por Zoom). Fuente: seis fotos de las diapositivas tomadas por Santiago (WhatsApp, 24-10). No se suben al repositorio porque salen los nombres de los participantes de la llamada.
+- **TALLER-ETAPAS:** Innova Ulima, diapositiva de la dinámica de cinco etapas del workshop del 24-10-2026; no está en el PDF del taller. Fuente: foto de Santiago (WhatsApp, 24-10).
 - **INEI-IA:** INEI, *Doble desafío tecnológico: análisis de la exposición a la automatización tradicional y a la inteligencia artificial generativa en el empleo peruano, utilizando datos de la ENAHO 2024* (28-11-2025). <https://www.gob.pe/institucion/inei/informes-publicaciones/7453406-doble-desafio-tecnologico-analisis-de-la-exposicion-a-la-automatizacion-tradicional-y-a-la-inteligencia-artificial-generativa-en-el-empleo-peruano-utilizando-datos-de-la-enaho-2024>
 - **WEF-2025:** World Economic Forum, *The Future of Jobs Report 2025* (enero de 2025). <https://www3.weforum.org/docs/WEF_Future_of_Jobs_Report_2025.pdf>
 - **LINKEDIN-CE:** LinkedIn Economic Graph, *Career Explorer* (herramienta pública, con su metodología). <https://linkedin.github.io/career-explorer/>
@@ -980,6 +1000,8 @@ Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C
 | C-64 | Ocupaciones que más se parecen a las cinco del MTPE según lo que piden los avisos (**cálculo propio**). Los avisos se agrupan por su ocupación ESCO y solo entran las que tienen 30 avisos o más. Cada ocupación se describe por la parte de sus avisos que pide cada competencia; las competencias que piden muchas ocupaciones pesan menos (frecuencia inversa), y la cercanía es la similitud coseno entre esas descripciones. Lo que falta son competencias que están entre las 10 más pedidas del destino y que piden menos del 10 % de los avisos del origen. Para limpieza no se cuentan otras variantes de limpieza | 198 ocupaciones comparadas. La más cercana a cada origen: limpieza → camarera de piso, 0,23 (mantenimiento, 0,09) · auxiliar administrativo → secretaria, 0,70 · almacén → carga y descarga, 0,79 · cajero → auxiliar de tienda multifuncional, 0,27 · vendedor → auxiliar de tienda multifuncional, 0,48 · reponedor → mercaderista, 0,45 | DATOS-MTPE (**cálculo propio**) | Campo ESCO de vacantes.csv y NOMBRECOMPETENCIA de competencias.csv, descargados el 23-10-2026. Orígenes: "operario de limpieza de edificios", "asistente administrativo", "operario de almacén", "cajero de supermercado", "asistente de ventas" y "reponedor". Los nombres de los destinos salen de los avisos de cada ocupación ESCO: por ejemplo, "camarero/camarera" agrupa avisos de camarera, housekeeper y cuartelero de hotel, y "multifuncional", de auxiliar de tienda. Es un indicio de demanda, no de transiciones reales |
 | C-65 | Modelos de embeddings de texto que trae el SDK de QVAC 0.22.0: EmbeddingGemma 300M (`EMBEDDINGGEMMA_300M_*`, archivos de unsloth/embeddinggemma-300m-GGUF) y GTE Large 335M (`GTE_LARGE_FP16`, archivos de ChristianAzinn/gte-large-gguf, convertido de thenlper/gte-large). La ficha de GTE Large dice que "exclusively caters to English texts" y que corta los textos a 512 tokens; la de EmbeddingGemma, que se entrenó con datos de más de 100 idiomas | (cualitativo) | HF-GTE, HF-GEMMA y el SDK de QVAC instalado en `spike-qvac/` | Constantes de modelos en `spike-qvac/node_modules/@qvac`; sección "Limitation" de la ficha de thenlper/gte-large; ficha de unsloth/embeddinggemma-300m-GGUF. Consultado el 24-10-2026 |
 | C-66 | EmbeddingGemma 300M: vectores de 768 dimensiones, que se pueden recortar a 512, 256 o 128; textos de hasta 2048 tokens. Para similitud de frases, la ficha recomienda la instrucción `task: sentence similarity \| query: {content}`; para búsquedas, `task: search result \| query: {content}` en la consulta y `title: {title \| "none"} \| text: {content}` en el documento | 768 / 2048 | HF-GEMMA | Ficha de unsloth/embeddinggemma-300m-GGUF, partes de entradas y salidas y de instrucciones. Consultado el 24-10-2026 |
+| C-67 | Workshop de QVAC de Tether: alcance inicial del prototipo (una ocupación de partida, otras relacionadas y una explicación de lo que comparten y de las brechas por cubrir, con un grupo acotado de perfiles oficiales del MTPE); tres opciones de integración (web-app con QVAC en un servidor y acceso mediante ngrok; app instalada conectada a un servidor por ngrok; app con el SDK y el modelo en el dispositivo); la interfaz y el lugar donde corre la IA son decisiones independientes; flujo web o app → backend → ngrok → QVAC; el endpoint necesita autenticación y los datos enviados salen del dispositivo; recursos que se pueden proponer (vacantes por territorio y catálogo de cursos; catálogo unificado de competencias o grafo ocupacional; herramientas o MCP para consultar perfiles, cursos o demanda; validación con casos de prueba y revisión de especialistas del MTPE), con la utilidad, la fuente o responsable y la forma de simular cada uno | (cualitativo) | TALLER-QVAC | Diapositivas "Construcción del prototipo con QVAC", "Tres opciones de integración", "Inferencia remota con ngrok", "QVAC integrado en la app" y "Recursos que pueden proponer" |
+| C-68 | Dinámica de cinco etapas de Innova Ulima: punto de partida, encontrar oportunidades, el obstáculo, convencer al empleador y próximo paso, que pregunta qué acción concreta hará la persona en los siguientes siete días | (cualitativo) | TALLER-ETAPAS | Diapositiva de la dinámica |
 
 ---
 
@@ -1078,3 +1100,4 @@ Este registro únicamente documenta la revisión solicitada. No modifica las dec
 | 0.34 | 24-10-2026 | Santiago decide que las transiciones para validar la fórmula las investiga el equipo, en vez de pedírselas al MTPE (D-053). En la sección 10.3 se proponen tres fuentes que no usan la fórmula y se registra el primer cruce con los avisos de la bolsa de trabajo (C-64). Se actualizan las secciones 5.3, 10.3, 11, 13, 16, 17 y 18 | Santiago Calderón (con Claude) |
 | 0.35 | 24-10-2026 | Se verifica qué modelos de embeddings trae QVAC: GTE Large, el que menciona la propuesta de César, solo sirve para inglés, y EmbeddingGemma es multilingüe (C-65). Por eso el candidato para comparar competencias en español es EmbeddingGemma, y se precisa la pregunta 19 para Tether. Se actualizan las secciones 10.2, 10.3, 16 y 18 | Santiago Calderón (con Claude) |
 | 0.36 | 24-10-2026 | Santiago decide usar EmbeddingGemma 300M para comparar competencias (D-054), porque GTE Large solo sirve para inglés. Con ese modelo, los vectores son de 768 dimensiones y no de 1024 como en la propuesta de César, y su ficha recomienda una instrucción para comparar frases (C-66). Se precisa la pregunta 19. Se actualizan las secciones 10, 10.2, 10.3, 16, 17 y 18 | Santiago Calderón (con Claude) |
+| 0.37 | 24-10-2026 | Se registra lo que mostraron los workshops del 24-10 (C-67, C-68): el alcance que pide Tether es justo nuestro mapa, y nuestra base técnica es su opción 01 (web-app, QVAC en un servidor y ngrok). Nueva sección 10.4 con los recursos que proponemos en el formato que pidió Tether (propuesta, por confirmar). Nueva pregunta 21. Se actualizan las secciones 10, 10.3, 10.4, 16 y 18 | Santiago Calderón (con Claude) |
