@@ -1,0 +1,4 @@
+codigo_ecl,nombre,tipo,url,horas,modalidad,gratuito,fuente
+# Primer paso para conseguir una competencia que falta (D-041).
+# tipo: curso | certificacion. Solo opciones verificables, con enlace oficial (CAPACITA-T, Certifícate).
+# gratuito: si | no.

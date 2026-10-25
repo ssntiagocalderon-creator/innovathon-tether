@@ -1,0 +1,180 @@
+// Capa de IA. Dos modos (IA_MODO):
+//   - 'qvac':   @qvac/sdk dentro de este proceso. Se usa el SDK y no el servidor HTTP porque
+//               el servidor ignora response_format en /v1/chat/completions, y necesitamos JSON
+//               garantizado para proponer competencias. El SDK sí lo soporta (AGENTS.md, SDK v0.22).
+//   - 'sin_ia': reglas y similitud léxica, para desarrollar sin descargar modelos.
+// En los dos modos la IA solo PROPONE; la persona confirma (D-004, D-012).
+import { config } from './config.js';
+import { citaEsTextual, frases, similitudLexica } from './texto.js';
+
+let sdk = null;
+const modelos = {};
+
+const cargarSdk = async () => {
+  if (!sdk) {
+    try {
+      sdk = await import('@qvac/sdk');
+    } catch (error) {
+      throw new Error(`IA_MODO=qvac pero @qvac/sdk no está instalado (${error.message}). Usa IA_MODO=sin_ia o instala dependencias en una Mac/Linux con Node >= 22.17.`);
+    }
+  }
+  return sdk;
+};
+
+const modelo = async (tipo) => {
+  if (modelos[tipo]) return modelos[tipo];
+  const s = await cargarSdk();
+  const nombre = tipo === 'embeddings' ? config.modeloEmbeddings : config.modeloLlm;
+  if (!s[nombre]) throw new Error(`El SDK de QVAC no tiene el modelo ${nombre}`);
+  modelos[tipo] = await s.loadModel(
+    tipo === 'embeddings'
+      ? { modelSrc: s[nombre] }
+      : { modelSrc: s[nombre], modelConfig: { ctx_size: 4096 } },
+  );
+  return modelos[tipo];
+};
+
+export const modoIa = () => config.iaModo;
+
+// ---------- Embeddings ----------
+
+// Instrucción de EmbeddingGemma para similitud de frases (Plan, C-66). Se usa la misma en los dos lados
+// porque comparamos competencia contra competencia (comparación simétrica).
+const conPrefijo = (texto) => `task: sentence similarity | query: ${texto}`;
+
+/** Devuelve un vector por texto, o null en modo sin IA. */
+export const vectorizar = async (textos) => {
+  if (config.iaModo !== 'qvac') return textos.map(() => null);
+  const s = await cargarSdk();
+  const modelId = await modelo('embeddings');
+  const { embedding } = await s.embed({ modelId, text: textos.map(conPrefijo) });
+  return embedding;
+};
+
+// ---------- Propuesta de competencias a partir de lo que escribe la persona ----------
+
+const esquemaPropuestas = {
+  type: 'json_schema',
+  json_schema: {
+    name: 'propuestas',
+    schema: {
+      type: 'object',
+      additionalProperties: false,
+      required: ['propuestas'],
+      properties: {
+        propuestas: {
+          type: 'array',
+          items: {
+            type: 'object',
+            additionalProperties: false,
+            required: ['codigo', 'cita'],
+            properties: { codigo: { type: 'string' }, cita: { type: 'string' } },
+          },
+        },
+      },
+    },
+  },
+};
+
+const proponerConQvac = async (descripcion, competencias) => {
+  const s = await cargarSdk();
+  const modelId = await modelo('llm');
+  const lista = competencias.map((c) => `- ${c.id}: ${c.descripcion}`).join('\n');
+  const sistema = [
+    'Eres orientador laboral del Ministerio de Trabajo del Perú.',
+    'Te doy lo que una persona cuenta de su trabajo y una lista de competencias oficiales.',
+    'Devuelve SOLO las competencias de la lista que la persona describe claramente.',
+    'Para cada una copia literalmente la frase de la persona que la respalda.',
+    'Si ninguna calza, devuelve una lista vacía. No inventes. /no_think',
+  ].join(' ');
+  const run = s.completion({
+    modelId,
+    stream: false,
+    responseFormat: esquemaPropuestas,
+    history: [
+      { role: 'system', content: sistema },
+      { role: 'user', content: `Competencias:\n${lista}\n\nLo que cuenta la persona:\n${descripcion}` },
+    ],
+  });
+  const { propuestas } = JSON.parse((await run.final).contentText.trim());
+  return propuestas;
+};
+
+const proponerConReglas = (descripcion, competencias) => {
+  const partes = frases(descripcion);
+  const propuestas = [];
+  for (const c of competencias) {
+    let mejor = { cita: null, puntaje: 0 };
+    for (const f of partes) {
+      // Se compara por separado con el texto simple y con el oficial: juntos, el oficial (largo) diluye la coincidencia.
+      const puntaje = Math.max(similitudLexica(f, c.texto_simple || ''), similitudLexica(f, c.descripcion));
+      if (puntaje > mejor.puntaje) mejor = { cita: f, puntaje };
+    }
+    if (mejor.cita && mejor.puntaje >= config.umbralLexico) propuestas.push({ codigo: c.id, cita: mejor.cita });
+  }
+  return propuestas;
+};
+
+/**
+ * Propone qué competencias de la lista describe la persona, cada una con la frase que la respalda.
+ * Se descartan códigos fuera de la lista y citas que no están en el texto (la IA no puede inventarlas).
+ */
+export const proponerCompetencias = async (descripcion, competencias) => {
+  if (!descripcion?.trim() || competencias.length === 0) return { propuestas: [], propuesta_por: null };
+  const propuestaPor = config.iaModo === 'qvac' ? 'ia' : 'reglas';
+  const crudas = propuestaPor === 'ia'
+    ? await proponerConQvac(descripcion, competencias)
+    : proponerConReglas(descripcion, competencias);
+  const validos = new Set(competencias.map((c) => c.id));
+  const vistos = new Set();
+  const propuestas = crudas.filter((p) => {
+    const ok = validos.has(p.codigo) && citaEsTextual(p.cita, descripcion) && !vistos.has(p.codigo);
+    vistos.add(p.codigo);
+    return ok;
+  });
+  return { propuestas, propuesta_por: propuestaPor };
+};
+
+// ---------- Explicación de una transición ----------
+
+/** Explicación por plantilla (siempre disponible, sin latencia). */
+export const explicarConPlantilla = ({ origen, destino, compartidas, faltantes }) => {
+  if (compartidas.length === 0) {
+    return `Según los perfiles oficiales, ${destino.nombre_simple} pide competencias distintas a las de ${origen.nombre_simple}. Es un cambio más largo.`;
+  }
+  const falta = faltantes.length === 0
+    ? 'Ya tienes todas las competencias que pide.'
+    : faltantes.length === 1
+      ? 'Te falta 1 competencia para completar el perfil.'
+      : `Te faltan ${faltantes.length} competencias para completar el perfil.`;
+  return `Lo que haces como ${origen.nombre_simple} también se pide en ${destino.nombre_simple}: ${compartidas.length} competencia${compartidas.length === 1 ? '' : 's'} en común según los perfiles oficiales del MTPE. ${falta}`;
+};
+
+/** Explicación en lenguaje simple con el LLM de QVAC. Solo reformula; no agrega datos. */
+export const explicarConQvac = async (contexto) => {
+  if (config.iaModo !== 'qvac') return null;
+  const s = await cargarSdk();
+  const modelId = await modelo('llm');
+  const datos = {
+    desde: contexto.origen.nombre_simple,
+    hacia: contexto.destino.nombre_simple,
+    ya_tiene: contexto.compartidasTexto,
+    le_falta: contexto.faltantesTexto,
+  };
+  const run = s.completion({
+    modelId,
+    stream: false,
+    history: [
+      {
+        role: 'system',
+        content: 'Explica en 2 o 3 frases simples, en español peruano y tuteando, por qué una persona puede pasar de una ocupación a otra. Usa SOLO los datos que te doy, sin cifras nuevas. Nunca digas que algo está certificado. /no_think',
+      },
+      { role: 'user', content: JSON.stringify(datos) },
+    ],
+  });
+  return (await run.final).contentText.trim();
+};
+
+export const cerrarIa = async () => {
+  if (sdk?.close) await sdk.close();
+};

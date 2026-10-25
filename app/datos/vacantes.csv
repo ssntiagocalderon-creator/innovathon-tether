@@ -1,0 +1,4 @@
+ocupacion_id,region,titulo,empresa,url,fecha_publicacion,es_simulada
+# Vacantes reales copiadas a mano de Empleos Perú (D-050): 5 o 6 por ocupación de destino.
+# url es obligatoria (enlace a la publicación original); fecha_publicacion en formato AAAA-MM-DD.
+# es_simulada: si | no. Si es simulada, la app la rotula así.
