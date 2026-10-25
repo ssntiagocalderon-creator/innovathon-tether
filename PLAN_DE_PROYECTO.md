@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.38 |
+| Versión | 0.39 |
 | Última actualización | 24-10-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 2: workshops (24-10).** Alcance reenfocado en las transiciones entre ocupaciones (v0.22). Base técnica decidida (D-049, v0.33) |
@@ -1104,3 +1104,4 @@ Este registro únicamente documenta la revisión solicitada. No modifica las dec
 | 0.36 | 24-10-2026 | Santiago decide usar EmbeddingGemma 300M para comparar competencias (D-054), porque GTE Large solo sirve para inglés. Con ese modelo, los vectores son de 768 dimensiones y no de 1024 como en la propuesta de César, y su ficha recomienda una instrucción para comparar frases (C-66). Se precisa la pregunta 19. Se actualizan las secciones 10, 10.2, 10.3, 16, 17 y 18 | Santiago Calderón (con Claude) |
 | 0.37 | 24-10-2026 | Se registra lo que mostraron los workshops del 24-10 (C-67, C-68): el alcance que pide Tether es justo nuestro mapa, y nuestra base técnica es su opción 01 (web-app, QVAC en un servidor y ngrok). Nueva sección 10.4 con los recursos que proponemos en el formato que pidió Tether (propuesta, por confirmar). Nueva pregunta 21. Se actualizan las secciones 10, 10.3, 10.4, 16 y 18 | Santiago Calderón (con Claude) |
 | 0.38 | 25-10-2026 | Esqueleto del prototipo en `app/` (rama `feat/app-esqueleto`, sin fusionar): API Fastify con la fórmula fija (pesos iguales, D-052), Postgres con pgvector(768), capa de IA con QVAC o modo sin IA, web para el celular con las pantallas 1 a 4, vacantes y pasaporte compartible (D-050), y acceso con clave para la demo por ngrok (C-67). Las competencias son, por ahora, los estándares (ECL) de la matriz, con un borrador de textos simples por revisar (D-043). Funciona de punta a punta en modo sin IA, con pruebas automáticas; falta probarlo con QVAC en la Mac. Nueva decisión D-055 (SDK en lugar del servidor HTTP; por confirmar) y cifra C-69 | César (con Claude) |
+| 0.39 | 25-10-2026 | QVAC listo para probar en el prototipo: `npm run qvac:probar` en `app/api` mide la carga de los modelos, la similitud de EmbeddingGemma (con un umbral sugerido a partir de los pares de `equivalencias.csv`), las propuestas de Qwen3 para tres relatos ficticios y una explicación, y guarda el resultado en `app/api/resultados/`. No necesita Postgres. Con `IA_MODO=qvac`, el servidor precarga los modelos antes de abrir el puerto. Se verificó la lógica con un SDK simulado; la prueba real queda pendiente, porque desde el entorno de Claude no se pueden descargar los modelos | César (con Claude) |

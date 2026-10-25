@@ -56,9 +56,25 @@ El navegador pide usuario y clave una sola vez; el usuario puede ser cualquiera.
 
 ### Con QVAC (IA local)
 
-En `api/.env`, `IA_MODO=qvac`. La API carga `@qvac/sdk` en su propio proceso (dependencia opcional: se instala con `npm install`). Modelos por defecto, los de la prueba técnica: EmbeddingGemma 300M (768 dimensiones, D-054) y Qwen3 4B; se cambian con `QVAC_MODELO_*`. La primera vez se descargan a `~/.qvac`.
+**Paso 1: la prueba, sin Postgres ni Docker.** Solo hace falta Node ≥ 22.17 y unos 6 GB libres. Funciona en Mac, Linux y Windows.
 
-Luego `npm run datos:precalcular` vuelve a calcular las coincidencias con embeddings e imprime los pares más parecidos para calibrar `UMBRAL_EMBEDDINGS`.
+```bash
+cd app/api
+npm install                  # instala también @qvac/sdk
+npm run qvac:probar          # la primera vez descarga los modelos (varios GB) a ~/.qvac
+```
+
+Mide y guarda en `api/resultados/qvac-<fecha>.json`:
+1. cuánto tardan en cargar los modelos;
+2. la similitud de EmbeddingGemma entre las 24 competencias y en los pares de calibración de `datos/equivalencias.csv`, incluidas las sugerencias comentadas, y **sugiere un `UMBRAL_EMBEDDINGS`** si los pares "si" y "no" se separan;
+3. las propuestas de Qwen3 para tres relatos ficticios (cajera, limpieza, almacén), con su tiempo;
+4. una explicación de transición, con su tiempo.
+
+La meta para la demo es menos de 10 s por respuesta. Suban el JSON al repo: es la evidencia para el plan y para Tether.
+
+**Paso 2: la app con QVAC.** En `api/.env`, `IA_MODO=qvac` y el `UMBRAL_EMBEDDINGS` que salió del paso 1. Luego `npm run preparar`, que vectoriza las competencias y recalcula las transiciones, y `npm run demo`. Con `IA_MODO=qvac`, el servidor **carga los modelos antes de abrir el puerto**, así la primera persona de la demo no espera; `/api/salud` muestra si están listos y cuánto tardaron.
+
+Modelos por defecto, los de la prueba técnica: EmbeddingGemma 300M (768 dimensiones, D-054) y Qwen3 4B. Se cambian con `QVAC_MODELO_*` (constantes del SDK). Si Qwen3 4B tarda más de 10 s, el plan B es un modelo más chico o dejar las propuestas por reglas y QVAC para embeddings y explicación.
 
 **Por qué el SDK y no `qvac serve --openai`:** según la documentación del servidor HTTP, `/v1/chat/completions` acepta `response_format` pero lo ignora. Para proponer competencias necesitamos JSON garantizado, y el SDK sí lo da (`responseFormat`, AGENTS.md). Además, así no hay que exponer el servidor fuera de 127.0.0.1.
 

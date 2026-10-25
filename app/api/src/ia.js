@@ -8,33 +8,75 @@ import { config } from './config.js';
 import { citaEsTextual, frases, similitudLexica } from './texto.js';
 
 let sdk = null;
+// Se guarda la PROMESA de carga: si llegan dos pedidos a la vez, el modelo se carga una sola vez.
 const modelos = {};
+// Estado para /api/salud y para el script de prueba.
+const estado = { embeddings: 'sin_cargar', llm: 'sin_cargar', segundos: {} };
 
 const cargarSdk = async () => {
   if (!sdk) {
     try {
       sdk = await import('@qvac/sdk');
     } catch (error) {
-      throw new Error(`IA_MODO=qvac pero @qvac/sdk no está instalado (${error.message}). Usa IA_MODO=sin_ia o instala dependencias en una Mac/Linux con Node >= 22.17.`);
+      throw new Error(`IA_MODO=qvac pero @qvac/sdk no está instalado (${error.message}). Usa IA_MODO=sin_ia o corre npm install con Node >= 22.17.`);
     }
   }
   return sdk;
 };
 
-const modelo = async (tipo) => {
-  if (modelos[tipo]) return modelos[tipo];
-  const s = await cargarSdk();
-  const nombre = tipo === 'embeddings' ? config.modeloEmbeddings : config.modeloLlm;
-  if (!s[nombre]) throw new Error(`El SDK de QVAC no tiene el modelo ${nombre}`);
-  modelos[tipo] = await s.loadModel(
-    tipo === 'embeddings'
-      ? { modelSrc: s[nombre] }
-      : { modelSrc: s[nombre], modelConfig: { ctx_size: 4096 } },
-  );
+// Muestra el avance de la descarga como mucho cada 5 segundos (la primera vez baja varios GB).
+const avance = (nombre) => {
+  let ultimo = 0;
+  return (progreso) => {
+    const ahora = Date.now();
+    if (ahora - ultimo < 5000) return;
+    ultimo = ahora;
+    const pct = progreso?.percentage ?? progreso?.progress ?? progreso?.percent;
+    console.log(`  … ${nombre}: ${pct != null ? `${Math.round(Number(pct))} %` : JSON.stringify(progreso).slice(0, 120)}`);
+  };
+};
+
+const modelo = (tipo) => {
+  if (!modelos[tipo]) {
+    modelos[tipo] = (async () => {
+      const s = await cargarSdk();
+      const nombre = tipo === 'embeddings' ? config.modeloEmbeddings : config.modeloLlm;
+      if (!s[nombre]) throw new Error(`El SDK de QVAC no tiene el modelo ${nombre}`);
+      estado[tipo] = 'cargando';
+      const inicio = performance.now();
+      const id = await s.loadModel(
+        tipo === 'embeddings'
+          ? { modelSrc: s[nombre], onProgress: avance(nombre) }
+          : { modelSrc: s[nombre], modelConfig: { ctx_size: 4096 }, onProgress: avance(nombre) },
+      );
+      estado.segundos[tipo] = Number(((performance.now() - inicio) / 1000).toFixed(1));
+      estado[tipo] = 'listo';
+      return id;
+    })().catch((error) => {
+      delete modelos[tipo];
+      estado[tipo] = `error: ${error.message}`;
+      throw error;
+    });
+  }
   return modelos[tipo];
 };
 
 export const modoIa = () => config.iaModo;
+
+export const estadoIa = () => ({ modo: config.iaModo, modelos: { embeddings: config.modeloEmbeddings, llm: config.modeloLlm }, ...estado });
+
+/**
+ * Carga los dos modelos antes de abrir la app, para que la primera persona no espere
+ * (en la demo, la primera llamada sin precarga puede tardar minutos).
+ */
+export const precargarModelos = async () => {
+  if (config.iaModo !== 'qvac') return;
+  await modelo('embeddings');
+  await modelo('llm');
+  // Primera inferencia corta: deja todo "caliente".
+  const s = await cargarSdk();
+  await s.embed({ modelId: await modelo('embeddings'), text: conPrefijo('prueba') });
+};
 
 // ---------- Embeddings ----------
 
@@ -79,7 +121,9 @@ const esquemaPropuestas = {
 const proponerConQvac = async (descripcion, competencias) => {
   const s = await cargarSdk();
   const modelId = await modelo('llm');
-  const lista = competencias.map((c) => `- ${c.id}: ${c.descripcion}`).join('\n');
+  const lista = competencias
+    .map((c) => `- ${c.id}: ${c.descripcion}${c.texto_simple ? ` (en palabras simples: ${c.texto_simple})` : ''}`)
+    .join('\n');
   const sistema = [
     'Eres orientador laboral del Ministerio de Trabajo del Perú.',
     'Te doy lo que una persona cuenta de su trabajo y una lista de competencias oficiales.',

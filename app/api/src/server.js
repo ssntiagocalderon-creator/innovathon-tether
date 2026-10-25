@@ -1,7 +1,23 @@
 import { crearApp } from './app.js';
 import { config } from './config.js';
 import { pool } from './db.js';
-import { cerrarIa } from './ia.js';
+import { cerrarIa, estadoIa, precargarModelos } from './ia.js';
+
+// Con IA_MODO=qvac, los modelos se cargan ANTES de abrir el puerto: la app no acepta personas
+// hasta que la IA está lista. La primera vez descarga los modelos (varios GB).
+if (config.iaModo === 'qvac') {
+  console.log(`Cargando modelos de QVAC (${config.modeloEmbeddings} y ${config.modeloLlm})…`);
+  try {
+    await precargarModelos();
+    const { segundos } = estadoIa();
+    console.log(`✓ Modelos listos: embeddings ${segundos.embeddings} s, LLM ${segundos.llm} s`);
+  } catch (error) {
+    console.error(`✗ No se pudieron cargar los modelos de QVAC: ${error.message}`);
+    console.error('  Revisa la conexión para la primera descarga, o usa IA_MODO=sin_ia.');
+    await cerrarIa().catch(() => {});
+    process.exit(1);
+  }
+}
 
 const app = await crearApp();
 

@@ -6,6 +6,7 @@ import estaticos from '@fastify/static';
 import { config } from './config.js';
 import { consulta } from './db.js';
 import { protegerConClave } from './acceso.js';
+import { estadoIa } from './ia.js';
 import rutasOcupaciones from './rutas/ocupaciones.js';
 import rutasTransiciones from './rutas/transiciones.js';
 import rutasPerfiles from './rutas/perfiles.js';
@@ -22,7 +23,7 @@ export const crearApp = async ({ logger = true } = {}) => {
   await app.register(async (api) => {
     api.get('/salud', async () => {
       await consulta('SELECT 1');
-      return { ok: true, ia: config.iaModo };
+      return { ok: true, ia: estadoIa() };
     });
     await api.register(rutasOcupaciones);
     await api.register(rutasTransiciones);
