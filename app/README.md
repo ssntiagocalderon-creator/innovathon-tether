@@ -97,8 +97,10 @@ Después de editar, `npm run preparar` en `api/`.
 | `ocupaciones.json` | Ocupaciones y los estándares (ECL) de la matriz que componen cada una | Producto y datos |
 | `textos_simples.csv` | Cada estándar en palabras de todos los días (D-043) | Diseño de la experiencia |
 | `equivalencias.csv` | Pares de estándares revisados a mano: "es la misma" o no (D-053). Mandan sobre el umbral | Investigación |
-| `vacantes.csv` | 5 o 6 vacantes reales de Empleos Perú por ocupación de destino, con enlace y fecha (D-050) | Negocio |
-| `cursos.csv` | Primer paso verificable: cursos CAPACITA-T o certificación (D-041) | Economía |
+| `vacantes.csv` | 5 o 6 vacantes reales de Empleos Perú por ocupación de destino, con enlace y fecha (D-050). Se traen con `python3 -I api/scripts/vacantes_empleos_peru.py datos/vacantes.csv`; vencen, así que hay que volver a traerlas antes de la demo | Negocio |
+| `cursos.csv` | Primer paso verificable: cursos CAPACITA-T o certificación (D-041). Se llenan con `python3 -I api/scripts/cursos_capacitat.py datos/cursos.csv`, que dice qué curso va con qué competencia | Economía |
+| `pares_por_marcar.csv` | 60 pares de tareas para marcar a mano si son la misma (D-053). El Excel para el equipo está en `docs/equipo/pares_por_marcar.xlsx` | Todo el equipo |
+| `pares_clave.csv` | Códigos y similitud de cada par, para calibrar el umbral. No mirarlo antes de marcar | Producto y datos |
 
 ## Estado y pendientes
 
@@ -111,5 +113,5 @@ Funciona de punta a punta en modo sin IA: elegir ocupación, escribir, confirmar
 - **Auxiliar administrativo:** sin perfil en la matriz; aparece deshabilitado hasta tener el mapa funcional.
 - **Por probar con QVAC en la Mac:** `IA_MODO=qvac` (embeddings y propuestas).
 - **Voz:** no incluida todavía (D-013). Parakeet ya funcionó en el spike; falta subir audio desde el navegador.
-- **Vacantes y cursos:** los CSV están vacíos; los llena el equipo con enlaces reales.
+- **Vacantes y cursos:** ya hay 13 vacantes reales de Empleos Perú y 12 cursos gratuitos de CAPACITA-T (Plan, C-72 y C-73). Falta revisar con el equipo qué curso va con qué competencia.
 - **Estilo gob.pe:** colores provisionales; ajustar a la guía oficial (Plan, sección 10.1).

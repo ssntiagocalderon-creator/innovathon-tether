@@ -52,10 +52,36 @@ def normalizar(s):
     return s
 
 
+SUBVINETA = re.compile(r'^o\s+([A-ZÁÉÍÓÚ].*)$')
+
+
 def vinetas(bloque):
-    """Separa una lista de viñetas "- ..." en ítems, uniendo las líneas cortadas."""
-    partes = re.split(r'(?:^|\n)\s*[-•]\s+', '\n' + bloque.strip())
-    return [normalizar(p) for p in partes if normalizar(p)]
+    """Separa una lista de viñetas "- ..." en ítems, uniendo las líneas cortadas.
+
+    Las subviñetas "o ..." (en caja de entidades financieras) se vuelven ítems propios, con el subtítulo que las
+    agrupa delante: "Cobro de préstamos: Comunica al usuario el monto a pagar...".
+    """
+    lineas = [l.strip() for l in bloque.split('\n') if l.strip()]
+    items, contexto = [], None
+    for i, l in enumerate(lineas):
+        m = re.match(r'^[-•]\s*(.+)$', l)
+        if m:
+            items.append(m.group(1))
+            contexto = None
+            continue
+        m = SUBVINETA.match(l)
+        if m:
+            items.append((contexto + ': ' if contexto else '') + m.group(1))
+            continue
+        siguiente = lineas[i + 1] if i + 1 < len(lineas) else ''
+        if len(l) <= 80 and l[:1].isupper() and not l.endswith(('.', ',', ';')) and SUBVINETA.match(siguiente):
+            contexto = l.rstrip(':').strip()  # subtítulo de un grupo de subviñetas, con o sin dos puntos
+            continue
+        if items:
+            items[-1] += ' ' + l
+        else:
+            items.append(l)
+    return [normalizar(x) for x in items if normalizar(x)]
 
 
 def procesar(ruta):

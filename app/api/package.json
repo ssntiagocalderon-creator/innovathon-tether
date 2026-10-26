@@ -15,6 +15,7 @@
     "datos:precalcular": "node --env-file-if-exists=.env scripts/precalcular.js",
     "preparar": "npm run db:esquema && npm run datos:cargar && npm run datos:precalcular",
     "qvac:probar": "node --env-file-if-exists=.env scripts/probar_qvac.js",
+    "pares:similitud": "node --env-file-if-exists=.env scripts/pares_similitud.js",
     "demo":"npm --prefix ../web run build && node --env-file-if-exists=.env src/server.js",
     "test": "node --test test/*.test.js"
   },
