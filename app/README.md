@@ -76,7 +76,7 @@ La meta para la demo es menos de 10 s por respuesta. Suban el JSON al repo: es l
 
 Modelos por defecto, los de la prueba técnica: EmbeddingGemma 300M (768 dimensiones, D-054) y Qwen3 4B. Se cambian con `QVAC_MODELO_*` (constantes del SDK). Si Qwen3 4B tarda más de 10 s, el plan B es un modelo más chico o dejar las propuestas por reglas y QVAC para embeddings y explicación.
 
-**Por qué el SDK y no `qvac serve --openai`:** según la documentación del servidor HTTP, `/v1/chat/completions` acepta `response_format` pero lo ignora. Para proponer competencias necesitamos JSON garantizado, y el SDK sí lo da (`responseFormat`, AGENTS.md). Además, así no hay que exponer el servidor fuera de 127.0.0.1.
+**Por qué el SDK y no `qvac serve --openai`** (D-055, por confirmar): el SDK ya funcionó en la prueba técnica, da JSON garantizado (`responseFormat`, AGENTS.md) y corre dentro de la API, así que no hay que exponer QVAC fuera de 127.0.0.1. El servidor HTTP también acepta `response_format` con esquema en `/v1/chat/completions`; el que lo ignora es `/v1/completions` (Plan, C-69).
 
 ## Qué hace la IA y qué no
 
@@ -104,7 +104,7 @@ Después de editar, `npm run preparar` en `api/`.
 
 Funciona de punta a punta en modo sin IA: elegir ocupación, escribir, confirmar competencias, mapa de transiciones, detalle con sustento oficial, pasaporte compartible de solo lectura y acceso con clave para la demo.
 
-- **Datos (lo más importante):** hoy cada competencia es un estándar (ECL) de la matriz, de 2 a 4 por ocupación. Con tan poco detalle, almacén y vendedor no muestran conexiones. Hay que estructurar las **unidades de competencia** del Catálogo Nacional de Perfiles Ocupacionales (Plan, R26) en un CSV: ocupación, código, texto.
+- **Datos (lo más importante):** hoy cada competencia es un estándar (ECL) de la matriz, de 2 a 4 por ocupación. Con tan poco detalle, almacén y vendedor no muestran conexiones. El detalle de 8 perfiles ya está en `datos/procesados/mtpe_perfiles_detalle.csv` (elementos, criterios de desempeño y conocimientos; Plan, C-71); falta conectarlo a la app (issue #6).
 - **Equivalencias:** `datos/equivalencias.csv` trae sugerencias comentadas para que el equipo las revise y active.
 - **Textos simples:** `datos/textos_simples.csv` es un borrador de Claude; revisarlo con Diseño de la experiencia.
 - **Umbral:** el modo sin IA usa 0,4 (con 0,3 salían conexiones dudosas, como supervisar almacén ↔ atender huéspedes). Con QVAC, calibrar `UMBRAL_EMBEDDINGS` con pares marcados a mano (Plan, sección 10.3).
