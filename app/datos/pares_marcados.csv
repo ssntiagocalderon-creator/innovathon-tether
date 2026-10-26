@@ -113,5 +113,5 @@ E50,M2981001-1/E3,H2452001-2/E1,no,"Claude (IA), por revisar",Ordenar el área n
 E51,K2764001-3/E2,G2347002-2/E2,no_se,"Claude (IA), por revisar","Las dos supervisan el área de caja, pero una además gestiona documentos financieros",0.8011,0.8572
 X01,M2981001-1/E2,S3497002-2/E2,si,"Claude (IA), por revisar",Las dos limpian: áreas de un establecimiento o muebles y espacios de una casa,0.7875,0.8386
 X02,S3497002-2/E2,I2555002-1/E2,si,"Claude (IA), por revisar",Las dos limpian: una casa o las áreas de un hotel,0.7995,0.8545
-X03,G2347002-1/E2,K2764001-1/E2,no_se,"Claude (IA), por revisar","Las dos reciben y cuentan dinero del cliente, pero el banco tiene operaciones propias",0.7884,0.8018
+X03,G2347002-1/E2,K2764001-1/E2,no,Santiago (26-10),"Comparten la base de recibir y contar dinero, pero las operaciones del banco cuentan como lo que falta (decisión de Santiago, D-058)",0.7884,0.8018
 X04,M2981001-1/E1,S3497002-2/E1,si,"Claude (IA), por revisar",Las dos preparan equipos y productos de limpieza antes de limpiar,0.7918,0.8467

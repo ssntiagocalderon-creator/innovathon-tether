@@ -133,9 +133,10 @@ MARCAS_EXTRA = [  # (id, código A, código B, marca, razón)
     ('E51', 'K2764001-3/E2', 'G2347002-2/E2', 'no_se', 'Las dos supervisan el área de caja, pero una además gestiona documentos financieros'),
     ('X01', 'M2981001-1/E2', 'S3497002-2/E2', 'si', 'Las dos limpian: áreas de un establecimiento o muebles y espacios de una casa'),
     ('X02', 'S3497002-2/E2', 'I2555002-1/E2', 'si', 'Las dos limpian: una casa o las áreas de un hotel'),
-    ('X03', 'G2347002-1/E2', 'K2764001-1/E2', 'no_se', 'Las dos reciben y cuentan dinero del cliente, pero el banco tiene operaciones propias'),
+    ('X03', 'G2347002-1/E2', 'K2764001-1/E2', 'no', 'Comparten la base de recibir y contar dinero, pero las operaciones del banco cuentan como lo que falta (decisión de Santiago, D-058)'),
     ('X04', 'M2981001-1/E1', 'S3497002-2/E1', 'si', 'Las dos preparan equipos y productos de limpieza antes de limpiar'),
 ]
+QUIEN = {'X03': 'Santiago (26-10)'}  # marcas que decidió una persona; el resto, Claude
 
 
 def metricas(filas, campo, umbral, mismo_nivel=False):
@@ -172,7 +173,7 @@ def main():
         f.write('# Marcas de Claude (IA) a pedido de Santiago, 26-10, por revisar por Santiago (D-056). '
                 'es_la_misma: si | no | no_se. Los no_se no cuentan para el umbral.\n')
         for x in filas:
-            w.writerow([x['par'], x['codigo_a'], x['codigo_b'], x['marca'], 'Claude (IA), por revisar', x['razon'],
+            w.writerow([x['par'], x['codigo_a'], x['codigo_b'], x['marca'], QUIEN.get(x['par'], 'Claude (IA), por revisar'), x['razon'],
                         x['sim_elemento'], x['sim_con_ejemplos']])
     validas = [x for x in filas if x['marca'] != 'no_se']
     conteo = {m: sum(1 for x in filas if x['marca'] == m) for m in ('si', 'no', 'no_se')}
