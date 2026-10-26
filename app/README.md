@@ -99,7 +99,8 @@ Después de editar, `npm run preparar` en `api/`.
 | `equivalencias.csv` | Pares de estándares revisados a mano: "es la misma" o no (D-053). Mandan sobre el umbral | Investigación |
 | `vacantes.csv` | 5 o 6 vacantes reales de Empleos Perú por ocupación de destino, con enlace y fecha (D-050). Se traen con `python3 -I api/scripts/vacantes_empleos_peru.py datos/vacantes.csv`; vencen, así que hay que volver a traerlas antes de la demo | Negocio |
 | `cursos.csv` | Primer paso verificable: cursos CAPACITA-T o certificación (D-041). Se llenan con `python3 -I api/scripts/cursos_capacitat.py datos/cursos.csv`, que dice qué curso va con qué competencia | Economía |
-| `pares_por_marcar.csv` | 60 pares de tareas para marcar a mano si son la misma (D-053). El Excel para el equipo está en `docs/equipo/pares_por_marcar.xlsx` | Todo el equipo |
+| `pares_por_marcar.csv` | 60 pares de tareas elegidos para marcar si son la misma (D-053). El Excel está en `docs/equipo/pares_por_marcar.xlsx` | Producto y datos |
+| `pares_marcados.csv` | 115 pares ya marcados por Claude con su razón (D-056): 12 "sí" que pueden ser equivalencias validadas (D-057, por confirmar) y 8 "no sé" que revisa Santiago | Producto y datos |
 | `pares_clave.csv` | Códigos y similitud de cada par, para calibrar el umbral. No mirarlo antes de marcar | Producto y datos |
 
 ## Estado y pendientes
