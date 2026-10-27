@@ -110,6 +110,6 @@ Funciona de punta a punta en modo sin IA: elegir ocupación, escribir, confirmar
 - **Umbral:** el modo sin IA usa 0,4 (con 0,3 salían conexiones dudosas, como supervisar almacén ↔ atender huéspedes). Con QVAC, calibrar `UMBRAL_EMBEDDINGS` con pares marcados a mano (Plan, sección 10.3).
 - **Auxiliar administrativo:** sin perfil en la matriz; aparece deshabilitado hasta tener el mapa funcional.
 - **Por probar con QVAC en la Mac:** `IA_MODO=qvac` (embeddings y propuestas).
-- **Voz:** no incluida todavía (D-013). Parakeet ya funcionó en el spike; falta subir audio desde el navegador.
+- **Voz:** botón "Prefiero hablar" en la pantalla 2, solo con `IA_MODO=qvac`. El navegador graba, convierte a PCM 16 kHz mono y lo manda a `POST /api/voz`; Parakeet transcribe en memoria (el audio no se guarda) y el texto queda en el campo para que la persona lo corrija. Sin micrófono o sin el modelo, el botón no aparece o avisa, y todo sigue por texto. `npm run voz:probar` mide la voz con los audios ficticios del spike. En una laptop Windows (Core Ultra 9, sin GPU dedicada), con los otros modelos cargados: WER 5,1 % y 4,3 %, como en la Mac; unos 3,5 s para 12 s de audio y 8–12 s para 40 s. Falta probar con voces reales y acento peruano.
 - **Vacantes y cursos:** los CSV están vacíos; los llena el equipo con enlaces reales.
 - **Estilo gob.pe:** colores provisionales; ajustar a la guía oficial (Plan, sección 10.1).

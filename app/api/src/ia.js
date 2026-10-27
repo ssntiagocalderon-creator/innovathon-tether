@@ -12,7 +12,7 @@ let sdk = null;
 // Se guarda la PROMESA de carga: si llegan dos pedidos a la vez, el modelo se carga una sola vez.
 const modelos = {};
 // Estado para /api/salud y para el script de prueba.
-const estado = { embeddings: 'sin_cargar', llm: 'sin_cargar', segundos: {} };
+const estado = { embeddings: 'sin_cargar', llm: 'sin_cargar', voz: 'sin_cargar', segundos: {} };
 
 const cargarSdk = async () => {
   if (!sdk) {
@@ -37,19 +37,22 @@ const avance = (nombre) => {
   };
 };
 
+const nombreDe = { embeddings: () => config.modeloEmbeddings, llm: () => config.modeloLlm, voz: () => config.modeloVoz };
+const opcionesDe = {
+  embeddings: () => ({}),
+  llm: () => ({ modelConfig: { ctx_size: 4096 } }),
+  voz: () => ({ modelType: 'parakeet-transcription' }),
+};
+
 const modelo = (tipo) => {
   if (!modelos[tipo]) {
     modelos[tipo] = (async () => {
       const s = await cargarSdk();
-      const nombre = tipo === 'embeddings' ? config.modeloEmbeddings : config.modeloLlm;
+      const nombre = nombreDe[tipo]();
       if (!s[nombre]) throw new Error(`El SDK de QVAC no tiene el modelo ${nombre}`);
       estado[tipo] = 'cargando';
       const inicio = performance.now();
-      const id = await s.loadModel(
-        tipo === 'embeddings'
-          ? { modelSrc: s[nombre], onProgress: avance(nombre) }
-          : { modelSrc: s[nombre], modelConfig: { ctx_size: 4096 }, onProgress: avance(nombre) },
-      );
+      const id = await s.loadModel({ modelSrc: s[nombre], ...opcionesDe[tipo](), onProgress: avance(nombre) });
       estado.segundos[tipo] = Number(((performance.now() - inicio) / 1000).toFixed(1));
       estado[tipo] = 'listo';
       return id;
@@ -64,7 +67,11 @@ const modelo = (tipo) => {
 
 export const modoIa = () => config.iaModo;
 
-export const estadoIa = () => ({ modo: config.iaModo, modelos: { embeddings: config.modeloEmbeddings, llm: config.modeloLlm }, ...estado });
+export const estadoIa = () => ({
+  modo: config.iaModo,
+  modelos: { embeddings: config.modeloEmbeddings, llm: config.modeloLlm, voz: config.modeloVoz },
+  ...estado,
+});
 
 /**
  * Carga los dos modelos antes de abrir la app, para que la primera persona no espere
@@ -77,6 +84,34 @@ export const precargarModelos = async () => {
   // Primera inferencia corta: deja todo "caliente".
   const s = await cargarSdk();
   await s.embed({ modelId: await modelo('embeddings'), text: conPrefijo('prueba') });
+  // La voz es opcional: si no carga, la app sigue funcionando por texto.
+  await precargarVoz().catch((error) => console.log(`  ⚠ Voz no disponible (${error.message}). La app sigue por texto.`));
+};
+
+// ---------- Voz a texto (Parakeet, D-003) ----------
+
+export const vozDisponible = () => config.iaModo === 'qvac' && estado.voz !== 'sin_cargar' && !estado.voz.startsWith('error');
+
+export const precargarVoz = async () => {
+  if (config.iaModo !== 'qvac') return;
+  await modelo('voz');
+};
+
+/**
+ * Transcribe audio PCM s16le, 16 kHz, mono (lo que manda la web). El audio no se guarda:
+ * se transcribe en memoria y se descarta (Plan R9).
+ */
+export const transcribir = async (pcm) => {
+  if (config.iaModo !== 'qvac') throw new Error('La voz necesita IA_MODO=qvac');
+  const s = await cargarSdk();
+  const texto = await s.transcribe({ modelId: await modelo('voz'), audioChunk: pcm });
+  return texto.trim();
+};
+
+/** Transcribe un archivo WAV de 16 kHz mono (solo para el script de prueba). */
+export const transcribirArchivo = async (ruta) => {
+  const s = await cargarSdk();
+  return (await s.transcribe({ modelId: await modelo('voz'), audioChunk: ruta })).trim();
 };
 
 // ---------- Embeddings ----------

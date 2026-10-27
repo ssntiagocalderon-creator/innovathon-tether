@@ -63,6 +63,11 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 .boton-principal { width: 100%; background: var(--azul); color: var(--blanco); border: 0; border-radius: var(--radio); padding: 15px; font-weight: 600; font-size: 1.05rem; margin-top: 14px; }
 .boton-secundario { width: 100%; background: var(--blanco); color: var(--azul); border: 2px solid var(--azul); border-radius: var(--radio); padding: 12px; font-weight: 600; margin-top: 10px; }
 
+.voz { margin-top: 10px; }
+.voz .nota { margin: 6px 0 0; }
+.boton-voz { width: 100%; background: var(--verde-claro); color: var(--verde); border: 2px solid var(--verde); border-radius: var(--radio); padding: 12px; font-weight: 600; }
+.boton-voz--grabando { background: #a11; border-color: #a11; color: var(--blanco); }
+
 .competencia { border: 2px solid var(--borde); border-radius: var(--radio); padding: 14px; margin-bottom: 12px; }
 .competencia--propuesta { border-color: var(--azul); background: var(--azul-claro); }
 .competencia__cita { font-size: 0.85rem; color: var(--azul); margin: 0 0 6px; }

@@ -14,6 +14,7 @@ export const config = {
   iaModo: process.env.IA_MODO === 'qvac' ? 'qvac' : 'sin_ia',
   modeloEmbeddings: process.env.QVAC_MODELO_EMBEDDINGS || 'EMBEDDINGGEMMA_300M_Q8_0',
   modeloLlm: process.env.QVAC_MODELO_LLM || 'QWEN3_4B_INST_Q4_K_M',
+  modeloVoz: process.env.QVAC_MODELO_VOZ || 'PARAKEET_TDT_0_6B_V3_Q8_0',
   umbralEmbeddings: num(process.env.UMBRAL_EMBEDDINGS, 0.6),
   umbralLexico: num(process.env.UMBRAL_LEXICO, 0.4),
 };

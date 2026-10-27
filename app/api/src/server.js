@@ -10,7 +10,7 @@ if (config.iaModo === 'qvac') {
   try {
     await precargarModelos();
     const { segundos } = estadoIa();
-    console.log(`✓ Modelos listos: embeddings ${segundos.embeddings} s, LLM ${segundos.llm} s`);
+    console.log(`✓ Modelos listos: embeddings ${segundos.embeddings} s, LLM ${segundos.llm} s${segundos.voz != null ? `, voz ${segundos.voz} s` : ''}`);
   } catch (error) {
     console.error(`✗ No se pudieron cargar los modelos de QVAC: ${error.message}`);
     console.error('  Revisa la conexión para la primera descarga, o usa IA_MODO=sin_ia.');
