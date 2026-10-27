@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.57 |
+| Versión | 0.58 |
 | Última actualización | 27-10-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 3: desarrollo (26 al 29-10).** Alcance reenfocado en las transiciones entre ocupaciones (v0.22). Base técnica decidida (D-049, v0.33) |
@@ -751,11 +751,13 @@ Se corrió `npm run qvac:probar` del esqueleto de `app/` (D-055) en la Mac de Sa
 - [ ] 29-10: pitch de 3 minutos, ensayo con cronómetro, mockup y PPT, que son entregables (C-50). El mockup y el PPT los hacen Santiago y Claude (26-10)
   - Avance al 27-10: primer borrador del mockup, en un lienzo privado de claude.ai que Santiago puede compartir (<https://claude.ai/artifact/6RkyCs3HidyXS3t9ipoygL>). Tiene 8 pantallas: 6 del recorrido de la persona, que se pueden tocar, y 2 de la empresa como versión real (D-050, D-060). Usa la tipografía y los colores de la guía de gob.pe, pero no su logo, para que no se confunda con una página oficial (R8). Todos los datos son reales: perfiles del MTPE, CAPACÍTA-T, centros de certificación y avisos de Empleos Perú (C-72, C-73, C-78). La cajera es un ejemplo rotulado (D-062), y la empresa usa espacios entre corchetes, sin nada inventado (D-059)
   - Versión web del mismo mockup (27-10), para abrirla en el celular como la app, a pedido de Santiago: <https://claude.ai/artifact/ToBc45VAx9JQVf3L9WNyte> (privada). El lienzo queda para sacar las imágenes del PPT. No es el MVP: el MVP es la app de César con QVAC
+  - Publicado para el equipo el 27-10, a pedido de Santiago: <https://pasaporte-de-oficio.vercel.app/mockup/>, en el mismo proyecto de Vercel que la hoja del equipo y sin que los buscadores lo indexen. Se arma con `python3 -I fuente/armar_mockup.py` en `~/Developer/pasaporte-de-oficio/`, fuera del repositorio
   - A pedido de Santiago (27-10), la pantalla 2 de los dos mockups usa, junto al texto de la cajera de ejemplo, el texto con el que él probó la app (C-80): dos oficios que el catálogo reconoce y uno sin perfil oficial, que la app dice como tal (D-011, D-063)
 
 ### Fase 4: Demo Day (vie 30-10)
 - [ ] Pitch y demo
 - [ ] Registrar resultado y aprendizajes en este plan
+- [ ] Después del 30-10, bajar de Vercel la hoja del equipo y el mockup (R8)
 
 ---
 
@@ -1186,3 +1188,4 @@ Este registro únicamente documenta la revisión solicitada. No modifica las dec
 | 0.55 | 27-10-2026 | Santiago pide que cada pantalla termine con un botón a la siguiente (D-064); se aplica en los dos mockups. Se actualizan las secciones 5.1 y 17 | Santiago Calderón (con Claude) |
 | 0.56 | 27-10-2026 | Los mockups quedan acorde con lo que cuenta la persona (D-065): se quita la sugerencia de housekeeping de las pantallas 2 y 3, el mapa avisa que la melamina y la pintura están en el pasaporte y el ejemplo pasa a ser «un cajero», como dice el texto. Se actualiza la sección 17 | Santiago Calderón (con Claude) |
 | 0.57 | 27-10-2026 | En el pasaporte del mockup, la etiqueta «Declarado» pasa a decir «Lo confirmaste tú» y se quita la leyenda que la explicaba; la caja en tienda también muestra dónde certificarla (1 centro en Lima, C-78). Se actualiza la sección 5.2 | Santiago Calderón (con Claude) |
+| 0.58 | 27-10-2026 | El mockup web queda publicado para el equipo en Vercel, sin indexar; se baja después del concurso (R8). Se actualiza la sección 13 | Santiago Calderón (con Claude) |
