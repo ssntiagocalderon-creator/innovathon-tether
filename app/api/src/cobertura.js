@@ -5,11 +5,12 @@
 // En el prototipo todas pesan igual, para que "3 de 4" y "75 %" coincidan (D-052).
 
 // Decide si un par es equivalente: lo validado por el equipo manda; si no, el umbral.
-export const decidirPar = ({ similitud, validacion, umbral }) => {
+// `similitud` es la probabilidad de Laya (metodo 'decision') o el coseno/léxico (metodo 'similitud').
+export const decidirPar = ({ similitud, validacion, umbral, metodo = 'similitud' }) => {
   if (validacion === true || validacion === false) {
     return { metodo: 'validado', es_equivalente: validacion };
   }
-  return { metodo: 'similitud', es_equivalente: similitud >= umbral };
+  return { metodo, es_equivalente: similitud >= umbral };
 };
 
 /**

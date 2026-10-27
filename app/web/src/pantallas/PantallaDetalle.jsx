@@ -46,6 +46,7 @@ export default function PantallaDetalle({ ocupacion, perfilId, destino }) {
       <p className="rotulo-grande">{detalle.rotulo}</p>
       <p className="ayuda">{explicacionIa?.explicacion || detalle.explicacion}</p>
       {explicacionIa?.generada_por === 'qvac' ? <p className="nota">Explicación generada con IA local (QVAC) a partir de los perfiles oficiales.</p> : null}
+      {explicacionIa?.generada_por === 'tether' ? <p className="nota">Explicación generada con IA de QVAC (servidor de Tether) a partir de los perfiles oficiales.</p> : null}
       {!explicacionIa ? (
         <button type="button" className="boton-secundario" onClick={explicar} disabled={explicando}>
           {explicando ? 'Preparando explicación…' : 'Explícamelo más simple'}
@@ -63,7 +64,10 @@ export default function PantallaDetalle({ ocupacion, perfilId, destino }) {
               </p>
               <p className="sustento__fuente">
                 Estándar {c.destino} · MTPE
-                {c.metodo === 'validado' ? ' · conexión revisada por el equipo' : ' · conexión calculada automáticamente'}
+                {{
+                  validado: ' · conexión revisada por el equipo',
+                  decision: ' · conexión propuesta por IA local (QVAC)',
+                }[c.metodo] ?? ' · conexión calculada automáticamente'}
               </p>
             </li>
           ))}

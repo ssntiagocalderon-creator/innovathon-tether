@@ -32,15 +32,20 @@ CREATE TABLE IF NOT EXISTS competencias (
 CREATE INDEX IF NOT EXISTS competencias_ocupacion_idx ON competencias(ocupacion_id);
 
 -- Coincidencias entre pares de competencias de ocupaciones distintas (precalculadas).
--- metodo: 'validado' (lo marcó el equipo en equivalencias.csv) | 'similitud' (embeddings o léxico sobre el umbral).
+-- metodo: 'validado'  (lo marcó el equipo en equivalencias.csv)
+--       | 'decision'  (el modelo de decisión Laya juzgó que son la misma tarea; similitud = su probabilidad, D-056)
+--       | 'similitud' (embeddings o léxico sobre el umbral).
 CREATE TABLE IF NOT EXISTS coincidencias (
   a              text NOT NULL REFERENCES competencias(id) ON DELETE CASCADE,
   b              text NOT NULL REFERENCES competencias(id) ON DELETE CASCADE,
   similitud      real NOT NULL,
-  metodo         text NOT NULL CHECK (metodo IN ('validado', 'similitud')),
+  metodo         text NOT NULL CHECK (metodo IN ('validado', 'decision', 'similitud')),
   es_equivalente boolean NOT NULL,
   PRIMARY KEY (a, b)
 );
+-- Bases creadas antes de D-056: se reemplaza la restricción para aceptar 'decision'.
+ALTER TABLE coincidencias DROP CONSTRAINT IF EXISTS coincidencias_metodo_check;
+ALTER TABLE coincidencias ADD CONSTRAINT coincidencias_metodo_check CHECK (metodo IN ('validado', 'decision', 'similitud'));
 
 -- Grafo de transiciones ocupación → ocupación (precalculado; pantalla 3 sin perfil personal).
 CREATE TABLE IF NOT EXISTS transiciones (

@@ -1,7 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { citaEsTextual, leerCsv, normalizar, similitudLexica } from '../src/texto.js';
-import { proponerCompetencias } from '../src/ia.js';
+import {
+  citaEsTextual, leerCsv, normalizar, similitudLexica, sinColetilla, sinRazonamiento,
+} from '../src/texto.js';
+import { elegirPropuestas, proponerCompetencias, textoCompetencia } from '../src/ia.js';
 
 test('normaliza tildes y signos', () => {
   assert.equal(normalizar('¡Cobré en CAJA!'), 'cobre en caja');
@@ -49,4 +51,39 @@ test('modo sin IA: propone solo con citas textuales y códigos de la lista', asy
   assert.equal(propuesta_por, 'reglas');
   assert.deepEqual(propuestas.map((p) => p.codigo), ['G2347002-1']);
   assert.ok(citaEsTextual(propuestas[0].cita, 'atiendo clientes, hago transacciones en caja'));
+});
+
+test('quita la coletilla genérica del MTPE', () => {
+  assert.equal(
+    sinColetilla('Realizar las transacciones comerciales en caja, de acuerdo a los procedimientos establecidos por la empresa y normativa vigente.'),
+    'Realizar las transacciones comerciales en caja',
+  );
+  assert.equal(sinColetilla('Limpiar ambientes según el plan de trabajo'), 'Limpiar ambientes');
+  // Si todo el texto es coletilla, se deja como está.
+  assert.equal(sinColetilla('De acuerdo a la normativa'), 'De acuerdo a la normativa');
+});
+
+test('quita el bloque <think> de Qwen, aunque venga vacío o sin cerrar', () => {
+  assert.equal(sinRazonamiento('<think>\n\n</think>\n\nPuedes pasar a cajero de banco.'), 'Puedes pasar a cajero de banco.');
+  assert.equal(sinRazonamiento('<think>pienso…</think>Hola'), 'Hola');
+  assert.equal(sinRazonamiento('</think>Hola'), 'Hola');
+});
+
+test('texto de la competencia para los modelos: el simple o el oficial sin coletilla', () => {
+  assert.equal(textoCompetencia({ texto_simple: 'Cobrar en caja', descripcion: 'X' }), 'Cobrar en caja');
+  assert.equal(textoCompetencia({ descripcion: 'Cobrar en caja, de acuerdo a la normativa vigente.' }), 'Cobrar en caja');
+});
+
+test('Laya: elige la frase más probable por competencia y aplica el umbral', () => {
+  const partes = ['atiendo a los clientes', 'cobro en caja', 'cuadro la caja'];
+  const resultados = [
+    { answers: { A: { noul: 0.9 }, B: { noul: 0.1 }, C: { noul: 0.2 } } },
+    { answers: { A: { noul: 0.3 }, B: { noul: 0.8 }, C: { noul: 0.2 } } },
+    { answers: { A: { noul: 0.2 }, B: { noul: 0.6 }, C: { noul: 0.4 } } },
+  ];
+  const propuestas = elegirPropuestas(partes, ['A', 'B', 'C'], resultados, 0.5);
+  assert.deepEqual(propuestas, [
+    { codigo: 'A', cita: 'atiendo a los clientes', probabilidad: 0.9 },
+    { codigo: 'B', cita: 'cobro en caja', probabilidad: 0.8 },
+  ]);
 });

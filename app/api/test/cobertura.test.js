@@ -36,6 +36,9 @@ test('lo validado por el equipo manda sobre el umbral', () => {
   assert.deepEqual(decidirPar({ similitud: 0.2, validacion: true, umbral: 0.6 }), { metodo: 'validado', es_equivalente: true });
   assert.deepEqual(decidirPar({ similitud: 0.9, validacion: false, umbral: 0.6 }), { metodo: 'validado', es_equivalente: false });
   assert.deepEqual(decidirPar({ similitud: 0.65, validacion: undefined, umbral: 0.6 }), { metodo: 'similitud', es_equivalente: true });
+  // Con Laya, `similitud` es su probabilidad y el método queda registrado como 'decision'.
+  assert.deepEqual(decidirPar({ similitud: 0.82, validacion: undefined, umbral: 0.5, metodo: 'decision' }), { metodo: 'decision', es_equivalente: true });
+  assert.deepEqual(decidirPar({ similitud: 0.82, validacion: false, umbral: 0.5, metodo: 'decision' }), { metodo: 'validado', es_equivalente: false });
 });
 
 test('el rótulo habla de competencias, no de compatibilidad', () => {

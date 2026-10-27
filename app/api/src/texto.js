@@ -53,6 +53,17 @@ export const coseno = (a, b) => {
   return na && nb ? punto / (Math.sqrt(na) * Math.sqrt(nb)) : 0;
 };
 
+// Quita la coletilla genérica de los estándares del MTPE ("…, de acuerdo a los procedimientos de la empresa
+// y normativa vigente"). Todos la comparten, y hace que cualquier par parezca similar.
+const COLETILLA = /,?\s+(de acuerdo (a|con)|según|segun|teniendo en cuenta|considerando|cumpliendo con)\b.*$/i;
+export const sinColetilla = (texto) => {
+  const limpio = (texto || '').replace(COLETILLA, '').replace(/[.\s]+$/, '').trim();
+  return limpio || (texto || '').trim();
+};
+
+// Quita el bloque de razonamiento de modelos como Qwen3 (<think>…</think>), aunque venga vacío.
+export const sinRazonamiento = (texto) => (texto || '').replace(/<think>[\s\S]*?<\/think>/gi, '').replace(/<\/?think>/gi, '').trim();
+
 // Una cita solo vale si aparece de verdad en lo que escribió la persona (evita citas inventadas por la IA).
 export const citaEsTextual = (cita, descripcion) => {
   const c = normalizar(cita);

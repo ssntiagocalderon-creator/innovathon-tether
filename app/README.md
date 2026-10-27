@@ -66,27 +66,42 @@ npm run qvac:probar          # la primera vez descarga los modelos (varios GB) a
 
 Mide y guarda en `api/resultados/qvac-<fecha>.json`:
 1. cuánto tardan en cargar los modelos;
-2. la similitud de EmbeddingGemma entre las 24 competencias y en los pares de calibración de `datos/equivalencias.csv`, incluidas las sugerencias comentadas, y **sugiere un `UMBRAL_EMBEDDINGS`** si los pares "si" y "no" se separan;
-3. las propuestas de Qwen3 para tres relatos ficticios (cajera, limpieza, almacén), con su tiempo;
-4. una explicación de transición, con su tiempo.
+2. **el modelo de decisión Laya** (D-056, recomendación de Tether): la probabilidad de que dos competencias sean "la misma tarea", para los 250 pares de ocupaciones distintas y para los pares de calibración de `datos/equivalencias.csv` (incluidas las sugerencias comentadas). **Sugiere un `UMBRAL_DECISION`** si los pares "si" y "no" se separan;
+3. lo mismo con EmbeddingGemma (sin la coletilla común del MTPE), para comparar cuál separa mejor. Se salta con `PROBAR_EMBEDDINGS=no`;
+4. las propuestas para tres relatos ficticios (cajera, limpieza, almacén), con Laya o con Qwen3 según `PROPUESTAS`, con su tiempo;
+5. una explicación de transición, con el servidor de Tether, Qwen3 local o la plantilla según `EXPLICACION`.
 
 La meta para la demo es menos de 10 s por respuesta. Suban el JSON al repo: es la evidencia para el plan y para Tether.
 
-**Paso 2: la app con QVAC.** En `api/.env`, `IA_MODO=qvac` y el `UMBRAL_EMBEDDINGS` que salió del paso 1. Luego `npm run preparar`, que vectoriza las competencias y recalcula las transiciones, y `npm run demo`. Con `IA_MODO=qvac`, el servidor **carga los modelos antes de abrir el puerto**, así la primera persona de la demo no espera; `/api/salud` muestra si están listos y cuánto tardaron.
+**Paso 2: el servidor de Tether.** Pongan `TETHER_URL` y `TETHER_TOKEN` **solo en `api/.env`** (nunca en código, commits, capturas ni chats) y corran:
 
-Modelos por defecto, los de la prueba técnica: EmbeddingGemma 300M (768 dimensiones, D-054) y Qwen3 4B. Se cambian con `QVAC_MODELO_*` (constantes del SDK). Si Qwen3 4B tarda más de 10 s, el plan B es un modelo más chico o dejar las propuestas por reglas y QVAC para embeddings y explicación.
+```bash
+npm run tether:probar        # lista los modelos, mide una explicación y prueba json_schema
+```
 
-**Por qué el SDK y no `qvac serve --openai` (D-055):** es un proceso menos que mantener vivo en la demo y QVAC no se expone; lo único accesible es la API, con clave. Las dos vías garantizan el JSON de las propuestas: el SDK con `responseFormat` y el servidor con `response_format: { type: 'json_schema' }` ([documentación oficial](https://docs.qvac.tether.io/cli/http-server/)). Con modelos que razonan (Qwen3), hay que desactivar el razonamiento (`/no_think`) o dar suficiente `max_tokens`, o la respuesta puede salir vacía.
+El nombre del modelo que imprime va en `TETHER_MODELO`. Con `EXPLICACION=tether`, la app manda al servidor solo los nombres de las ocupaciones y los textos oficiales de las competencias; **el relato de la persona nunca sale de la máquina** (las propuestas se hacen con Laya local). Si el servidor falla o tarda más de `TETHER_TIMEOUT_MS`, se muestra la plantilla.
+
+**Paso 3: la app con QVAC.** En `api/.env`, `IA_MODO=qvac` y los umbrales que salieron del paso 1. Luego `npm run preparar`, que juzga los pares con Laya y recalcula las transiciones, y `npm run demo`. El servidor **carga solo los modelos que usa** antes de abrir el puerto, así la primera persona de la demo no espera; `/api/salud` muestra qué modelo hace cada paso, si están listos y cuánto tardaron.
+
+| Variable | Opciones (la primera es la de por defecto) |
+|---|---|
+| `PROPUESTAS` | `decision` (Laya) · `llm` (Qwen3 local con JSON Schema) |
+| `EQUIVALENCIAS` | `decision` (Laya juzga cada par) · `embeddings` (EmbeddingGemma + umbral) |
+| `EXPLICACION` | `tether` si hay `TETHER_URL`, si no `plantilla` · `local` (Qwen3) |
+
+Modelos por defecto: Laya multilingüe 322M (`LAYA_MULTILINGUAL_322M_Q8_0`), Parakeet para la voz y, solo si se eligen, EmbeddingGemma 300M y Qwen3 4B. Se cambian con `QVAC_MODELO_*` (constantes del SDK). La documentación de QVAC no dice qué idiomas cubre Laya multilingüe: por eso la calibración con pares en español es obligatoria antes de la demo.
+
+**Por qué el SDK y no `qvac serve --openai` (D-055):** es un proceso menos que mantener vivo en la demo y QVAC no se expone; lo único accesible es la API, con clave. Las dos vías garantizan el JSON de las propuestas: el SDK con `responseFormat` y el servidor con `response_format: { type: 'json_schema' }` ([documentación oficial](https://docs.qvac.tether.io/cli/http-server/)). Con modelos que razonan (Qwen3), hay que desactivar el razonamiento (`/no_think` o `reasoning_budget: false`) o dar suficiente `max_tokens`, o la respuesta puede salir vacía.
 
 ## Qué hace la IA y qué no
 
 | Paso | Quién decide |
 |---|---|
-| Proponer qué competencias describe la persona, con la frase textual que lo respalda | IA (QVAC) o reglas; se descartan códigos fuera de la lista y citas que no están en el texto |
+| Proponer qué competencias describe la persona, con la frase textual que lo respalda | Laya (QVAC, local) o reglas; se descartan códigos fuera de la lista y citas que no están en el texto |
 | Confirmar cada competencia (Sí / A veces / No / No estoy seguro, nada marcado de antemano) | La persona (D-004, D-012) |
-| Si dos competencias son equivalentes | Equipo (`datos/equivalencias.csv`) y, si no hay revisión, similitud sobre un umbral |
+| Si dos competencias son equivalentes | Equipo (`datos/equivalencias.csv`) y, si no hay revisión, Laya ("¿son la misma tarea?") sobre un umbral |
 | "Tienes 3 de 4 competencias · 75 %" | Fórmula fija, pesos iguales (D-052) |
-| Explicar la transición en lenguaje simple | Plantilla; con QVAC, el LLM solo reformula los mismos datos |
+| Explicar la transición en lenguaje simple | Plantilla; con IA (servidor de Tether o Qwen3 local), el LLM solo reformula los mismos datos |
 
 ## Lo que edita el equipo (`app/datos/`)
 
@@ -107,7 +122,7 @@ Funciona de punta a punta en modo sin IA: elegir ocupación, escribir, confirmar
 - **Datos (lo más importante):** hoy cada competencia es un estándar (ECL) de la matriz, de 2 a 4 por ocupación. Con tan poco detalle, almacén y vendedor no muestran conexiones. Hay que estructurar las **unidades de competencia** del Catálogo Nacional de Perfiles Ocupacionales (Plan, R26) en un CSV: ocupación, código, texto.
 - **Equivalencias:** `datos/equivalencias.csv` trae sugerencias comentadas para que el equipo las revise y active.
 - **Textos simples:** `datos/textos_simples.csv` es un borrador de Claude; revisarlo con Diseño de la experiencia.
-- **Umbral:** el modo sin IA usa 0,4 (con 0,3 salían conexiones dudosas, como supervisar almacén ↔ atender huéspedes). Con QVAC, calibrar `UMBRAL_EMBEDDINGS` con pares marcados a mano (Plan, sección 10.3).
+- **Umbral:** el modo sin IA usa 0,4 (con 0,3 salían conexiones dudosas, como supervisar almacén ↔ atender huéspedes). Con QVAC, calibrar `UMBRAL_DECISION` con pares marcados a mano (Plan, sección 10.3).
 - **Auxiliar administrativo:** sin perfil en la matriz; aparece deshabilitado hasta tener el mapa funcional.
 - **Por probar con QVAC en la Mac:** `IA_MODO=qvac` (embeddings y propuestas).
 - **Voz:** botón "Prefiero hablar" en la pantalla 2, solo con `IA_MODO=qvac`. El navegador graba, convierte a PCM 16 kHz mono y lo manda a `POST /api/voz`; Parakeet transcribe en memoria (el audio no se guarda) y el texto queda en el campo para que la persona lo corrija. Sin micrófono o sin el modelo, el botón no aparece o avisa, y todo sigue por texto. `npm run voz:probar` mide la voz con los audios ficticios del spike. En una laptop Windows (Core Ultra 9, sin GPU dedicada), con los otros modelos cargados: WER 5,1 % y 4,3 %, como en la Mac; unos 3,5 s para 12 s de audio y 8–12 s para 40 s. Falta probar con voces reales y acento peruano.
