@@ -54,7 +54,7 @@ const opcionesDe = {
   decision: () => ({ modelType: 'llamacpp-decision', modelConfig: { device: config.dispositivoDecision } }),
   embeddings: () => ({}),
   llm: () => ({ modelConfig: { ctx_size: 4096 } }),
-  voz: () => ({ modelType: 'parakeet-transcription' }),
+  voz: () => ({ modelType: 'parakeet-transcription', modelConfig: { language: 'es' } }),
 };
 
 const modelo = (tipo) => {
