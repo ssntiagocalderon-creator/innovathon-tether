@@ -51,6 +51,9 @@ def leer_curso(slug):
 def main():
     salida = sys.argv[1]
     comentarios = [l for l in open(salida, encoding='utf-8') if l.startswith('#')]
+    # Las filas de certificación las pone centros_certificacion.py: se conservan.
+    certificaciones = [f for f in csv.reader(l for l in open(salida, encoding='utf-8') if not l.startswith('#'))
+                       if len(f) > 2 and f[2] == 'certificacion']
     cache, filas = {}, []
     for ecl, slugs in CURSOS.items():
         for slug in slugs:
@@ -63,8 +66,8 @@ def main():
     with open(salida, 'w', encoding='utf-8', newline='') as f:
         csv.writer(f).writerow(['codigo_ecl', 'nombre', 'tipo', 'url', 'horas', 'modalidad', 'gratuito', 'fuente'])
         f.writelines(comentarios)
-        csv.writer(f).writerows(filas)
-    print(len(filas), 'filas')
+        csv.writer(f).writerows(filas + certificaciones)
+    print(len(filas), 'filas de cursos;', len(certificaciones), 'de certificación conservadas')
 
 
 if __name__ == '__main__':
