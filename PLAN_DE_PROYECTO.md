@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.55 |
+| Versión | 0.56 |
 | Última actualización | 27-10-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 3: desarrollo (26 al 29-10).** Alcance reenfocado en las transiciones entre ocupaciones (v0.22). Base técnica decidida (D-049, v0.33) |
@@ -942,6 +942,7 @@ Si nadie del equipo programa, el código lo hacen Santiago, Claude y Codex, y De
 | D-062 | 27-10-2026 | La historia del pitch y de la demo se arma con un caso real de las entrevistas, con permiso de la persona; su relato no se sube al repositorio y va sin apellido ni datos que la identifiquen. Si no hay uno a tiempo, se usa la cajera de tienda que pasa a cajera en una entidad financiera (D-058), dicha claramente como ejemplo | Sigue D-059 y da una historia verdadera para el pitch. Los compañeros ya están entrevistando | Personajes ficticios, como Carmen y Luis (sección 7.2) | Claude (propuesta), confirmada por Santiago (27-10) · vigente |
 | D-063 | 27-10-2026 | La pantalla 2, «¿Qué sabes hacer?», reconoce todo lo que la persona cuenta, de su ocupación y de cualquier otro oficio del catálogo del MTPE, en una sola lista para confirmar. No hay una sección aparte para lo demás. Si algo no tiene perfil oficial, la app lo dice ahí mismo (D-011) | Santiago (27-10): «mientras más opciones, más difícil de usar y menos intuitiva; el qué sabes hacer debería incluir todo» (D-043). Una persona sabe hacer más que su ocupación, y el catálogo lo reconoce [C-80] | Una sección «Otras cosas que sabes hacer» en el pasaporte (propuesta de Claude); reconocer solo las tareas de las 9 ocupaciones de la app, como hace hoy el prototipo | Santiago (27-10) · vigente |
 | D-064 | 27-10-2026 | Cada pantalla termina con un botón principal que lleva a la siguiente: ocupación, qué sabes hacer, mapa, qué te falta, empleos y pasaporte; en el mockup siguen las dos de la empresa y la vuelta al inicio | Santiago (27-10), al revisar el mockup: desde el mapa no había cómo seguir. Hace el recorrido más fácil para quien usa poco la tecnología (D-043) | Dejar que la persona busque el camino en los enlaces de cada pantalla | Santiago (27-10) · vigente |
+| D-065 | 27-10-2026 | Todo lo que muestra la app va acorde con lo que la persona contó: el mapa no recomienda caminos que solo salen de un parecido flojo, como housekeeping para alguien que cobra en una caja. Lo que la persona sabe de otros oficios queda en su pasaporte, con dónde certificarlo, y el mapa lo dice | Santiago (27-10): «me gustaría que todos los ejemplos vayan acorde». La sugerencia de housekeeping salía de un par marcado «no sé» (C-75) | Mostrar como «por revisar» los caminos con tareas parecidas (D-057) | Santiago (27-10) · vigente |
 
 ---
 
@@ -1183,3 +1184,4 @@ Este registro únicamente documenta la revisión solicitada. No modifica las dec
 | 0.53 | 27-10-2026 | Santiago decide que «¿Qué sabes hacer?» reconozca todo, con el catálogo completo del MTPE y en una sola lista, sin una sección aparte (D-063). Prueba con un texto real (C-80): la búsqueda reconoce otros oficios si el texto se parte en frases. El mockup muestra a la cajera que además pinta paredes. Se actualizan las secciones 5.1, 13, 17 y 18 | Santiago Calderón (con Claude) |
 | 0.54 | 27-10-2026 | A pedido de Santiago, los mockups usan en la pantalla 2 el texto con el que probó la app (C-80). Se actualiza la sección 13 | Santiago Calderón (con Claude) |
 | 0.55 | 27-10-2026 | Santiago pide que cada pantalla termine con un botón a la siguiente (D-064); se aplica en los dos mockups. Se actualizan las secciones 5.1 y 17 | Santiago Calderón (con Claude) |
+| 0.56 | 27-10-2026 | Los mockups quedan acorde con lo que cuenta la persona (D-065): se quita la sugerencia de housekeeping de las pantallas 2 y 3, el mapa avisa que la melamina y la pintura están en el pasaporte y el ejemplo pasa a ser «un cajero», como dice el texto. Se actualiza la sección 17 | Santiago Calderón (con Claude) |
