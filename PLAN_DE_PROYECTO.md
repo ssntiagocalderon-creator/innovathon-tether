@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.54 |
+| Versión | 0.55 |
 | Última actualización | 27-10-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 3: desarrollo (26 al 29-10).** Alcance reenfocado en las transiciones entre ocupaciones (v0.22). Base técnica decidida (D-049, v0.33) |
@@ -284,7 +284,7 @@ El trabajo independiente con RUC y recibo por honorarios (D-022, D-032) queda pa
 
 ### 5.1 Flujo
 
-Son las pantallas 1 a 4 del prototipo; las pantallas 5 a 7 son de la Parte 2 (sección 6.2).
+Son las pantallas 1 a 4 del prototipo; las pantallas 5 a 7 son de la Parte 2 (sección 6.2). Cada pantalla termina con un botón que lleva a la siguiente (D-064).
 
 1. **¿A qué te dedicas?** La persona elige su ocupación de una lista con nombres simples; para empezar, las cinco del MTPE (sección 5.5, D-039). Si su oficio no está en la lista, la app lo dice y le muestra los perfiles más cercanos solo como exploración (D-011).
 2. **¿Qué sabes hacer?** La persona escribe algo breve, guiada por ejemplos de su ocupación. Para un cajero, por ejemplo: "manejar la caja registradora", "hacer boletas a mano" o "llevar las cuentas en un Excel" (D-039). Puede tocar los ejemplos que le calzan, escribir con sus palabras o dictarlo por voz (D-013, D-043). La IA traduce lo que escribió a competencias oficiales, de su ocupación y de cualquier otro oficio del catálogo del MTPE, y la persona las confirma, todas en una sola lista y sin secciones aparte (D-063), con preguntas simples: *Sí, lo hago*, *A veces o con ayuda*, *No* o *No estoy seguro*, sin nada marcado de antemano (D-004). Cada propuesta muestra la frase de la que salió, y si la persona la corrige, la propuesta se retira (D-012). Es declarativo: la app no valida lo que la persona dice, como espera el MTPE (sección 16). Si algo de lo que cuenta no tiene perfil oficial, la app lo dice ahí mismo, sin forzar un parecido (D-011) [C-80].
@@ -941,6 +941,7 @@ Si nadie del equipo programa, el código lo hacen Santiago, Claude y Codex, y De
 | D-061 | 27-10-2026 | Las piezas del Estado que no se pueden usar en el concurso, ID gob.pe y el módulo de notificaciones, no se simulan en la app: van dibujadas en el mockup y contadas en el pitch como parte de la versión real | Sigue la regla de no inventar nada (D-059) y la misma lógica que el lado de la empresa (D-050). Además, una pantalla de ID gob.pe simulada se podría confundir con el servicio oficial (R8) | Simularlas y rotularlas como simuladas, como decía D-035 | Claude (propuesta), confirmada por Santiago (27-10) · vigente |
 | D-062 | 27-10-2026 | La historia del pitch y de la demo se arma con un caso real de las entrevistas, con permiso de la persona; su relato no se sube al repositorio y va sin apellido ni datos que la identifiquen. Si no hay uno a tiempo, se usa la cajera de tienda que pasa a cajera en una entidad financiera (D-058), dicha claramente como ejemplo | Sigue D-059 y da una historia verdadera para el pitch. Los compañeros ya están entrevistando | Personajes ficticios, como Carmen y Luis (sección 7.2) | Claude (propuesta), confirmada por Santiago (27-10) · vigente |
 | D-063 | 27-10-2026 | La pantalla 2, «¿Qué sabes hacer?», reconoce todo lo que la persona cuenta, de su ocupación y de cualquier otro oficio del catálogo del MTPE, en una sola lista para confirmar. No hay una sección aparte para lo demás. Si algo no tiene perfil oficial, la app lo dice ahí mismo (D-011) | Santiago (27-10): «mientras más opciones, más difícil de usar y menos intuitiva; el qué sabes hacer debería incluir todo» (D-043). Una persona sabe hacer más que su ocupación, y el catálogo lo reconoce [C-80] | Una sección «Otras cosas que sabes hacer» en el pasaporte (propuesta de Claude); reconocer solo las tareas de las 9 ocupaciones de la app, como hace hoy el prototipo | Santiago (27-10) · vigente |
+| D-064 | 27-10-2026 | Cada pantalla termina con un botón principal que lleva a la siguiente: ocupación, qué sabes hacer, mapa, qué te falta, empleos y pasaporte; en el mockup siguen las dos de la empresa y la vuelta al inicio | Santiago (27-10), al revisar el mockup: desde el mapa no había cómo seguir. Hace el recorrido más fácil para quien usa poco la tecnología (D-043) | Dejar que la persona busque el camino en los enlaces de cada pantalla | Santiago (27-10) · vigente |
 
 ---
 
@@ -1181,3 +1182,4 @@ Este registro únicamente documenta la revisión solicitada. No modifica las dec
 | 0.52 | 27-10-2026 | Versión web del mockup, para el celular. Se actualiza la sección 13 | Santiago Calderón (con Claude) |
 | 0.53 | 27-10-2026 | Santiago decide que «¿Qué sabes hacer?» reconozca todo, con el catálogo completo del MTPE y en una sola lista, sin una sección aparte (D-063). Prueba con un texto real (C-80): la búsqueda reconoce otros oficios si el texto se parte en frases. El mockup muestra a la cajera que además pinta paredes. Se actualizan las secciones 5.1, 13, 17 y 18 | Santiago Calderón (con Claude) |
 | 0.54 | 27-10-2026 | A pedido de Santiago, los mockups usan en la pantalla 2 el texto con el que probó la app (C-80). Se actualiza la sección 13 | Santiago Calderón (con Claude) |
+| 0.55 | 27-10-2026 | Santiago pide que cada pantalla termine con un botón a la siguiente (D-064); se aplica en los dos mockups. Se actualizan las secciones 5.1 y 17 | Santiago Calderón (con Claude) |
