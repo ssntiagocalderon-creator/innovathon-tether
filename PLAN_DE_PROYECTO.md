@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.53 |
+| Versión | 0.54 |
 | Última actualización | 27-10-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 3: desarrollo (26 al 29-10).** Alcance reenfocado en las transiciones entre ocupaciones (v0.22). Base técnica decidida (D-049, v0.33) |
@@ -751,6 +751,7 @@ Se corrió `npm run qvac:probar` del esqueleto de `app/` (D-055) en la Mac de Sa
 - [ ] 29-10: pitch de 3 minutos, ensayo con cronómetro, mockup y PPT, que son entregables (C-50). El mockup y el PPT los hacen Santiago y Claude (26-10)
   - Avance al 27-10: primer borrador del mockup, en un lienzo privado de claude.ai que Santiago puede compartir (<https://claude.ai/artifact/6RkyCs3HidyXS3t9ipoygL>). Tiene 8 pantallas: 6 del recorrido de la persona, que se pueden tocar, y 2 de la empresa como versión real (D-050, D-060). Usa la tipografía y los colores de la guía de gob.pe, pero no su logo, para que no se confunda con una página oficial (R8). Todos los datos son reales: perfiles del MTPE, CAPACÍTA-T, centros de certificación y avisos de Empleos Perú (C-72, C-73, C-78). La cajera es un ejemplo rotulado (D-062), y la empresa usa espacios entre corchetes, sin nada inventado (D-059)
   - Versión web del mismo mockup (27-10), para abrirla en el celular como la app, a pedido de Santiago: <https://claude.ai/artifact/ToBc45VAx9JQVf3L9WNyte> (privada). El lienzo queda para sacar las imágenes del PPT. No es el MVP: el MVP es la app de César con QVAC
+  - A pedido de Santiago (27-10), la pantalla 2 de los dos mockups usa, junto al texto de la cajera de ejemplo, el texto con el que él probó la app (C-80): dos oficios que el catálogo reconoce y uno sin perfil oficial, que la app dice como tal (D-011, D-063)
 
 ### Fase 4: Demo Day (vie 30-10)
 - [ ] Pitch y demo
@@ -1179,3 +1180,4 @@ Este registro únicamente documenta la revisión solicitada. No modifica las dec
 | 0.51 | 27-10-2026 | Primer borrador del mockup: 8 pantallas con datos reales, sin el logo de gob.pe. Se actualiza la sección 13 | Santiago Calderón (con Claude) |
 | 0.52 | 27-10-2026 | Versión web del mockup, para el celular. Se actualiza la sección 13 | Santiago Calderón (con Claude) |
 | 0.53 | 27-10-2026 | Santiago decide que «¿Qué sabes hacer?» reconozca todo, con el catálogo completo del MTPE y en una sola lista, sin una sección aparte (D-063). Prueba con un texto real (C-80): la búsqueda reconoce otros oficios si el texto se parte en frases. El mockup muestra a la cajera que además pinta paredes. Se actualizan las secciones 5.1, 13, 17 y 18 | Santiago Calderón (con Claude) |
+| 0.54 | 27-10-2026 | A pedido de Santiago, los mockups usan en la pantalla 2 el texto con el que probó la app (C-80). Se actualiza la sección 13 | Santiago Calderón (con Claude) |
