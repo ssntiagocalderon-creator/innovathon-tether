@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.56 |
+| Versión | 0.57 |
 | Última actualización | 27-10-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 3: desarrollo (26 al 29-10).** Alcance reenfocado en las transiciones entre ocupaciones (v0.22). Base técnica decidida (D-049, v0.33) |
@@ -307,7 +307,7 @@ Son las pantallas 1 a 4 del prototipo; las pantallas 5 a 7 son de la Parte 2 (se
 | **Con referencia** | Un cliente o jefe lo confirmó; se indica quién y cómo | Confirmación de la dueña de un taller |
 | **Certificado oficialmente** | Lo certificó un centro autorizado por el MTPE y se puede verificar en la fuente oficial | Certificado de competencia laboral en costura |
 
-No es una escala automática: subir una foto o recibir una referencia no convierte una habilidad en "certificada". Ninguna afirmación dice "certificado por IA". En el prototipo se usan "declarado" y "certificado oficialmente"; los otros dos niveles quedan para después, por ejemplo para las referencias de empleadores (sección 9).
+No es una escala automática: subir una foto o recibir una referencia no convierte una habilidad en "certificada". Ninguna afirmación dice "certificado por IA". En el prototipo se usan "declarado" y "certificado oficialmente"; en la pantalla, "declarado" se escribe "Lo confirmaste tú", porque Santiago no entendió la palabra sola (27-10); los otros dos niveles quedan para después, por ejemplo para las referencias de empleadores (sección 9).
 
 ### 5.3 Cómo se calcula y se valida una conexión (D-042)
 
@@ -1185,3 +1185,4 @@ Este registro únicamente documenta la revisión solicitada. No modifica las dec
 | 0.54 | 27-10-2026 | A pedido de Santiago, los mockups usan en la pantalla 2 el texto con el que probó la app (C-80). Se actualiza la sección 13 | Santiago Calderón (con Claude) |
 | 0.55 | 27-10-2026 | Santiago pide que cada pantalla termine con un botón a la siguiente (D-064); se aplica en los dos mockups. Se actualizan las secciones 5.1 y 17 | Santiago Calderón (con Claude) |
 | 0.56 | 27-10-2026 | Los mockups quedan acorde con lo que cuenta la persona (D-065): se quita la sugerencia de housekeeping de las pantallas 2 y 3, el mapa avisa que la melamina y la pintura están en el pasaporte y el ejemplo pasa a ser «un cajero», como dice el texto. Se actualiza la sección 17 | Santiago Calderón (con Claude) |
+| 0.57 | 27-10-2026 | En el pasaporte del mockup, la etiqueta «Declarado» pasa a decir «Lo confirmaste tú» y se quita la leyenda que la explicaba; la caja en tienda también muestra dónde certificarla (1 centro en Lima, C-78). Se actualiza la sección 5.2 | Santiago Calderón (con Claude) |
