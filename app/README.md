@@ -76,7 +76,7 @@ La meta para la demo es menos de 10 s por respuesta. Suban el JSON al repo: es l
 
 Modelos por defecto, los de la prueba técnica: EmbeddingGemma 300M (768 dimensiones, D-054) y Qwen3 4B. Se cambian con `QVAC_MODELO_*` (constantes del SDK). Si Qwen3 4B tarda más de 10 s, el plan B es un modelo más chico o dejar las propuestas por reglas y QVAC para embeddings y explicación.
 
-**Por qué el SDK y no `qvac serve --openai`:** según la documentación del servidor HTTP, `/v1/chat/completions` acepta `response_format` pero lo ignora. Para proponer competencias necesitamos JSON garantizado, y el SDK sí lo da (`responseFormat`, AGENTS.md). Además, así no hay que exponer el servidor fuera de 127.0.0.1.
+**Por qué el SDK y no `qvac serve --openai` (D-055):** es un proceso menos que mantener vivo en la demo y QVAC no se expone; lo único accesible es la API, con clave. Las dos vías garantizan el JSON de las propuestas: el SDK con `responseFormat` y el servidor con `response_format: { type: 'json_schema' }` ([documentación oficial](https://docs.qvac.tether.io/cli/http-server/)). Con modelos que razonan (Qwen3), hay que desactivar el razonamiento (`/no_think`) o dar suficiente `max_tokens`, o la respuesta puede salir vacía.
 
 ## Qué hace la IA y qué no
 

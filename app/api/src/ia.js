@@ -1,7 +1,8 @@
 // Capa de IA. Dos modos (IA_MODO):
-//   - 'qvac':   @qvac/sdk dentro de este proceso. Se usa el SDK y no el servidor HTTP porque
-//               el servidor ignora response_format en /v1/chat/completions, y necesitamos JSON
-//               garantizado para proponer competencias. El SDK sí lo soporta (AGENTS.md, SDK v0.22).
+//   - 'qvac':   @qvac/sdk dentro de este proceso (D-055): un proceso menos en la demo y QVAC no se expone.
+//               El JSON de las propuestas lo garantiza `responseFormat` (json_schema). El servidor
+//               `qvac serve --openai` también lo respeta (docs v0.16), así que un servidor remoto, como el
+//               de Tether, puede usarse con el mismo esquema.
 //   - 'sin_ia': reglas y similitud léxica, para desarrollar sin descargar modelos.
 // En los dos modos la IA solo PROPONE; la persona confirma (D-004, D-012).
 import { config } from './config.js';
