@@ -2,8 +2,8 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.40 |
-| Última actualización | 24-10-2026 |
+| Versión | 0.41 |
+| Última actualización | 27-10-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 2: workshops (24-10).** Alcance reenfocado en las transiciones entre ocupaciones (v0.22). Base técnica decidida (D-049, v0.33) |
 | Repositorio | `ssntiagocalderon-creator/innovathon-tether` (privado) |
@@ -657,6 +657,23 @@ La calidad de la voz a texto se mide con la **tasa de error por palabra (WER)**:
    - Probar el cálculo de transiciones con las cinco ocupaciones: si encuentra las transiciones conocidas y si propone conexiones absurdas (D-042). Es el experimento más importante.
    - Probar si la IA relaciona las competencias del MTPE con las de los avisos de la bolsa de trabajo (sección 10.1), para mostrar vacantes que calzan con el pasaporte.
 
+### 12.3 La app con QVAC en Windows (27-10)
+
+Equipo: laptop Windows 11 con Intel Core Ultra 9 185H, 31 GB de RAM y gráficos integrados Intel Arc, sin GPU dedicada. Con Ollama y `qvac serve` abiertos a la vez, que compitieron por memoria. Mismos modelos que el prototipo y relatos y audios de **personas ficticias**. Resultados en `app/api/resultados/`.
+
+| Etapa | Resultado | Detalle |
+|---|---|---|
+| Voz a texto: Parakeet TDT 0.6B v3 | ✅ WER de **5,1 %** (Jhon) y **4,3 %** (Rosa), igual que en la Mac; **8–12 s por audio de ~40 s** y **~3,5 s por 12 s**, unas 30 veces más lento que en la Mac [C-71] | `npm run voz:probar` |
+| Embeddings (EmbeddingGemma 300M) | ✅ 1,4 s para 24 competencias. Similitud entre ocupaciones distintas de 0,56 a 0,96; los pares "sí" y "no" de `equivalencias.csv` se mezclan, así que no sale un umbral [C-72] | `npm run qvac:probar` |
+| Propuestas (Qwen3 4B) | ⚠️ 26–157 s por relato en el script; ~10–14 s dentro de la app. Almacén no propuso nada en el script, pero sí en la app; en el cajero, "cuadro la caja" se asoció a "Encargarte del área de cajas" [C-72] | Ídem |
+| Explicación (Qwen3 4B) | ⚠️ 16–28 s; el texto empieza con `<think></think>` y dice que la persona "ya sabe" atender caja en un banco [C-72] | Ídem |
+
+Conclusiones:
+
+1. **La voz funciona en Windows con la misma calidad**, y unos 3–4 s para lo que una persona cuenta en 10–15 s alcanza para la demo. Se agregó a la app (D-013): la persona graba, el texto queda en el campo para corregirlo y el audio no se guarda.
+2. **El cuello de botella es el LLM:** las propuestas rondan la meta de 10 s solo dentro de la app, y la explicación la supera. Hay que medir con Ollama y `qvac serve` cerrados antes de decidir entre un modelo más chico o el servidor de Tether [C-70].
+3. Falta quitar `<think></think>` de la explicación y calibrar `UMBRAL_EMBEDDINGS` con más pares revisados (sección 10.3).
+
 ---
 
 ## 13. Plan de trabajo
@@ -900,7 +917,7 @@ Si nadie del equipo programa, el código lo hacen Santiago, Claude y Codex, y De
 
 ## 18. Tabla de control de cifras
 
-Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C-43 (**22-10-2026**) y C-44 a C-51 (**23-10-2026**) y C-52 a C-68 (**24-10-2026**) y C-69 a C-70 (**27-10-2026**). Fuentes:
+Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C-43 (**22-10-2026**) y C-44 a C-51 (**23-10-2026**) y C-52 a C-68 (**24-10-2026**) y C-69 a C-72 (**27-10-2026**). Fuentes:
 - **INEI-EPEN:** INEI, *Comportamiento de los indicadores del mercado laboral a nivel nacional y en 27 ciudades, enero-diciembre 2025* (informe técnico, febrero 2026). <https://m.inei.gob.pe/media/MenuRecursivo/boletines/01-informe-tecnico-empleo-nacional.pdf>
 - **MTPE-EDO:** MTPE-DISEL, *Demanda ocupacional en Perú* (EDO al 2026, 26-01-2026). <https://cdn.www.gob.pe/uploads/document/file/9787299/7490464-peru_informe-edo-al-2026-26-01-2026.pdf>
 - **MTPE-CERT:** MTPE, nota de prensa del 02-04-2023. <https://www.gob.pe/institucion/mtpe/noticias/737109-mtpe-cerca-de-60-mil-personas-certificaron-formalmente-sus-competencias-laborales-en-el-pais>
@@ -1005,6 +1022,8 @@ Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C
 | C-68 | Dinámica de cinco etapas de Innova Ulima: punto de partida, encontrar oportunidades, el obstáculo, convencer al empleador y próximo paso, que pregunta qué acción concreta hará la persona en los siguientes siete días | (cualitativo) | TALLER-ETAPAS | Diapositiva de la dinámica |
 | C-69 | Servidor HTTP de QVAC (documentación oficial, versión v0.16): en el chat, `response_format.type` acepta `text`, `json_object` y `json_schema`; no se combina con `tools` (error 400); en modelos con razonamiento, un `max_tokens` bajo puede dejar la respuesta vacía, y se evita desactivando el razonamiento o subiendo `max_tokens`. En el chat solo se ignoran `n`, `logprobs`, `stop`, `top_logprobs` y `logit_bias`. `/docs` y `/openapi.json` quedan públicos aunque haya clave. *Corrige la versión anterior de esta fila, que citaba una vista previa vieja de la documentación según la cual `response_format` se ignoraba.* El código de `@qvac/cli` 0.17.0 (npm, 26-10-2026) pasa `responseFormat` al SDK en `routes/chat.js` | Se respeta en chat | [Documentación de QVAC, HTTP server](https://docs.qvac.tether.io/cli/http-server/) | Secciones de chat y de autenticación. Consultado el 27-10-2026 |
 | C-70 | Formulario "QVAC Delegated Inference access" del equipo Tether Expansion: ofrece probar QWEN 3.8 27B en su servidor; pide correo y si ya se tiene cuenta (para pedir una extensión). César lo llenó el 27-10 | Qwen 3.8 27B | Formulario de Google mostrado por Hugo (Tether) en la mentoría del 27-10-2026 | Encabezado del formulario. Captura de César (27-10). El enlace no se sube al repo |
+| C-71 | Voz a texto con Parakeet TDT 0.6B v3 en una laptop Windows (Core Ultra 9 185H, sin GPU dedicada): misma calidad que en la Mac, pero más lento | WER 5,1 % (Jhon) y 4,3 % (Rosa); 8,4 s por 41 s de audio y 7,8 s por 36 s en el script; 12,4 s por 36 s y 3,5 s por 12 s dentro de la app | `app/api/resultados/voz-2026-10-27-14-42.json` y mediciones de `POST /api/voz` | Mismo método de WER que C-26. Audios ficticios de `spike-qvac/audio`. Con Ollama y `qvac serve` abiertos. Medido el 27-10-2026 |
+| C-72 | `npm run qvac:probar` en la misma laptop: embeddings 1,4 s para 24 competencias; similitud entre ocupaciones de 0,556 a 0,960 (mediana 0,713); sin umbral que separe los pares de calibración; propuestas de Qwen3 4B de 26 a 157 s por relato; explicación de 16 a 28 s | 26–157 s | `app/api/resultados/qvac-2026-10-27-03-32.json` y `qvac-2026-10-27-04-23.json` | Dos corridas; en la segunda competía con `qvac serve` cargado con los mismos modelos. Relatos ficticios. Medido el 27-10-2026 |
 
 ---
 
@@ -1107,3 +1126,4 @@ Este registro únicamente documenta la revisión solicitada. No modifica las dec
 | 0.38 | 25-10-2026 | Esqueleto del prototipo en `app/` (rama `feat/app-esqueleto`, sin fusionar): API Fastify con la fórmula fija (pesos iguales, D-052), Postgres con pgvector(768), capa de IA con QVAC o modo sin IA, web para el celular con las pantallas 1 a 4, vacantes y pasaporte compartible (D-050), y acceso con clave para la demo por ngrok (C-67). Las competencias son, por ahora, los estándares (ECL) de la matriz, con un borrador de textos simples por revisar (D-043). Funciona de punta a punta en modo sin IA, con pruebas automáticas; falta probarlo con QVAC en la Mac. Nueva decisión D-055 (SDK en lugar del servidor HTTP; por confirmar) y cifra C-69 | César (con Claude) |
 | 0.39 | 25-10-2026 | QVAC listo para probar en el prototipo: `npm run qvac:probar` en `app/api` mide la carga de los modelos, la similitud de EmbeddingGemma (con un umbral sugerido a partir de los pares de `equivalencias.csv`), las propuestas de Qwen3 para tres relatos ficticios y una explicación, y guarda el resultado en `app/api/resultados/`. No necesita Postgres. Con `IA_MODO=qvac`, el servidor precarga los modelos antes de abrir el puerto. Se verificó la lógica con un SDK simulado; la prueba real queda pendiente, porque desde el entorno de Claude no se pueden descargar los modelos | César (con Claude) |
 | 0.40 | 27-10-2026 | **Corrección:** el servidor HTTP de QVAC sí respeta `response_format` con `json_schema` en el chat, según la documentación oficial v0.16 y el código de `@qvac/cli` 0.17.0; lo contrario venía de una vista previa vieja de la documentación. Se corrigen C-69, el motivo de D-055 y los textos de `app/`. Se registra el formulario de acceso de Tether al modelo Qwen 3.8 27B (C-70), que César pidió el 27-10. AGENTS.md suma lo verificado sobre el servidor HTTP, los modelos de decisión y el audio de Parakeet | César (con Claude) |
+| 0.41 | 27-10-2026 | Voz a texto en el prototipo (D-013): botón "Prefiero hablar" en la pantalla 2, `POST /api/voz` con Parakeet en QVAC y conversión a 16 kHz en el navegador; el audio no se guarda y la persona corrige el texto. Nueva sección 12.3 con la prueba de la app con QVAC en una laptop Windows: voz con la misma calidad que en la Mac (C-71) y el LLM como cuello de botella (C-72) | César (con Claude) |
