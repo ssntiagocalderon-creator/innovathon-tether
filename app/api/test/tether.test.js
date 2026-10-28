@@ -41,6 +41,7 @@ test('el chat apaga el razonamiento y quita <think>', async () => {
   assert.equal(texto, 'Puedes pasar a cajero de banco.');
   const { cuerpo } = recibidos.at(-1);
   assert.equal(cuerpo.reasoning_budget, false);
+  assert.equal(cuerpo.chat_template_kwargs.enable_thinking, false);
   assert.equal(cuerpo.model, 'modelo-de-prueba');
 });
 

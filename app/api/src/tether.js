@@ -35,7 +35,9 @@ export const modelosTether = async () => (await pedir('/v1/models')).data?.map((
 
 /**
  * Chat con el servidor de Tether. Si se pasa responseFormat (json_schema), se manda como response_format.
- * Desactiva el razonamiento (reasoning_budget: false) para que no salgan bloques <think> ni respuestas vacías.
+ * Desactiva el razonamiento para que no salgan bloques <think> ni respuestas vacías. El servidor de Tether
+ * (qwen-38-27b) ignora reasoning_budget y /no_think: razona hasta agotar max_tokens y devuelve content vacío.
+ * Lo que sí respeta es chat_template_kwargs.enable_thinking (probado el 27-10). Se mandan los dos.
  */
 export const chatTether = async ({ messages, responseFormat, maxTokens = 400, temperature = 0.3 }) => {
   const cuerpo = {
@@ -44,6 +46,7 @@ export const chatTether = async ({ messages, responseFormat, maxTokens = 400, te
     max_tokens: maxTokens,
     temperature,
     reasoning_budget: false,
+    chat_template_kwargs: { enable_thinking: false },
     ...(responseFormat ? { response_format: responseFormat } : {}),
   };
   const datos = await pedir('/v1/chat/completions', { method: 'POST', body: JSON.stringify(cuerpo) });
