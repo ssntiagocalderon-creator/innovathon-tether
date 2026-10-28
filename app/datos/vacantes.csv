@@ -1,0 +1,17 @@
+ocupacion_id,region,titulo,empresa,url,fecha_publicacion,es_simulada
+# Vacantes reales copiadas a mano de Empleos Perú (D-050): 5 o 6 por ocupación de destino.
+# url es obligatoria (enlace a la publicación original); fecha_publicacion en formato AAAA-MM-DD.
+# es_simulada: si | no. Si es simulada, la app la rotula así.
+housekeeping,No indica,PERSONAL DE LIMPIEZA – HOUSEKEEPING H.K,Empresa reservada,https://mtpe-candidatos.empleosperu.gob.pe/search-jobs?jobId=f0523968dd5948548bfbd8d05d2ae264,2026-10-23,no
+housekeeping,No indica,HOUSEKEEPER – SONESTA,Empresa reservada,https://mtpe-candidatos.empleosperu.gob.pe/search-jobs?jobId=cb3c58f24c9c4bdd9ba5e0ba8c3543a3,2026-10-23,no
+housekeeping,No indica,HOUSEKEEPING (PARIWANA HOTELES ),Empresa reservada,https://mtpe-candidatos.empleosperu.gob.pe/search-jobs?jobId=ee7768866aab419ca486adaa5caba6b5,2026-10-23,no
+housekeeping,No indica,HOUSEKEEPING (PARIWANA HOTELES),Empresa reservada,https://mtpe-candidatos.empleosperu.gob.pe/search-jobs?jobId=01959cab1efa433090c9258b99dc39d0,2026-10-23,no
+housekeeping,Loreto,Housekeeping - PERSONAL DE LIMPIEZA,SERVICIOS NASH S.A.C.,https://mtpe-candidatos.empleosperu.gob.pe/search-jobs?jobId=db542d73ee4746418973fadbc1748822,2026-10-22,no
+trabajador_hogar,Lima,Trabajadora del hogar,CERDAN LIMAY TOMAS HUMBERTO,https://mtpe-candidatos.empleosperu.gob.pe/search-jobs?jobId=df147211dbeb42468810a9ddebf9b165,2026-10-15,no
+trabajador_hogar,Amazonas,TRABAJADORA DEL HOGAR/AMA DE CASA,INVERSIONES & SERVICIOS ECOLAC CHACHAPOYAS S.R.L.,https://mtpe-candidatos.empleosperu.gob.pe/search-jobs?jobId=0447f95dc910402c9b31f95cb065bbcc,2026-10-23,no
+trabajador_hogar,Amazonas,EMPLEADA DOMÉSTICA,MENDOZA GUEVARA DANI DE JESUS,https://mtpe-candidatos.empleosperu.gob.pe/search-jobs?jobId=ba714ec361d9481898d44f381e7fca86,2026-10-23,no
+caja_financiera,Lima,CAJERO (A) - SANTA ANITA,PERU MONEY SOCIEDAD ANONIMA CERRADA,https://mtpe-candidatos.empleosperu.gob.pe/search-jobs?jobId=6307523023ce49cc8ddd51ab05780e89,2026-09-29,no
+caja_financiera,Lima,CAJERO (A) - CENTRO CIVICO,PERU MONEY SOCIEDAD ANONIMA CERRADA,https://mtpe-candidatos.empleosperu.gob.pe/search-jobs?jobId=40ffdcde5716443fb54879ab95c1f2f2,2026-09-29,no
+caja_financiera,Lima,CAJERO - MEGA PLAZA,PERU MONEY SOCIEDAD ANONIMA CERRADA,https://mtpe-candidatos.empleosperu.gob.pe/search-jobs?jobId=20990f74ed84497fb582af0151f3699c,2026-09-29,no
+caja_financiera,No indica,REPRESENTANTE DE SERVICIOS - CAJA CUSCO,Empresa reservada,https://mtpe-candidatos.empleosperu.gob.pe/search-jobs?jobId=ed9828d75b7543b2bc73a83d67e741c0,2026-10-21,no
+compras,Lima,"ENCARGADO(A)DE COMPRAS, DESPACHO Y ALMACÉN",PRO-SELLER S.R.L.,https://mtpe-candidatos.empleosperu.gob.pe/search-jobs?jobId=0a7d9febd09f48a7853a9d3d406ccc9e,2026-09-08,no

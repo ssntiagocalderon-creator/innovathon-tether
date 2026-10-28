@@ -39,6 +39,7 @@ docs/
   auditoria/     auditorías de Codex (20-10 y 22-10)
   pitch/         guion del pitch de 1 minuto para el Open Day
 spike-qvac/      prueba técnica DESECHABLE de QVAC (no es el producto)
+app/             prototipo del concurso: API, web y datos que edita el equipo (ver app/README.md)
 ```
 
 ## Datos
