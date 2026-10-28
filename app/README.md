@@ -93,6 +93,8 @@ Modelos por defecto: Laya multilingüe 322M (`LAYA_MULTILINGUAL_322M_Q8_0`), Par
 
 **Por qué el SDK y no `qvac serve --openai` (D-055):** es un proceso menos que mantener vivo en la demo y QVAC no se expone; lo único accesible es la API, con clave. Las dos vías garantizan el JSON de las propuestas: el SDK con `responseFormat` y el servidor con `response_format: { type: 'json_schema' }` ([documentación oficial](https://docs.qvac.tether.io/cli/http-server/)). Con modelos que razonan (Qwen3), hay que desactivar el razonamiento (`/no_think` o `reasoning_budget: false`) o dar suficiente `max_tokens`, o la respuesta puede salir vacía.
 
+**Qué cuenta como "ya la tienes"** (Plan, D-057, confirmada por Santiago): solo lo que la persona confirmó y las equivalencias validadas a mano (`datos/equivalencias.csv` y los "sí" de `datos/pares_marcados.csv`). Laya, EmbeddingGemma y cualquier umbral solo sugieren: la persona decide. Lo que falta para el cajero de banco son las operaciones propias del banco (D-058), y eso se cuenta por tareas (issue #6).
+
 ## Qué hace la IA y qué no
 
 | Paso | Quién decide |
@@ -112,19 +114,22 @@ Después de editar, `npm run preparar` en `api/`.
 | `ocupaciones.json` | Ocupaciones y los estándares (ECL) de la matriz que componen cada una | Producto y datos |
 | `textos_simples.csv` | Cada estándar en palabras de todos los días (D-043) | Diseño de la experiencia |
 | `equivalencias.csv` | Pares de estándares revisados a mano: "es la misma" o no (D-053). Mandan sobre el umbral | Investigación |
-| `vacantes.csv` | 5 o 6 vacantes reales de Empleos Perú por ocupación de destino, con enlace y fecha (D-050) | Negocio |
-| `cursos.csv` | Primer paso verificable: cursos CAPACITA-T o certificación (D-041) | Economía |
+| `vacantes.csv` | 5 o 6 vacantes reales de Empleos Perú por ocupación de destino, con enlace y fecha (D-050). Se traen con `python3 -I api/scripts/vacantes_empleos_peru.py datos/vacantes.csv`; vencen, así que hay que volver a traerlas antes de la demo | Negocio |
+| `cursos.csv` | Primer paso verificable: cursos CAPACITA-T o certificación (D-041). Se llenan con `python3 -I api/scripts/cursos_capacitat.py datos/cursos.csv`, que dice qué curso va con qué competencia | Economía |
+| `pares_por_marcar.csv` | 60 pares de tareas elegidos para marcar si son la misma (D-053). El Excel está en `docs/equipo/pares_por_marcar.xlsx` | Producto y datos |
+| `pares_marcados.csv` | 115 pares ya marcados por Claude con su razón (D-056): 12 "sí" que pueden ser equivalencias validadas (D-057, por confirmar) y 8 "no sé" que revisa Santiago | Producto y datos |
+| `pares_clave.csv` | Códigos y similitud de cada par, para calibrar el umbral. No mirarlo antes de marcar | Producto y datos |
 
 ## Estado y pendientes
 
 Funciona de punta a punta en modo sin IA: elegir ocupación, escribir, confirmar competencias, mapa de transiciones, detalle con sustento oficial, pasaporte compartible de solo lectura y acceso con clave para la demo.
 
-- **Datos (lo más importante):** hoy cada competencia es un estándar (ECL) de la matriz, de 2 a 4 por ocupación. Con tan poco detalle, almacén y vendedor no muestran conexiones. Hay que estructurar las **unidades de competencia** del Catálogo Nacional de Perfiles Ocupacionales (Plan, R26) en un CSV: ocupación, código, texto.
+- **Datos (lo más importante):** hoy cada competencia es un estándar (ECL) de la matriz, de 2 a 4 por ocupación. Con tan poco detalle, almacén y vendedor no muestran conexiones. El detalle de 8 perfiles ya está en `datos/procesados/mtpe_perfiles_detalle.csv` (elementos, criterios de desempeño y conocimientos; Plan, C-71); falta conectarlo a la app (issue #6).
 - **Equivalencias:** `datos/equivalencias.csv` trae sugerencias comentadas para que el equipo las revise y active.
 - **Textos simples:** `datos/textos_simples.csv` es un borrador de Claude; revisarlo con Diseño de la experiencia.
 - **Umbral:** el modo sin IA usa 0,4 (con 0,3 salían conexiones dudosas, como supervisar almacén ↔ atender huéspedes). Con QVAC, calibrar `UMBRAL_DECISION` con pares marcados a mano (Plan, sección 10.3).
 - **Auxiliar administrativo:** sin perfil en la matriz; aparece deshabilitado hasta tener el mapa funcional.
 - **Por probar con QVAC en la Mac:** `IA_MODO=qvac` (embeddings y propuestas).
 - **Voz:** botón "Prefiero hablar" en la pantalla 2, solo con `IA_MODO=qvac`. El navegador graba, convierte a PCM 16 kHz mono y lo manda a `POST /api/voz`; Parakeet transcribe en memoria (el audio no se guarda) y el texto queda en el campo para que la persona lo corrija. Sin micrófono o sin el modelo, el botón no aparece o avisa, y todo sigue por texto. `npm run voz:probar` mide la voz con los audios ficticios del spike. En una laptop Windows (Core Ultra 9, sin GPU dedicada), con los otros modelos cargados: WER 5,1 % y 4,3 %, como en la Mac; unos 3,5 s para 12 s de audio y 8–12 s para 40 s. Falta probar con voces reales y acento peruano.
-- **Vacantes y cursos:** los CSV están vacíos; los llena el equipo con enlaces reales.
+- **Vacantes, cursos y certificación:** ya hay 13 vacantes reales de Empleos Perú, 12 cursos gratuitos de CAPACITA-T y, en `datos/cursos.csv`, dónde certificarse en Lima para 22 de los 24 estándares (Plan, C-72, C-73 y C-78). Falta revisar con el equipo qué curso va con qué competencia.
 - **Estilo gob.pe:** colores provisionales; ajustar a la guía oficial (Plan, sección 10.1).
