@@ -10,7 +10,17 @@ const pedir = async (ruta, opciones = {}) => {
   return datos;
 };
 
+// La voz va como audio crudo (PCM 16 kHz), no como JSON.
+const transcribir = async (pcm) => {
+  const respuesta = await fetch('/api/voz', { method: 'POST', headers: { 'content-type': 'application/octet-stream' }, body: pcm });
+  const datos = await respuesta.json().catch(() => ({}));
+  if (!respuesta.ok) throw new Error(datos.error || `Error ${respuesta.status}`);
+  return datos;
+};
+
 export const api = {
+  salud: () => pedir('/salud'),
+  transcribir,
   ocupacionesOrigen: () => pedir('/ocupaciones?origen=true'),
   crearPerfil: (ocupacionId, descripcion, region) =>
     pedir('/perfiles', { method: 'POST', body: { ocupacion_id: ocupacionId, descripcion, region } }),

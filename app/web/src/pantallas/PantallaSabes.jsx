@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { api } from '../api.js';
 import Estado from '../componentes/Estado.jsx';
+import BotonVoz from '../componentes/BotonVoz.jsx';
 
 const OPCIONES = [
   { valor: 'si', texto: 'Sí, lo hago' },
@@ -64,6 +65,7 @@ export default function PantallaSabes({ ocupacion, ir }) {
             onChange={(e) => setDescripcion(e.target.value)}
             placeholder="Ej.: atiendo a los clientes, cobro en efectivo y con tarjeta, y cuadro la caja al cerrar."
           />
+          <BotonVoz alTranscribir={(texto) => setDescripcion((d) => (d.trim() ? `${d.trim()} ${texto}` : texto).slice(0, 2000))} />
           <button type="button" className="boton-principal" onClick={proponer} disabled={cargando}>
             {descripcion.trim() ? 'Ver qué reconocemos' : 'Seguir sin escribir'}
           </button>

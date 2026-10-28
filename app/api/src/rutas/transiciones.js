@@ -1,6 +1,6 @@
 import { consulta } from '../db.js';
 import { calcularCobertura, rotulo } from '../cobertura.js';
-import { explicarConPlantilla, explicarConQvac } from '../ia.js';
+import { explicarConIa, explicarConPlantilla } from '../ia.js';
 import {
   cargarPares, competenciasDe, competenciasPorId, cursosPara, obtenerOcupacion,
 } from '../repositorio.js';
@@ -66,7 +66,7 @@ export default async function rutasTransiciones(app) {
     return detalleTransicion({ origen, destino, cobertura });
   });
 
-  // Explicación con el LLM de QVAC (opcional, puede tardar). En modo sin IA devuelve la plantilla.
+  // Explicación con IA (servidor de Tether o Qwen local, según EXPLICACION). Si no hay IA o falla, la plantilla.
   app.post('/transiciones/:origen/:destino/explicar', async (req, reply) => {
     const origen = await obtenerOcupacion(req.params.origen);
     const destino = await obtenerOcupacion(req.params.destino);
@@ -79,12 +79,15 @@ export default async function rutasTransiciones(app) {
     );
     const detalle = await detalleTransicion({ origen, destino, cobertura });
     const texto = (c) => c?.texto_simple || c?.descripcion;
-    const explicacion = await explicarConQvac({
+    // Solo se envían nombres de ocupaciones y textos oficiales de competencias: nunca el relato de la persona.
+    const generada = await explicarConIa({
       origen,
       destino,
       compartidasTexto: detalle.compartidas.map((c) => texto(c.competencia)),
       faltantesTexto: detalle.faltantes.map(texto),
     });
-    return { explicacion: explicacion || detalle.explicacion, generada_por: explicacion ? 'qvac' : 'plantilla' };
+    return generada
+      ? { explicacion: generada.texto, generada_por: generada.generada_por }
+      : { explicacion: detalle.explicacion, generada_por: 'plantilla' };
   });
 }
