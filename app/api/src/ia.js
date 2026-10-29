@@ -11,6 +11,7 @@
 //   - Explicación en lenguaje simple: servidor de Tether (Qwen 3.8 27B), Qwen local o plantilla.
 // El porcentaje NO lo da la IA: es una fórmula fija que cuenta competencias (cobertura.js, D-052).
 // La IA solo PROPONE; la persona confirma (D-004, D-012) y el equipo puede validar pares (D-053).
+import { MAXIMO_PREGUNTAS } from './preguntas.js';
 import { config } from './config.js';
 import { citaEsTextual, frases, similitudLexica, sinColetilla, sinRazonamiento } from './texto.js';
 import { chatTether, tetherDisponible } from './tether.js';
@@ -245,6 +246,8 @@ const esquemaPropuestas = {
       properties: {
         propuestas: {
           type: 'array',
+          // Sin maxItems: con él la gramática de llama.cpp se volvió tan pesada que Qwen no terminaba (29-10).
+          // El tope de 5 lo pone elegirPreguntas.
           items: {
             type: 'object',
             additionalProperties: false,
@@ -257,16 +260,19 @@ const esquemaPropuestas = {
   },
 };
 
+const TOKENS_PROPUESTAS = 400;
+
 const proponerConLlm = async (descripcion, competencias) => {
   const s = await cargarSdk();
   const modelId = await modelo('llm');
   const lista = competencias
-    .map((c) => `- ${c.id}: ${c.descripcion}${c.texto_simple ? ` (en palabras simples: ${c.texto_simple})` : ''}`)
+    .map((c) => `- ${c.id}${c.ocupacion ? ` (${c.ocupacion})` : ''}: ${textoCompetencia(c)}`)
     .join('\n');
   const sistema = [
     'Eres orientador laboral del Ministerio de Trabajo del Perú.',
     'Te doy lo que una persona cuenta de su trabajo y una lista de competencias oficiales.',
-    'Devuelve SOLO las competencias de la lista que la persona describe claramente.',
+    'Devuelve SOLO las competencias de la lista que la persona describe claramente,',
+    `como máximo ${MAXIMO_PREGUNTAS}: las más claras primero.`,
     'Para cada una copia literalmente la frase de la persona que la respalda.',
     'Si ninguna calza, devuelve una lista vacía. No inventes. /no_think',
   ].join(' ');
@@ -274,13 +280,19 @@ const proponerConLlm = async (descripcion, competencias) => {
     modelId,
     stream: false,
     responseFormat: esquemaPropuestas,
+    // Tope de tokens: 5 propuestas con su cita caben de sobra. Sin tope, con el catálogo entero Qwen3 4B
+    // siguió generando más de 20 min en la laptop de César (29-10).
+    generationParams: { temp: 0, predict: TOKENS_PROPUESTAS },
     history: [
       { role: 'system', content: sistema },
       { role: 'user', content: `Competencias:\n${lista}\n\nLo que cuenta la persona:\n${descripcion}` },
     ],
   });
-  const { propuestas } = JSON.parse(sinRazonamiento((await run.final).contentText));
-  return propuestas;
+  try {
+    return JSON.parse(sinRazonamiento((await run.final).contentText)).propuestas;
+  } catch {
+    return []; // respuesta cortada por el tope: se preguntan las tareas de su ocupación
+  }
 };
 
 // ---------- Propuesta sin IA ----------

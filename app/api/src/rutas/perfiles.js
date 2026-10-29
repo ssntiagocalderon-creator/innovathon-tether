@@ -3,11 +3,32 @@ import { consulta, pool } from '../db.js';
 import { rotulo } from '../cobertura.js';
 import { proponerCompetencias } from '../ia.js';
 import { cargarPares, competenciasDe, obtenerOcupacion } from '../repositorio.js';
+import { elegirPreguntas } from '../preguntas.js';
 import { detalleTransicion } from './transiciones.js';
 import { coberturaPorTareas } from '../tareas.js';
 
 const RESPUESTAS = new Set(['si', 'a_veces', 'no', 'no_seguro']);
 const LIMITE_DESCRIPCION = 2000;
+const LIMITE_TOTAL = 6000; // lo que se junta al contar más varias veces
+
+const sinTextosInternos = ({ ocupacion_id: _o, ...c }) => c;
+
+// Para la demo, las preguntas salen solo de la ocupación de la persona: con todo el catálogo cada respuesta tardaba
+// 31-46 s con Laya y 72-195 s con Qwen3 4B, y Laya proponía tareas del destino (p. ej. caja del banco) que rompían
+// el "2 de 3 tareas" de D-058 (César, 29-10).
+const candidatasDe = async (ocupacion) =>
+  (await competenciasDe(ocupacion.id)).map((c) => ({ ...c, ocupacion: ocupacion.nombre_simple }));
+
+// Guarda las preguntas de la persona sin respuesta: nada queda marcado de antemano (D-004).
+const guardarPreguntas = async (cliente, perfilId, preguntas, propuestaPor) => {
+  for (const c of preguntas) {
+    await cliente.query(
+      `INSERT INTO perfil_competencia (perfil_id, competencia_id, respuesta, propuesta_por, cita)
+       VALUES ($1, $2, NULL, $3, $4) ON CONFLICT (perfil_id, competencia_id) DO NOTHING`,
+      [perfilId, c.id, c.propuesta ? propuestaPor : null, c.cita],
+    );
+  }
+};
 
 const obtenerPerfil = async (id) => {
   if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
@@ -23,16 +44,17 @@ const confirmadasDe = async (perfilId) =>
 
 export default async function rutasPerfiles(app) {
   // Pantalla 2: la persona elige su ocupación y escribe brevemente qué sabe hacer.
-  // Devuelve las competencias de su ocupación; las que la IA o las reglas proponen vienen con su cita.
+  // Devuelve hasta 5 preguntas de su ocupación: primero lo que la IA o las reglas reconocen, con su cita, y luego
+  // las demás tareas de su ocupación (ver preguntas.js).
   app.post('/perfiles', async (req, reply) => {
     const { ocupacion_id: ocupacionId, descripcion = '', region = null } = req.body || {};
     const ocupacion = await obtenerOcupacion(ocupacionId);
     if (!ocupacion) return reply.code(400).send({ error: 'Ocupación no válida' });
     if (descripcion.length > LIMITE_DESCRIPCION) return reply.code(400).send({ error: 'Descripción demasiado larga' });
 
-    const competencias = await competenciasDe(ocupacion.id);
-    const { propuestas, propuesta_por: propuestaPor } = await proponerCompetencias(descripcion, competencias);
-    const porCodigo = new Map(propuestas.map((p) => [p.codigo, p.cita]));
+    const candidatas = await candidatasDe(ocupacion);
+    const { propuestas, propuesta_por: propuestaPor } = await proponerCompetencias(descripcion, candidatas);
+    const preguntas = elegirPreguntas({ propuestas, candidatas, ocupacionId: ocupacion.id });
 
     const cliente = await pool.connect();
     try {
@@ -41,23 +63,12 @@ export default async function rutasPerfiles(app) {
         'INSERT INTO perfiles (ocupacion_id, descripcion, region) VALUES ($1, $2, $3) RETURNING id',
         [ocupacion.id, descripcion || null, region],
       );
-      for (const c of competencias) {
-        // Ninguna respuesta queda marcada de antemano (D-004): respuesta = NULL.
-        await cliente.query(
-          `INSERT INTO perfil_competencia (perfil_id, competencia_id, respuesta, propuesta_por, cita)
-           VALUES ($1, $2, NULL, $3, $4)`,
-          [perfil.id, c.id, porCodigo.has(c.id) ? propuestaPor : null, porCodigo.get(c.id) || null],
-        );
-      }
+      await guardarPreguntas(cliente, perfil.id, preguntas, propuestaPor);
       await cliente.query('COMMIT');
       return {
         perfil_id: perfil.id,
         ocupacion: { id: ocupacion.id, nombre_simple: ocupacion.nombre_simple },
-        competencias: competencias.map((c) => ({
-          ...c,
-          propuesta: porCodigo.has(c.id),
-          cita: porCodigo.get(c.id) || null,
-        })),
+        competencias: preguntas.map(sinTextosInternos),
         propuesta_por: propuestaPor,
       };
     } catch (error) {
@@ -66,6 +77,55 @@ export default async function rutasPerfiles(app) {
     } finally {
       cliente.release();
     }
+  });
+
+  // "Cuéntanos más": la persona agrega lo que siente que le faltó. La IA recibe todo lo que contó y vuelve a mirar su
+  // ocupación: marca con su cita las preguntas que ahora reconoce y agrega las que aún no se le hicieron (hasta 5).
+  // Las respuestas que ya dio no cambian.
+  app.post('/perfiles/:id/mas', async (req, reply) => {
+    const perfil = await obtenerPerfil(req.params.id);
+    if (!perfil) return reply.code(404).send({ error: 'Perfil no encontrado' });
+    const extra = typeof req.body?.descripcion === 'string' ? req.body.descripcion.trim() : '';
+    if (!extra) return reply.code(400).send({ error: 'Cuéntanos algo más para buscar otras tareas' });
+    if (extra.length > LIMITE_DESCRIPCION) return reply.code(400).send({ error: 'Descripción demasiado larga' });
+    const descripcion = [perfil.descripcion, extra].filter(Boolean).join('\n');
+    if (descripcion.length > LIMITE_TOTAL) return reply.code(400).send({ error: 'Ya contaste bastante: responde las preguntas que tienes' });
+
+    const previas = (await consulta(
+      'SELECT competencia_id, cita FROM perfil_competencia WHERE perfil_id = $1', [perfil.id],
+    )).rows;
+    const yaPreguntadas = new Set(previas.map((r) => r.competencia_id));
+    const sinCita = new Set(previas.filter((r) => !r.cita).map((r) => r.competencia_id));
+    const candidatas = await candidatasDe(await obtenerOcupacion(perfil.ocupacion_id));
+    const { propuestas, propuesta_por: propuestaPor } = await proponerCompetencias(descripcion, candidatas);
+    const preguntas = elegirPreguntas({
+      propuestas, candidatas, ocupacionId: perfil.ocupacion_id, yaPreguntadas, completar: false,
+    });
+    const reconocidas = propuestas.filter((p) => sinCita.has(p.codigo)).map((p) => ({ id: p.codigo, cita: p.cita }));
+
+    const cliente = await pool.connect();
+    try {
+      await cliente.query('BEGIN');
+      await cliente.query('UPDATE perfiles SET descripcion = $2 WHERE id = $1', [perfil.id, descripcion]);
+      await guardarPreguntas(cliente, perfil.id, preguntas, propuestaPor);
+      for (const r of reconocidas) {
+        await cliente.query(
+          'UPDATE perfil_competencia SET cita = $3, propuesta_por = $4 WHERE perfil_id = $1 AND competencia_id = $2',
+          [perfil.id, r.id, r.cita, propuestaPor],
+        );
+      }
+      await cliente.query('COMMIT');
+    } catch (error) {
+      await cliente.query('ROLLBACK');
+      throw error;
+    } finally {
+      cliente.release();
+    }
+    return {
+      competencias: preguntas.map(sinTextosInternos),
+      reconocidas,
+      propuesta_por: propuestaPor,
+    };
   });
 
   // La persona responde Sí / A veces / No / No estoy seguro por cada competencia.
