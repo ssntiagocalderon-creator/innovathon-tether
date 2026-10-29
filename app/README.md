@@ -1,4 +1,4 @@
-# Pasaporte de Oficio · prototipo
+# Purichamba (antes Pasaporte de Oficio) · prototipo
 
 Prototipo del concurso, construido sobre la base técnica D-049 (Plan, sección 10): API en Node.js con Fastify, Postgres con pgvector y QVAC para la IA local. `spike-qvac/` sigue siendo desechable; el producto vive aquí.
 
