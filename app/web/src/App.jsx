@@ -4,18 +4,29 @@ import PantallaSabes from './pantallas/PantallaSabes.jsx';
 import PantallaMapa from './pantallas/PantallaMapa.jsx';
 import PantallaDetalle from './pantallas/PantallaDetalle.jsx';
 import PantallaPasaporte from './pantallas/PantallaPasaporte.jsx';
+import PantallaEmpresaRegistro from './pantallas/PantallaEmpresaRegistro.jsx';
+import PantallaEmpresaPanel from './pantallas/PantallaEmpresaPanel.jsx';
 
 // Navegación simple con una pila de pantallas (sin librería de rutas).
-// Única ruta con URL propia: #/p/<token>, el pasaporte compartido.
-const tokenDeLaUrl = () => window.location.hash.match(/^#\/p\/([\w-]+)$/)?.[1] || null;
+// Rutas con URL propia: #/p/<token>, el pasaporte compartido; #/empresa, el registro de empresas;
+// y #/empresa/<token>, el panel privado de la empresa (D-071).
+const rutaDeLaUrl = () => {
+  const { hash } = window.location;
+  const pasaporte = hash.match(/^#\/p\/([\w-]+)$/)?.[1];
+  if (pasaporte) return { tipo: 'pasaporte', token: pasaporte };
+  const panel = hash.match(/^#\/empresa\/([\w-]+)$/)?.[1];
+  if (panel) return { tipo: 'panel', token: panel };
+  if (hash === '#/empresa') return { tipo: 'registro' };
+  return null;
+};
 
 export default function App() {
   const [pila, setPila] = useState([{ pantalla: 'ocupacion' }]);
-  const [token, setToken] = useState(tokenDeLaUrl);
+  const [ruta, setRuta] = useState(rutaDeLaUrl);
   const actual = pila.at(-1);
 
   useEffect(() => {
-    const alCambiar = () => setToken(tokenDeLaUrl());
+    const alCambiar = () => setRuta(rutaDeLaUrl());
     window.addEventListener('hashchange', alCambiar);
     return () => window.removeEventListener('hashchange', alCambiar);
   }, []);
@@ -27,10 +38,15 @@ export default function App() {
 
   const ir = (pantalla, datos = {}) => setPila((p) => [...p, { pantalla, ...datos }]);
   const volver = () => setPila((p) => (p.length > 1 ? p.slice(0, -1) : p));
-  const inicio = () => setPila([{ pantalla: 'ocupacion' }]);
+  const inicio = () => {
+    if (ruta) window.location.hash = '';
+    setPila([{ pantalla: 'ocupacion' }]);
+  };
 
   let contenido;
-  if (token) contenido = <PantallaPasaporte token={token} />;
+  if (ruta?.tipo === 'pasaporte') contenido = <PantallaPasaporte token={ruta.token} />;
+  else if (ruta?.tipo === 'registro') contenido = <PantallaEmpresaRegistro />;
+  else if (ruta?.tipo === 'panel') contenido = <PantallaEmpresaPanel token={ruta.token} />;
   else if (actual.pantalla === 'ocupacion') contenido = <PantallaOcupacion ir={ir} />;
   else if (actual.pantalla === 'sabes') contenido = <PantallaSabes {...actual} ir={ir} />;
   else if (actual.pantalla === 'mapa') contenido = <PantallaMapa {...actual} ir={ir} />;
@@ -44,7 +60,7 @@ export default function App() {
           <span className="encabezado__aviso">Prototipo de concurso · no es un sitio oficial</span>
         </div>
         <div className="encabezado__titulo">
-          {pila.length > 1 && !token ? (
+          {pila.length > 1 && !ruta ? (
             <button type="button" className="enlace-volver" onClick={volver} aria-label="Volver">← Volver</button>
           ) : null}
           <button type="button" className="nombre-app" onClick={inicio}>Pasaporte de Oficio</button>

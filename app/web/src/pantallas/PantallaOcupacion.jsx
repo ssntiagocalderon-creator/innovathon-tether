@@ -34,6 +34,7 @@ export default function PantallaOcupacion({ ir }) {
           </li>
         ))}
       </ul>
+      <p className="nota enlace-empresa">¿Eres una empresa formal? <a href="#/empresa">Publica un empleo</a></p>
     </section>
   );
 }

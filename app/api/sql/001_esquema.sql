@@ -102,3 +102,49 @@ CREATE TABLE IF NOT EXISTS cursos (
   gratuito       boolean,
   fuente         text NOT NULL
 );
+
+-- Lado de la empresa (D-071, por confirmar con Santiago). Nada se carga de antemano: solo empresas reales que se
+-- registran (D-059). Los avisos van en su propia tabla porque `vacantes` se recarga entera desde vacantes.csv.
+CREATE TABLE IF NOT EXISTS empresas (
+  id           uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  ruc          text NOT NULL UNIQUE,         -- 11 dígitos con dígito verificador válido
+  razon_social text NOT NULL,
+  region       text NOT NULL,
+  correo       text NOT NULL,                -- para avisarle de postulaciones
+  verificada   boolean NOT NULL DEFAULT false, -- true solo tras consultar el padrón de SUNAT (activo y habido, D-068)
+  token_panel  text NOT NULL UNIQUE,         -- enlace privado al panel; sin contraseñas
+  creado_en    timestamptz NOT NULL DEFAULT now()
+);
+
+-- Aviso de una empresa registrada. Sin planilla, sueldo ni seguro social no se publica (D-068).
+CREATE TABLE IF NOT EXISTS avisos (
+  id            serial PRIMARY KEY,
+  empresa_id    uuid NOT NULL REFERENCES empresas(id) ON DELETE CASCADE,
+  ocupacion_id  text NOT NULL REFERENCES ocupaciones(id) ON DELETE CASCADE,
+  titulo        text NOT NULL,
+  region        text NOT NULL,
+  sueldo        integer NOT NULL CHECK (sueldo > 0), -- soles al mes
+  en_planilla   boolean NOT NULL CHECK (en_planilla),
+  seguro_social boolean NOT NULL CHECK (seguro_social),
+  url           text,                        -- el mismo aviso en Empleos Perú, si también lo publicó ahí
+  activo        boolean NOT NULL DEFAULT true,
+  creado_en     timestamptz NOT NULL DEFAULT now()
+);
+
+-- Estándares oficiales que pide el aviso: con ellos la persona ve "Tienes 2 de 3 tareas" frente al aviso.
+CREATE TABLE IF NOT EXISTS aviso_competencia (
+  aviso_id       integer NOT NULL REFERENCES avisos(id) ON DELETE CASCADE,
+  competencia_id text NOT NULL REFERENCES competencias(id) ON DELETE CASCADE,
+  PRIMARY KEY (aviso_id, competencia_id)
+);
+
+-- La persona decide a quién postular. El contacto lo deja ella, solo para esa empresa.
+CREATE TABLE IF NOT EXISTS postulaciones (
+  id        serial PRIMARY KEY,
+  aviso_id  integer NOT NULL REFERENCES avisos(id) ON DELETE CASCADE,
+  perfil_id uuid NOT NULL REFERENCES perfiles(id) ON DELETE CASCADE,
+  contacto  text NOT NULL,
+  estado    text NOT NULL DEFAULT 'nueva' CHECK (estado IN ('nueva', 'vista')),
+  creado_en timestamptz NOT NULL DEFAULT now(),
+  UNIQUE (aviso_id, perfil_id)
+);

@@ -12,6 +12,7 @@ import rutasTransiciones from './rutas/transiciones.js';
 import rutasPerfiles from './rutas/perfiles.js';
 import rutasVacantes from './rutas/vacantes.js';
 import rutasVoz from './rutas/voz.js';
+import rutasEmpresas from './rutas/empresas.js';
 
 const WEB_DIST = fileURLToPath(new URL('../../web/dist', import.meta.url));
 
@@ -31,6 +32,7 @@ export const crearApp = async ({ logger = true } = {}) => {
     await api.register(rutasPerfiles);
     await api.register(rutasVacantes);
     await api.register(rutasVoz);
+    await api.register(rutasEmpresas);
   }, { prefix: '/api' });
 
   // Si existe el build de la web, la API también la sirve (un solo proceso para la demo).
