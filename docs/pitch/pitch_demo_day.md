@@ -6,6 +6,8 @@
 
 **Fuente de las diapositivas:** `diapositivas/` (una por archivo, en el orden de `deck.json`). El PPTX y el PDF se rehacen con `exportar/`: `npm install` y luego `npm run exportar`, con Google Chrome instalado. El PPTX copia la posición, el tamaño y el color de cada elemento tal como los dibuja Chrome, y lleva el guion en las notas.
 
+**Preguntas del jurado:** las respuestas a la mentoría pre-pitch (28-10), con una frase para decir y su fuente, están en [respuestas_jurado.html](respuestas_jurado.html). También están en claude.ai (<https://claude.ai/artifact/Se3FUAHTy9vft8B86dLnU7>, página privada de Santiago) y en PDF.
+
 ## Guion (unos 2 min 20 s; el límite es de 3 minutos)
 
 | Diapositiva | Tiempo | Qué decir | Fuentes |
