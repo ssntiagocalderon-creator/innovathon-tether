@@ -47,6 +47,6 @@ export const calcularCobertura = (origen, destino, pares) => {
   };
 };
 
-// Texto que ve la persona: nunca "compatibilidad" ni "probabilidad" (D-052).
+// Texto que ve la persona: nunca "compatibilidad" ni "probabilidad" (D-052). Se cuentan tareas (D-058).
 export const rotulo = ({ tiene, total, porcentaje }) =>
-  `Tienes ${tiene} de ${total} competencias · ${porcentaje} %`;
+  `Tienes ${tiene} de ${total} tareas · ${porcentaje} %`;

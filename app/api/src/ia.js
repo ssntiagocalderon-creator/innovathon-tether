@@ -332,14 +332,14 @@ export const proponerCompetencias = async (descripcion, competencias) => {
 /** Explicación por plantilla (siempre disponible, sin latencia). */
 export const explicarConPlantilla = ({ origen, destino, compartidas, faltantes }) => {
   if (compartidas.length === 0) {
-    return `Según los perfiles oficiales, ${destino.nombre_simple} pide competencias distintas a las de ${origen.nombre_simple}. Es un cambio más largo.`;
+    return `Según los perfiles oficiales, ${destino.nombre_simple} pide tareas distintas a las de ${origen.nombre_simple}. Es un cambio más largo.`;
   }
   const falta = faltantes.length === 0
-    ? 'Ya tienes todas las competencias que pide.'
+    ? 'Ya haces todas las tareas que pide.'
     : faltantes.length === 1
-      ? 'Te falta 1 competencia para completar el perfil.'
-      : `Te faltan ${faltantes.length} competencias para completar el perfil.`;
-  return `Lo que haces como ${origen.nombre_simple} también se pide en ${destino.nombre_simple}: ${compartidas.length} competencia${compartidas.length === 1 ? '' : 's'} en común según los perfiles oficiales del MTPE. ${falta}`;
+      ? 'Te falta 1 tarea para completar el puesto.'
+      : `Te faltan ${faltantes.length} tareas para completar el puesto.`;
+  return `Lo que haces como ${origen.nombre_simple} también se pide en ${destino.nombre_simple}: ${compartidas.length} tarea${compartidas.length === 1 ? '' : 's'} en común según los perfiles oficiales del MTPE. ${falta}`;
 };
 
 const INSTRUCCION_EXPLICAR = 'Explica en 2 o 3 frases simples, en español peruano y tuteando, por qué una persona puede pasar de una ocupación a otra. Usa SOLO los datos que te doy, sin cifras nuevas. Nunca digas que algo está certificado.';

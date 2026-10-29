@@ -41,6 +41,6 @@ test('lo validado por el equipo manda sobre el umbral', () => {
   assert.deepEqual(decidirPar({ similitud: 0.82, validacion: false, umbral: 0.5, metodo: 'decision' }), { metodo: 'validado', es_equivalente: false });
 });
 
-test('el rótulo habla de competencias, no de compatibilidad', () => {
-  assert.equal(rotulo({ tiene: 3, total: 4, porcentaje: 75 }), 'Tienes 3 de 4 competencias · 75 %');
+test('el rótulo habla de tareas, no de compatibilidad', () => {
+  assert.equal(rotulo({ tiene: 3, total: 4, porcentaje: 75 }), 'Tienes 3 de 4 tareas · 75 %');
 });

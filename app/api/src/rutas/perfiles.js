@@ -1,9 +1,10 @@
 import { randomBytes } from 'node:crypto';
 import { consulta, pool } from '../db.js';
-import { calcularCobertura, rotulo } from '../cobertura.js';
+import { rotulo } from '../cobertura.js';
 import { proponerCompetencias } from '../ia.js';
 import { cargarPares, competenciasDe, obtenerOcupacion } from '../repositorio.js';
 import { detalleTransicion } from './transiciones.js';
+import { coberturaPorTareas } from '../tareas.js';
 
 const RESPUESTAS = new Set(['si', 'a_veces', 'no', 'no_seguro']);
 const LIMITE_DESCRIPCION = 2000;
@@ -97,7 +98,8 @@ export default async function rutasPerfiles(app) {
     for (const d of destinos) {
       const ids = (await competenciasDe(d.id)).map((c) => c.id);
       if (ids.length === 0) continue;
-      const cob = calcularCobertura(confirmadas, ids, pares);
+      const cob = coberturaPorTareas(confirmadas, d.id, ids, pares);
+      if (cob.tiene === 0) continue; // el mapa muestra solo caminos con alguna tarea en común
       resultado.push({
         destino: d.id, nombre_simple: d.nombre_simple, nombre: d.nombre,
         tiene: cob.tiene, total: cob.total, porcentaje: cob.porcentaje, rotulo: rotulo(cob),
@@ -112,8 +114,9 @@ export default async function rutasPerfiles(app) {
     const destino = await obtenerOcupacion(req.params.destino);
     if (!perfil || !destino) return reply.code(404).send({ error: 'No encontrado' });
     const origen = await obtenerOcupacion(perfil.ocupacion_id);
-    const cobertura = calcularCobertura(
+    const cobertura = coberturaPorTareas(
       await confirmadasDe(perfil.id),
+      destino.id,
       (await competenciasDe(destino.id)).map((c) => c.id),
       await cargarPares(),
     );

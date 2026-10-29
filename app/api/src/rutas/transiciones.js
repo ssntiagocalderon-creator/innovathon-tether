@@ -1,29 +1,31 @@
 import { consulta } from '../db.js';
-import { calcularCobertura, rotulo } from '../cobertura.js';
+import { rotulo } from '../cobertura.js';
 import { explicarConIa, explicarConPlantilla } from '../ia.js';
 import {
   cargarPares, competenciasDe, competenciasPorId, cursosPara, obtenerOcupacion,
 } from '../repositorio.js';
+import { coberturaPorTareas, eclDe, puestoDeEntrada, textosDeUnidades } from '../tareas.js';
 
 const conRotulo = (t) => {
   const porcentaje = t.total ? Math.round((t.tiene / t.total) * 100) : 0;
   return { ...t, porcentaje, rotulo: rotulo({ ...t, porcentaje }) };
 };
 
-/** Detalle de una transición con el texto y la fuente oficial de cada competencia. */
+/** Detalle de una transición con el texto y la fuente oficial de cada tarea (D-058). */
 export const detalleTransicion = async ({ origen, destino, cobertura }) => {
   const ids = [
     ...cobertura.compartidas.flatMap((c) => [c.origen, c.destino]),
     ...cobertura.faltantes,
   ];
-  const textos = await competenciasPorId([...new Set(ids)]);
+  const textos = await textosDeUnidades([...new Set(ids)], competenciasPorId);
   const compartidas = cobertura.compartidas.map((c) => ({
     ...c,
     competencia: textos.get(c.destino),
     la_tuya: textos.get(c.origen),
   }));
   const faltantes = cobertura.faltantes.map((id) => textos.get(id));
-  const cursos = await cursosPara(cobertura.faltantes);
+  // Los cursos y centros están por estándar: cada tarea que falta muestra los de su estándar.
+  const cursos = await cursosPara([...new Set(cobertura.faltantes.map(eclDe))]);
   return {
     origen: { id: origen.id, nombre_simple: origen.nombre_simple },
     destino: { id: destino.id, nombre_simple: destino.nombre_simple, nombre: destino.nombre },
@@ -32,7 +34,7 @@ export const detalleTransicion = async ({ origen, destino, cobertura }) => {
     porcentaje: cobertura.porcentaje,
     rotulo: rotulo(cobertura),
     compartidas,
-    faltantes: faltantes.map((f) => ({ ...f, cursos: cursos.filter((c) => c.competencia_id === f.id) })),
+    faltantes: faltantes.map((f) => ({ ...f, cursos: cursos.filter((c) => c.competencia_id === eclDe(f.id)) })),
     explicacion: explicarConPlantilla({ origen, destino, compartidas, faltantes }),
   };
 };
@@ -45,7 +47,7 @@ export default async function rutasTransiciones(app) {
     const { rows } = await consulta(
       `SELECT t.destino, t.tiene, t.total, o.nombre_simple, o.nombre
          FROM transiciones t JOIN ocupaciones o ON o.id = t.destino
-        WHERE t.origen = $1 AND t.total > 0
+        WHERE t.origen = $1 AND t.total > 0 AND t.tiene > 0
         ORDER BY (t.tiene::float / t.total) DESC, t.tiene DESC`,
       [origen],
     );
@@ -57,11 +59,11 @@ export default async function rutasTransiciones(app) {
     const origen = await obtenerOcupacion(req.params.origen);
     const destino = await obtenerOcupacion(req.params.destino);
     if (!origen || !destino) return reply.code(404).send({ error: 'Ocupación no encontrada' });
-    const pares = await cargarPares();
-    const cobertura = calcularCobertura(
-      (await competenciasDe(origen.id)).map((c) => c.id),
+    const cobertura = coberturaPorTareas(
+      puestoDeEntrada(origen.id, (await competenciasDe(origen.id)).map((c) => c.id)),
+      destino.id,
       (await competenciasDe(destino.id)).map((c) => c.id),
-      pares,
+      await cargarPares(),
     );
     return detalleTransicion({ origen, destino, cobertura });
   });
@@ -71,11 +73,11 @@ export default async function rutasTransiciones(app) {
     const origen = await obtenerOcupacion(req.params.origen);
     const destino = await obtenerOcupacion(req.params.destino);
     if (!origen || !destino) return reply.code(404).send({ error: 'Ocupación no encontrada' });
-    const pares = await cargarPares();
-    const cobertura = calcularCobertura(
-      (await competenciasDe(origen.id)).map((c) => c.id),
+    const cobertura = coberturaPorTareas(
+      puestoDeEntrada(origen.id, (await competenciasDe(origen.id)).map((c) => c.id)),
+      destino.id,
       (await competenciasDe(destino.id)).map((c) => c.id),
-      pares,
+      await cargarPares(),
     );
     const detalle = await detalleTransicion({ origen, destino, cobertura });
     const texto = (c) => c?.texto_simple || c?.descripcion;

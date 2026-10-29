@@ -22,7 +22,7 @@ export default function PantallaMapa({ ocupacion, perfilId, ir }) {
       <h1>¿A qué otros trabajos puedes pasar?</h1>
       <p className="ayuda">
         {perfilId
-          ? 'Según lo que confirmaste. Más cerca del centro, más competencias que ya tienes.'
+          ? 'Según lo que confirmaste. Más cerca del centro, más tareas que ya haces.'
           : `Comparando el perfil oficial de ${ocupacion.nombre_simple} con otros perfiles del MTPE.`}
       </p>
       <Estado cargando={!transiciones && !error} error={error} />
@@ -42,7 +42,7 @@ export default function PantallaMapa({ ocupacion, perfilId, ir }) {
               </li>
             ))}
           </ul>
-          <p className="nota">El porcentaje dice cuántas de las competencias que pide ese trabajo ya tienes. No es una probabilidad de conseguirlo.</p>
+          <p className="nota">El porcentaje dice cuántas de las tareas que pide ese trabajo ya haces. No es una probabilidad de conseguirlo.</p>
         </>
       ) : null}
       {transiciones && !transiciones.length ? <p className="estado">Aún no hay transiciones calculadas.</p> : null}

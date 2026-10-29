@@ -1,5 +1,5 @@
 // Mapa de transiciones: tu ocupación al centro y las demás alrededor.
-// Más cerca del centro = más competencias que ya tienes. Se puede tocar cada ocupación.
+// Más cerca del centro = más tareas que ya haces. Se puede tocar cada ocupación.
 const ANCHO = 340;
 const CENTRO = ANCHO / 2;
 const RADIO_MIN = 62;
