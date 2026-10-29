@@ -60,10 +60,10 @@ export default function PantallaDetalle({ ocupacion, perfilId, destino }) {
             <li key={c.destino} className="sustento sustento--tiene">
               <p>{textoDe(c.competencia)}</p>
               <p className="sustento__fuente">
-                Se parece a lo que ya haces: «{textoDe(c.la_tuya)}» ({c.origen})
+                Es lo mismo que haces: «{textoDe(c.la_tuya)}» ({c.origen})
               </p>
               <p className="sustento__fuente">
-                Estándar {c.destino} · MTPE
+                MTPE · {c.destino}
                 {{
                   validado: ' · conexión revisada por el equipo',
                   decision: ' · conexión propuesta por IA local (QVAC)',
@@ -80,7 +80,7 @@ export default function PantallaDetalle({ ocupacion, perfilId, destino }) {
           {detalle.faltantes.map((f) => (
             <li key={f.id} className="sustento sustento--falta">
               <p>{textoDe(f)}</p>
-              <p className="sustento__fuente">Estándar {f.id} · MTPE</p>
+              <p className="sustento__fuente">MTPE · {f.id}</p>
               {f.cursos?.length ? (
                 <ul className="cursos">
                   {f.cursos.map((c) => (
@@ -95,7 +95,7 @@ export default function PantallaDetalle({ ocupacion, perfilId, destino }) {
             </li>
           ))}
         </ul>
-      ) : <p className="nota">Ya tienes todas las competencias que pide.</p>}
+      ) : <p className="nota">Ya haces todas las tareas que pide.</p>}
 
       <h2>Vacantes para ti</h2>
       {vacantes.length ? (

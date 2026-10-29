@@ -52,7 +52,9 @@ ngrok http 3000                    # otra terminal: da un enlace https para abri
 
 El navegador pide usuario y clave una sola vez; el usuario puede ser cualquiera. Sin `ACCESO_CLAVE`, la API avisa al arrancar y no pide nada: así solo debe usarse en la propia máquina.
 
-**Recorrido que funciona hoy (modo sin IA):** Cajero de tienda → escribir "Atiendo a los clientes, cobro en caja con efectivo y tarjeta, y al cerrar cuadro la caja con mi supervisora" → la app reconoce 2 competencias con la frase de cada una → responder "Sí" a esas dos → mapa: **Cajero de banco o financiera, 2 de 3 competencias · 67 %** → detalle con lo que tiene, lo que falta y su pasaporte. Es el mismo ejemplo de la cajera que usó el MTPE.
+**Recorrido que funciona hoy (modo sin IA):** Cajero de tienda → escribir "Atiendo a los clientes, cobro en caja con efectivo y tarjeta, y al cerrar cuadro la caja con mi supervisora" → la app reconoce 2 competencias con la frase de cada una → responder "Sí" a esas dos → mapa: **Cajero de banco o financiera, 2 de 3 tareas · 67 %** → detalle: ya haces abrir la caja y cuadrarla y cerrarla; te falta hacer las operaciones de caja del banco, con el curso de educación financiera y dónde certificarte (D-058). Es el mismo ejemplo de la cajera que usó el MTPE.
+
+**Demo en la Mac de Santiago (29-10, plan v0.68).** En `api/.env`: `IA_MODO=qvac`, `PROPUESTAS=llm` con `QVAC_MODELO_LLM=QWEN3_8B_INST_Q4_K_M` (acertó en los tres textos de prueba y Laya no, C-97), `EXPLICACION=tether` con `TETHER_URL` y `TETHER_TOKEN`, y `ACCESO_CLAVE`. Postgres corre en el contenedor `pasaporte-db` (`docker start pasaporte-db` después de `colima start`). Luego `npm run demo`: los modelos cargan en unos 10 s con la caché. En vivo, usar el texto del cajero: la app todavía no reconoce oficios de otras ocupaciones (D-063).
 
 ### Con QVAC (IA local)
 
@@ -117,7 +119,9 @@ Después de editar, `npm run preparar` en `api/`.
 | `vacantes.csv` | 5 o 6 vacantes reales de Empleos Perú por ocupación de destino, con enlace y fecha (D-050). Se traen con `python3 -I api/scripts/vacantes_empleos_peru.py datos/vacantes.csv`; vencen, así que hay que volver a traerlas antes de la demo | Negocio |
 | `cursos.csv` | Primer paso verificable: cursos CAPACITA-T o certificación (D-041). Se llenan con `python3 -I api/scripts/cursos_capacitat.py datos/cursos.csv`, que dice qué curso va con qué competencia | Economía |
 | `pares_por_marcar.csv` | 60 pares de tareas elegidos para marcar si son la misma (D-053). El Excel está en `docs/equipo/pares_por_marcar.xlsx` | Producto y datos |
-| `pares_marcados.csv` | 115 pares ya marcados por Claude con su razón (D-056): 12 "sí" que pueden ser equivalencias validadas (D-057, por confirmar) y 8 "no sé" que revisa Santiago | Producto y datos |
+| `pares_marcados.csv` | 115 pares de tareas ya marcados por Claude con su razón (D-056). Los 12 "sí" son las equivalencias que cuenta la app (D-057); los "no sé" los revisa Santiago | Producto y datos |
+| `tareas.csv` | Las tareas (elementos de competencia) de cada estándar, que es lo que cuenta la app (D-070). Se rehace con `python3 -I app/api/scripts/tareas_desde_perfiles.py` desde la raíz del repo; los textos simples los escribe el equipo | Producto y datos |
+| `puestos_de_entrada.csv` | Qué estándares definen el puesto al que se postula en cada ocupación: la app cuenta sus tareas (D-070). Propuesta de Claude, por revisar | Producto y datos |
 | `pares_clave.csv` | Códigos y similitud de cada par, para calibrar el umbral. No mirarlo antes de marcar | Producto y datos |
 
 ## Estado y pendientes

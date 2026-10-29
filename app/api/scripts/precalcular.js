@@ -4,14 +4,16 @@
 //        - IA_MODO=qvac y EQUIVALENCIAS=embeddings: coseno de EmbeddingGemma.
 //        - IA_MODO=sin_ia: similitud léxica.
 //   2. Aplica las equivalencias validadas por el equipo (datos/equivalencias.csv), que mandan sobre el umbral.
-//   3. Calcula la cobertura ocupación → ocupación con la fórmula fija (la IA no da el porcentaje).
+//   3. Calcula la cobertura ocupación → ocupación por tareas, con la fórmula fija y solo pares validados
+//      (issue #6, D-057 y D-058). La IA no da el porcentaje.
 // Imprime los pares con puntaje más alto para ayudar a calibrar el umbral (Plan, sección 10.3).
 import { readFileSync } from 'node:fs';
 import { config } from '../src/config.js';
 import { aVector, pool } from '../src/db.js';
-import { calcularCobertura, decidirPar } from '../src/cobertura.js';
+import { decidirPar } from '../src/cobertura.js';
 import { cerrarIa, juzgarPares, vectorizar } from '../src/ia.js';
 import { coseno, leerCsv, similitudLexica, sinColetilla } from '../src/texto.js';
+import { coberturaPorTareas, puestoDeEntrada } from '../src/tareas.js';
 
 const equivalencias = new Map(
   leerCsv(readFileSync(new URL('../../datos/equivalencias.csv', import.meta.url), 'utf8'))
@@ -85,7 +87,9 @@ try {
     for (const origen of ocupaciones) {
       for (const destino of ocupaciones) {
         if (origen.id === destino.id) continue;
-        const cob = calcularCobertura(porOcupacion.get(origen.id), porOcupacion.get(destino.id), pares);
+        const cob = coberturaPorTareas(
+          puestoDeEntrada(origen.id, porOcupacion.get(origen.id)), destino.id, porOcupacion.get(destino.id), pares,
+        );
         await cliente.query(
           'INSERT INTO transiciones (origen, destino, tiene, total, compartidas, faltantes) VALUES ($1, $2, $3, $4, $5, $6)',
           [origen.id, destino.id, cob.tiene, cob.total, JSON.stringify(cob.compartidas), JSON.stringify(cob.faltantes)],
