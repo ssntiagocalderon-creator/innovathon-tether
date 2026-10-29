@@ -122,7 +122,7 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
     <h2>¿Garantizamos que los empleos sean formales? ¿Cómo lo validamos y dónde va la restricción?</h2>
     <div class="decir"><p class="etq">Para decir</p><p>«No lo dejamos en una promesa. Lo verificamos con herramientas que ya tiene el Estado, en tres momentos: cuando la empresa entra, cuando publica y después de contratar.»</p></div>
     <ol>
-      <li><strong>Cuando la empresa entra:</strong> se registra con su RUC y solo pasa si SUNAT lo muestra activo y habido, que es lo que gob.pe pide para operar con normalidad.</li>
+      <li><strong>Cuando la empresa entra:</strong> se registra con su RUC. En el prototipo se revisa que el RUC sea válido; en la versión real, además, que SUNAT lo muestre activo y habido, que es lo que gob.pe pide para operar con normalidad.</li>
       <li><strong>Cuando publica (pantalla 6):</strong> el aviso exige contrato en planilla, sueldo y seguro social. Sin eso, no se publica.</li>
       <li><strong>Después de contratar:</strong> la ley obliga a registrar al trabajador en el T-Registro dentro de su primer día de trabajo. La app le pide a la persona verificarlo con «Verifica tu Chamba» de SUNAFIL, que es gratis y reservado: la empresa no sabe quién consultó y, si la persona no figura, SUNAFIL le manda una alerta a la empresa. Si no figura, la empresa sale de la Red.</li>
     </ol>
@@ -133,15 +133,15 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
   <section id="p5">
     <p class="grupo">5 · Empleo formal</p>
     <h2>¿Cómo está hoy en la app? ¿Qué restricciones tiene el empleador?</h2>
-    <div class="decir"><p class="etq">Para decir</p><p>«Hoy el prototipo muestra vacantes reales de Empleos Perú, el portal del Ministerio, y la empresa ve el pasaporte solo si la persona le manda su enlace. Las pantallas donde la empresa publica y elige están en el mockup, con sus reglas: solo empleo formal, postulantes en orden de llegada y contacto solo al elegir.»</p></div>
+    <div class="decir"><p class="etq">Para decir</p><p>«La app muestra vacantes reales de Empleos Perú, el portal del Ministerio. Y una empresa formal puede registrarse con su RUC y publicar un aviso: sin planilla, sueldo y seguro, no se publica. La persona ve cuántas tareas del aviso ya hace y decide si postula; la empresa ve a quienes postularon, en orden de llegada, con lo que les falta.»</p></div>
     <ul>
       <li>Solo publican empresas e instituciones que contratan en planilla, con seguridad social. No hay trabajos sueltos entre personas.</li>
-      <li>RUC activo y habido, y un aviso con contrato en planilla, sueldo y seguro.</li>
+      <li>RUC válido (en la versión real, también activo y habido en SUNAT), y un aviso con contrato en planilla, sueldo y seguro.</li>
       <li>Ve solo a quienes postularon, en orden de llegada: ninguna IA ordena ni descarta personas.</li>
-      <li>Los datos de contacto aparecen cuando elige a alguien. El DNI lo pide al contratar, como en cualquier empleo.</li>
-      <li>Si la persona no aparece en planilla, la empresa sale de la Red.</li>
+      <li>Ve el contacto que la persona decidió dejarle al postular, solo para esa empresa. El DNI lo pide al contratar, como en cualquier empleo.</li>
+      <li>Si la persona no aparece en planilla, la empresa sale de la Red (en la versión real, con el MTPE).</li>
     </ul>
-    <p class="nota">Por qué la empresa está en el mockup: esas pantallas se programan solo si una empresa real las usa en la demo, para no inventar nada.</p>
+    <p class="nota">En la demo, el lado de la empresa solo se usa con una empresa real, para no inventar nada. Si no hay una, se muestra con el mockup.</p>
   </section>
 
   <section id="p6">
@@ -149,7 +149,7 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
     <h2>Hay otros que hacen lo mismo. ¿Por qué la nuestra?</h2>
     <div class="decir"><p class="etq">Para decir</p><p>«Puede que otros recomienden trabajos. Nosotros partimos de lo que la persona sabe hacer, contado con sus palabras, y lo conectamos con lo que el Ministerio ya tiene: sus perfiles, sus cursos gratis, su certificación y su portal de empleo.»</p></div>
     <ul>
-      <li>Reconoce todo lo que sabe hacer, no solo su puesto: a un cajero que además arma muebles de melamina y pinta paredes le muestra esos dos oficios con su estándar oficial.</li>
+      <li>Reconoce lo que sabe hacer más allá de su puesto: en nuestras pruebas con QVAC, a un cajero que además arma muebles de melamina y pinta paredes le reconoció esos dos oficios con su estándar oficial. Así se ve en el mockup.</li>
       <li>El camino se puede recorrer: el curso gratis de CAPACÍTA-T, el centro autorizado donde certificarse y vacantes reales.</li>
       <li>Nada es inventado, y la persona confirma: cada tarea muestra su frase al lado de la tarea oficial.</li>
       <li>Lo vimos en las entrevistas: el lavador de autos no conocía los cursos gratis del MTPE y paga una academia que encontró en TikTok. La información existe, pero no le llega.</li>
@@ -171,7 +171,7 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
   <section id="p8">
     <p class="grupo">8 · Extra, por si sale</p>
     <h2>¿Por qué de cajero de tienda a cajero de banco, si el Foro Económico Mundial dice que esos empleos caen?</h2>
-    <div class="decir"><p class="etq">Para decir</p><p>«El ejemplo muestra cómo funciona la app con datos reales. En Empleos Perú hay vacantes de cajero en cajas municipales, aunque esta semana fuera de Lima, y la app lo dice tal cual. Además, al mismo cajero le reconoce la melamina y la pintura, con dónde certificarlas.»</p></div>
+    <div class="decir"><p class="etq">Para decir</p><p>«El ejemplo muestra cómo funciona la app con datos reales. En Empleos Perú hay vacantes de cajero en cajas municipales, aunque esta semana fuera de Lima, y la app lo dice tal cual. Además, en nuestras pruebas con QVAC, al mismo cajero le reconoció la melamina y la pintura, con dónde certificarlas.»</p></div>
   </section>
 
   <section class="fuentes" aria-label="Fuentes">
@@ -186,5 +186,5 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
     </ul>
   </section>
 
-  <footer>Hoja de estudio del equipo, 28-10-2026. Las decisiones D-067 y D-068 están en el Plan de Proyecto, versión 0.65.</footer>
+  <footer>Hoja de estudio del equipo, 28-10-2026. Las decisiones D-067, D-068 y D-071 están en el Plan de Proyecto, versión 0.70.</footer>
 </main>
