@@ -26,7 +26,7 @@ export const protegerConClave = (app, clave) => {
     if (claveValida(req.headers.authorization, clave)) return;
     reply
       .code(401)
-      .header('WWW-Authenticate', 'Basic realm="Pasaporte de Oficio (prototipo)", charset="UTF-8"')
+      .header('WWW-Authenticate', 'Basic realm="PURICHAMBA (prototipo)", charset="UTF-8"')
       .send({ error: 'Se necesita la clave de la demo' });
   });
 };

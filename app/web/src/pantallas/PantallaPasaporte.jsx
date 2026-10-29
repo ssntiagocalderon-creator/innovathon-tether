@@ -15,7 +15,7 @@ export default function PantallaPasaporte({ token }) {
 
   return (
     <section>
-      <p className="paso">Pasaporte de Oficio</p>
+      <p className="paso">PURICHAMBA · Tu pasaporte</p>
       <h1>{pasaporte.ocupacion}</h1>
       <p className="aviso-respaldo">Nivel de respaldo: declarado. {pasaporte.aviso}</p>
       <h2>Competencias identificadas</h2>
