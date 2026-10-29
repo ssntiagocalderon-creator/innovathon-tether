@@ -54,6 +54,8 @@ El navegador pide usuario y clave una sola vez; el usuario puede ser cualquiera.
 
 **Recorrido que funciona hoy (modo sin IA):** Cajero de tienda → escribir "Atiendo a los clientes, cobro en caja con efectivo y tarjeta, y al cerrar cuadro la caja con mi supervisora" → la app reconoce 2 competencias con la frase de cada una → responder "Sí" a esas dos → mapa: **Cajero de banco o financiera, 2 de 3 tareas · 67 %** → detalle: ya haces abrir la caja y cuadrarla y cerrarla; te falta hacer las operaciones de caja del banco, con el curso de educación financiera y dónde certificarte (D-058). Es el mismo ejemplo de la cajera que usó el MTPE.
 
+**Demo en la Mac de Santiago (29-10, plan v0.68).** En `api/.env`: `IA_MODO=qvac`, `PROPUESTAS=llm` con `QVAC_MODELO_LLM=QWEN3_8B_INST_Q4_K_M` (acertó en los tres textos de prueba y Laya no, C-97), `EXPLICACION=tether` con `TETHER_URL` y `TETHER_TOKEN`, y `ACCESO_CLAVE`. Postgres corre en el contenedor `pasaporte-db` (`docker start pasaporte-db` después de `colima start`). Luego `npm run demo`: los modelos cargan en unos 10 s con la caché. En vivo, usar el texto del cajero: la app todavía no reconoce oficios de otras ocupaciones (D-063).
+
 ### Con QVAC (IA local)
 
 **Paso 1: la prueba, sin Postgres ni Docker.** Solo hace falta Node ≥ 22.17 y unos 6 GB libres. Funciona en Mac, Linux y Windows.
