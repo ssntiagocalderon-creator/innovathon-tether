@@ -49,12 +49,16 @@ export const puestoDeEntrada = (ocupacionId, ecls) => {
  * @param {string[]} destinoEcls estándares de la ocupación destino
  * @param {Map} paresEcl         pares de estándares precalculados: aquí solo cuentan los validados
  */
-export const coberturaPorTareas = (origenEcls, destinoId, destinoEcls, paresEcl = new Map()) => {
+export const coberturaPorTareas = (origenEcls, destinoId, destinoEcls, paresEcl = new Map()) =>
+  coberturaDeEstandares(origenEcls, puestoDeEntrada(destinoId, destinoEcls), paresEcl);
+
+/** Cuántas tareas de esos estándares ya hace el origen (p. ej. los que pide el aviso de una empresa). */
+export const coberturaDeEstandares = (origenEcls, destinoEcls, paresEcl = new Map()) => {
   const pares = new Map(paresTareas);
   for (const [clave, par] of paresEcl) {
     if (par.metodo === 'validado') pares.set(clave, par);
   }
-  return calcularCobertura(unidadesDe(origenEcls), unidadesDe(puestoDeEntrada(destinoId, destinoEcls)), pares);
+  return calcularCobertura(unidadesDe(origenEcls), unidadesDe(destinoEcls), pares);
 };
 
 /** Texto de cada unidad: la tarea, con su texto oficial y el simple si lo hay, sobre los datos de su estándar. */

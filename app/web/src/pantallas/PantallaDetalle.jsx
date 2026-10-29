@@ -4,11 +4,56 @@ import Estado from '../componentes/Estado.jsx';
 
 const textoDe = (c) => c?.texto_simple || c?.descripcion;
 
+// Aviso de una empresa registrada (D-071). La persona decide si postula y deja su contacto solo para esa empresa.
+function Aviso({ aviso, perfilId }) {
+  const [abierto, setAbierto] = useState(false);
+  const [contacto, setContacto] = useState('');
+  const [listo, setListo] = useState(aviso.ya_postulaste);
+  const [error, setError] = useState(null);
+
+  const postular = async (e) => {
+    e.preventDefault();
+    setError(null);
+    try {
+      await api.postular(aviso.id, perfilId, contacto);
+      setListo(true);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  return (
+    <li className="vacante">
+      <strong>{aviso.titulo}</strong>
+      <span className="vacante__detalle">
+        {aviso.empresa} · {aviso.region} · S/ {aviso.sueldo} al mes · en planilla y con seguro social
+        {aviso.verificada ? '' : ' · RUC por verificar en SUNAT'}
+      </span>
+      {aviso.rotulo ? <span className="vacante__cobertura">{aviso.rotulo} de las que pide</span> : null}
+      {aviso.url ? <a href={aviso.url} target="_blank" rel="noreferrer">Ver también en Empleos Perú</a> : null}
+      {!perfilId ? null : listo ? (
+        <p className="nota">Postulaste. La empresa ve tu pasaporte y el contacto que dejaste.</p>
+      ) : abierto ? (
+        <form className="formulario" onSubmit={postular}>
+          <label className="etiqueta" htmlFor={`contacto-${aviso.id}`}>Tu teléfono o correo, solo para esta empresa</label>
+          <input id={`contacto-${aviso.id}`} className="campo-texto" required minLength={6} maxLength={120}
+            value={contacto} onChange={(e) => setContacto(e.target.value)} />
+          {error ? <p className="estado estado--error" role="alert">{error}</p> : null}
+          <button type="submit" className="boton-principal">Enviar mi postulación</button>
+        </form>
+      ) : (
+        <button type="button" className="boton-secundario" onClick={() => setAbierto(true)}>Postular</button>
+      )}
+    </li>
+  );
+}
+
 // Pantalla 4: detalle de una transición. Lo que ya tienes, lo que te falta y cómo conseguirlo,
 // vacantes reales y compartir el pasaporte (D-041, D-050).
 export default function PantallaDetalle({ ocupacion, perfilId, destino }) {
   const [detalle, setDetalle] = useState(null);
   const [vacantes, setVacantes] = useState([]);
+  const [avisos, setAvisos] = useState([]);
   const [error, setError] = useState(null);
   const [explicacionIa, setExplicacionIa] = useState(null);
   const [explicando, setExplicando] = useState(false);
@@ -18,6 +63,7 @@ export default function PantallaDetalle({ ocupacion, perfilId, destino }) {
     const pedido = perfilId ? api.detallePerfil(perfilId, destino) : api.detalleOcupacion(ocupacion.id, destino);
     pedido.then(setDetalle).catch((e) => setError(e.message));
     api.vacantes(destino).then(setVacantes).catch(() => setVacantes([]));
+    api.avisos(destino, perfilId).then(setAvisos).catch(() => setAvisos([]));
   }, [perfilId, ocupacion.id, destino]);
 
   const explicar = async () => {
@@ -111,6 +157,16 @@ export default function PantallaDetalle({ ocupacion, perfilId, destino }) {
           ))}
         </ul>
       ) : <p className="nota">Aún no hay vacantes cargadas para este trabajo.</p>}
+
+      {avisos.length ? (
+        <>
+          <h2>Empleos de empresas registradas</h2>
+          <ul className="lista-vacantes">
+            {avisos.map((a) => <Aviso key={a.id} aviso={a} perfilId={perfilId} />)}
+          </ul>
+          {!perfilId ? <p className="nota">Para postular, empieza contando qué sabes hacer.</p> : null}
+        </>
+      ) : null}
 
       {perfilId ? (
         <>

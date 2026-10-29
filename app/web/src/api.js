@@ -35,4 +35,15 @@ export const api = {
     pedir(`/vacantes?ocupacion=${encodeURIComponent(ocupacion)}${region ? `&region=${encodeURIComponent(region)}` : ''}`),
   compartir: (perfilId) => pedir(`/perfiles/${perfilId}/compartir`, { method: 'POST' }),
   pasaporte: (token) => pedir(`/pasaporte/${encodeURIComponent(token)}`),
+  // Lado de la empresa (D-071)
+  ocupaciones: () => pedir('/ocupaciones'),
+  ocupacion: (id) => pedir(`/ocupaciones/${encodeURIComponent(id)}`),
+  registrarEmpresa: (datos) => pedir('/empresas', { method: 'POST', body: datos }),
+  panelEmpresa: (token) => pedir(`/empresas/${encodeURIComponent(token)}`),
+  publicarAviso: (token, aviso) => pedir(`/empresas/${encodeURIComponent(token)}/avisos`, { method: 'POST', body: aviso }),
+  postulantes: (token, avisoId) => pedir(`/empresas/${encodeURIComponent(token)}/avisos/${avisoId}/postulantes`),
+  avisos: (ocupacion, perfilId) =>
+    pedir(`/avisos?ocupacion=${encodeURIComponent(ocupacion)}${perfilId ? `&perfil=${perfilId}` : ''}`),
+  postular: (avisoId, perfilId, contacto) =>
+    pedir(`/avisos/${avisoId}/postular`, { method: 'POST', body: { perfil_id: perfilId, contacto } }),
 };
