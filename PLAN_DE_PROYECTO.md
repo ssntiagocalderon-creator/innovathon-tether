@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.76 |
+| Versión | 0.77 |
 | Última actualización | 29-10-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 3: desarrollo (26 al 29-10).** Alcance reenfocado en las transiciones entre ocupaciones (v0.22). Base técnica decidida (D-049, v0.33) |
@@ -1266,3 +1266,4 @@ Este registro únicamente documenta la revisión solicitada. No modifica las dec
 | 0.74 | 29-10-2026 | «¿Qué sabes hacer?» hace como máximo 5 preguntas y suma «Cuéntanos más» (D-073). Las propuestas con Qwen3 local llevan un tope de 400 tokens y el esquema JSON ya no usa `maxItems`: con él Qwen no terminaba. Si la respuesta llega cortada, se preguntan las tareas de la ocupación. Probado en la laptop de César con Laya (1–2 s, la cajera sigue en «2 de 3 tareas») y sin IA | César (con Claude) |
 | 0.75 | 29-10-2026 | Región en el prototipo (D-074): selector de los 25 departamentos en la pantalla 1 y botón "Usar mi ubicación", que detecta el departamento en el celular sin enviar ni guardar las coordenadas. La región va al perfil y las vacantes de esa región salen primero; si no hay, se avisa y se muestran las de otras regiones. Pruebas con 12 ciudades | César (con Claude) |
 | 0.76 | 29-10-2026 | El color principal de la app pasa a rojo (D-075): encabezado, botones, enlaces y título de la pestaña. El nombre queda PURICHAMBA, como dice D-072 | César (con Claude) |
+| 0.77 | 29-10-2026 | Se juntan con main las dos ramas de César (las 5 preguntas, y la región con el color rojo). Sus decisiones pasan a D-073, D-074 y D-075, porque D-067, D-068 y D-072 ya existían, y el nombre queda PURICHAMBA (D-072). Pruebas: 37 de la API y 14 de la web. Recorrido completo en la Mac de Santiago con QVAC y Qwen3 8B: propone las 2 tareas del cajero con su cita, el mapa dice "2 de 3 tareas" y, como en Lima no hay vacantes de cajero de banco, el detalle lo avisa y muestra las de otras regiones | Santiago y Claude |
