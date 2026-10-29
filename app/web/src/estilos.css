@@ -116,3 +116,12 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 @media (max-width: 380px) {
   .respuestas { grid-template-columns: 1fr; }
 }
+
+/* Selector de región (bases: "demanda en su territorio") */
+.region { margin: 4px 0 18px; }
+.region__etiqueta { display: block; font-weight: 600; margin-bottom: 6px; }
+.region__fila { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; }
+.region__lista { flex: 1 1 160px; min-height: 46px; padding: 8px 10px; border: 2px solid var(--azul); border-radius: var(--radio); background: var(--blanco); font-size: 1rem; }
+.region__gps { flex: 1 1 160px; width: auto; margin-top: 0; }
+.region .nota { margin: 6px 0 0; }
+.nota--error { color: #a3261f; }

@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api.js';
 import Estado from '../componentes/Estado.jsx';
+import SelectorRegion from '../componentes/SelectorRegion.jsx';
 
 // Pantalla 1: ¿A qué te dedicas? Las cinco ocupaciones del MTPE (D-040).
-export default function PantallaOcupacion({ ir }) {
+export default function PantallaOcupacion({ ir, region, cambiarRegion }) {
   const [ocupaciones, setOcupaciones] = useState(null);
   const [error, setError] = useState(null);
 
@@ -16,6 +17,7 @@ export default function PantallaOcupacion({ ir }) {
       <p className="paso">Paso 1 de 3</p>
       <h1>¿A qué te dedicas?</h1>
       <p className="ayuda">Elige el trabajo que haces hoy o que hiciste más tiempo.</p>
+      <SelectorRegion region={region} alCambiar={cambiarRegion} />
       <Estado cargando={!ocupaciones && !error} error={error} />
       <ul className="lista-opciones">
         {ocupaciones?.map((o) => (

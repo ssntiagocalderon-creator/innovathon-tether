@@ -11,7 +11,7 @@ const OPCIONES = [
 ];
 
 // Pantalla 2: ¿Qué sabes hacer? La persona escribe algo breve; la IA propone y la persona confirma (D-004, D-012).
-export default function PantallaSabes({ ocupacion, ir }) {
+export default function PantallaSabes({ ocupacion, ir, region }) {
   const [descripcion, setDescripcion] = useState('');
   const [perfil, setPerfil] = useState(null);
   const [respuestas, setRespuestas] = useState({});
@@ -22,7 +22,7 @@ export default function PantallaSabes({ ocupacion, ir }) {
     setCargando(true);
     setError(null);
     try {
-      setPerfil(await api.crearPerfil(ocupacion.id, descripcion.trim(), null));
+      setPerfil(await api.crearPerfil(ocupacion.id, descripcion.trim(), region));
       setRespuestas({});
     } catch (e) {
       setError(e.message);
