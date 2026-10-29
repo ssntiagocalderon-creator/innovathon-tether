@@ -1,4 +1,6 @@
-# Pasaporte de Oficio · prototipo
+# PURICHAMBA · prototipo
+
+Antes se llamaba Pasaporte de Oficio: el equipo le cambió el nombre el 29-10 (D-072).
 
 Prototipo del concurso, construido sobre la base técnica D-049 (Plan, sección 10): API en Node.js con Fastify, Postgres con pgvector y QVAC para la IA local. `spike-qvac/` sigue siendo desechable; el producto vive aquí.
 
@@ -53,6 +55,8 @@ ngrok http 3000                    # otra terminal: da un enlace https para abri
 El navegador pide usuario y clave una sola vez; el usuario puede ser cualquiera. Sin `ACCESO_CLAVE`, la API avisa al arrancar y no pide nada: así solo debe usarse en la propia máquina.
 
 **Recorrido que funciona hoy (modo sin IA):** Cajero de tienda → escribir "Atiendo a los clientes, cobro en caja con efectivo y tarjeta, y al cerrar cuadro la caja con mi supervisora" → la app reconoce 2 competencias con la frase de cada una → responder "Sí" a esas dos → mapa: **Cajero de banco o financiera, 2 de 3 tareas · 67 %** → detalle: ya haces abrir la caja y cuadrarla y cerrarla; te falta hacer las operaciones de caja del banco, con el curso de educación financiera y dónde certificarte (D-058). Es el mismo ejemplo de la cajera que usó el MTPE.
+
+**Prender y apagar la demo en la Mac:** `bash app/demo.sh` prende Postgres, la app con QVAC y el túnel (ngrok si tiene cuenta; si no, cloudflared), y muestra los enlaces. `bash app/demo.sh --apagar` lo apaga todo. Es el equivalente del `demo.ps1` de César en Windows.
 
 **Demo en la Mac de Santiago (29-10, plan v0.68).** En `api/.env`: `IA_MODO=qvac`, `PROPUESTAS=llm` con `QVAC_MODELO_LLM=QWEN3_8B_INST_Q4_K_M` (acertó en los tres textos de prueba y Laya no, C-97), `EXPLICACION=tether` con `TETHER_URL` y `TETHER_TOKEN`, y `ACCESO_CLAVE`. Postgres corre en el contenedor `pasaporte-db` (`docker start pasaporte-db` después de `colima start`). Luego `npm run demo`: los modelos cargan en unos 10 s con la caché. En vivo, usar el texto del cajero: la app todavía no reconoce oficios de otras ocupaciones (D-063).
 
@@ -135,6 +139,6 @@ Funciona de punta a punta en modo sin IA: elegir ocupación, escribir, confirmar
 - **Auxiliar administrativo:** sin perfil en la matriz; aparece deshabilitado hasta tener el mapa funcional.
 - **Por probar con QVAC en la Mac:** `IA_MODO=qvac` (embeddings y propuestas).
 - **Voz:** botón "Prefiero hablar" en la pantalla 2, solo con `IA_MODO=qvac`. El navegador graba, convierte a PCM 16 kHz mono y lo manda a `POST /api/voz`; Parakeet transcribe en memoria (el audio no se guarda) y el texto queda en el campo para que la persona lo corrija. Sin micrófono o sin el modelo, el botón no aparece o avisa, y todo sigue por texto. `npm run voz:probar` mide la voz con los audios ficticios del spike. En una laptop Windows (Core Ultra 9, sin GPU dedicada), con los otros modelos cargados: WER 5,1 % y 4,3 %, como en la Mac; unos 3,5 s para 12 s de audio y 8–12 s para 40 s. Falta probar con voces reales y acento peruano.
-- **Lado de la empresa (D-071, por confirmar, rama `feat/empresas`):** en la pantalla 1, «¿Eres una empresa formal? Publica un empleo» lleva a `#/empresa`. La empresa se registra con su RUC (11 dígitos con dígito verificador de SUNAT; activo y habido queda pendiente) y recibe un enlace privado a su panel (`#/empresa/<token>`), sin contraseña. Publica avisos con la ocupación, los estándares que pide, sueldo, planilla y seguro social (sin eso no se publica, D-068). La persona ve esos avisos en el detalle con su «Tienes X de Y tareas» y decide si postula dejando un teléfono o correo. No se carga ninguna empresa de antemano (D-059).
+- **Lado de la empresa (D-071, confirmada el 29-10: en la demo solo se usa con una empresa real; si no la hay, se muestra con el mockup):** en la pantalla 1, «¿Eres una empresa formal? Publica un empleo» lleva a `#/empresa`. La empresa se registra con su RUC (11 dígitos con dígito verificador de SUNAT; activo y habido queda pendiente) y recibe un enlace privado a su panel (`#/empresa/<token>`), sin contraseña. Publica avisos con la ocupación, los estándares que pide, sueldo, planilla y seguro social (sin eso no se publica, D-068). La persona ve esos avisos en el detalle con su «Tienes X de Y tareas» y decide si postula dejando un teléfono o correo. No se carga ninguna empresa de antemano (D-059).
 - **Vacantes, cursos y certificación:** ya hay 13 vacantes reales de Empleos Perú, 12 cursos gratuitos de CAPACITA-T y, en `datos/cursos.csv`, dónde certificarse en Lima para 22 de los 24 estándares (Plan, C-72, C-73 y C-78). Falta revisar con el equipo qué curso va con qué competencia.
 - **Estilo gob.pe:** colores provisionales; ajustar a la guía oficial (Plan, sección 10.1).

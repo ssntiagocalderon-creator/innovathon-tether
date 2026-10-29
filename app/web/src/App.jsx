@@ -63,7 +63,7 @@ export default function App() {
           {pila.length > 1 && !ruta ? (
             <button type="button" className="enlace-volver" onClick={volver} aria-label="Volver">← Volver</button>
           ) : null}
-          <button type="button" className="nombre-app" onClick={inicio}>Pasaporte de Oficio</button>
+          <button type="button" className="nombre-app" onClick={inicio}>PURICHAMBA</button>
         </div>
       </header>
       <main className="contenido">{contenido}</main>
