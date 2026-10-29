@@ -5,7 +5,8 @@ Usa la búsqueda pública del portal de candidatos de Empleos Perú (la misma qu
 El enlace de cada aviso es el que arma el propio portal: .../search-jobs?jobId=<id>.
 Se queda con las vacantes cuyo título calza con la ocupación, las más recientes, y primero las de Lima.
 
-Uso: python3 -I vacantes_empleos_peru.py <app/datos/vacantes.csv> [por_ocupacion]
+Uso: python3 -I vacantes_empleos_peru.py <app/datos/vacantes.csv> [por_ocupacion] [vigentes_al AAAA-MM-DD]
+Con vigentes_al, se queda solo con las que no vencen antes de esa fecha (por ejemplo, el día de la demo).
 """
 import csv
 import json
@@ -25,9 +26,10 @@ OCUPACIONES = {
     'trabajador_hogar': (['trabajadora del hogar', 'trabajador del hogar', 'empleada del hogar', 'niñera'],
                          ['hogar', 'domést', 'domest', 'niñer', 'nana'], []),
     'caja_financiera': (['cajero bancario', 'cajero de banco', 'asesor de ventanilla', 'cajero financiero',
-                         'promotor de servicios', 'cajero de agencia', 'representante de servicios', 'asesor de servicios'],
+                         'promotor de servicios', 'cajero de agencia', 'representante de servicios', 'asesor de servicios',
+                         'auxiliar de operaciones'],
                         ['cajer', 'ventanilla', 'caja', 'promotor de servicios', 'representante de servicios',
-                         'asesor de servicios'], ['practicante', 'supermercado', 'tienda'],
+                         'asesor de servicios', 'auxiliar de operaciones'], ['practicante', 'supermercado', 'tienda'],
                         r'banc|financ|ventanilla|agencia|cooperativa|mibanco|compartamos|interbank|scotiabank|bbva|\bbcp\b'
                         r'|caja (municipal|rural|arequipa|huancayo|piura|trujillo|sullana|cusco|ica|tacna|maynas)|money|cambio'),
     'compras': (['asistente de compras', 'auxiliar de compras', 'comprador', 'compras'],
@@ -47,9 +49,18 @@ def buscar(puesto):
         return json.load(r).get('data') or []
 
 
+def vence(id_):
+    """Fecha de vencimiento del aviso (AAAA-MM-DD), que solo trae el detalle, no la búsqueda."""
+    pedido = urllib.request.Request(f'{API}/{id_}', headers={'Accept': 'application/json', 'User-Agent': 'Mozilla/5.0'})
+    with urllib.request.urlopen(pedido, timeout=30) as r:
+        d = json.load(r)
+    return (d.get('data', d) if isinstance(d, dict) and 'data' in d else d).get('expiration') or ''
+
+
 def main():
     salida = sys.argv[1]
     cuantas = int(sys.argv[2]) if len(sys.argv) > 2 else 6
+    vigentes_al = sys.argv[3] if len(sys.argv) > 3 else ''
     comentarios = [l for l in open(salida, encoding='utf-8') if l.startswith('#')]
     filas = []
     for ocupacion, (busquedas, raices, descartar, *patron) in OCUPACIONES.items():
@@ -63,6 +74,8 @@ def main():
                 if patron and not re.search(patron[0], f"{t} {(v.get('companyName') or '').lower()}"):
                     continue
                 if v.get('active') is False or v.get('approvalStatus') not in (None, 'APPROVED'):
+                    continue
+                if vigentes_al and vence(v['id']) < vigentes_al:
                     continue
                 vistas[v['id']] = v
         def orden(v):  # primero Lima y Callao, y dentro de cada grupo, la más reciente
