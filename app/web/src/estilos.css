@@ -112,6 +112,10 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 .vacante__detalle { font-size: 0.82rem; color: var(--texto-suave); }
 
 .vacante__cobertura { font-weight: 600; color: var(--verde); font-size: 0.92rem; }
+.lista-bolsas { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.bolsa { display: block; padding: 12px; min-height: 44px; border: 2px solid var(--borde); border-radius: 8px; background: var(--blanco); font-weight: 600; text-decoration: none; }
+.bolsa:hover, .bolsa:focus-visible { border-color: var(--primario); }
+.bolsa__nota { font-weight: 400; font-size: 0.82rem; color: var(--texto-suave); }
 .formulario { display: flex; flex-direction: column; gap: 4px; }
 .formulario .etiqueta { margin-top: 10px; }
 .grupo { border: 0; padding: 0; margin: 10px 0 0; display: flex; flex-direction: column; gap: 8px; }

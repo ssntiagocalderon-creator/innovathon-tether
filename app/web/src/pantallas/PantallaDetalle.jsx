@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api.js';
+import { enlacesBolsas } from '../bolsas.js';
 import Estado from '../componentes/Estado.jsx';
 
 const textoDe = (c) => c?.texto_simple || c?.descripcion;
@@ -160,6 +161,18 @@ export default function PantallaDetalle({ ocupacion, perfilId, destino, region }
           ))}
         </ul>
       ) : <p className="nota">Aún no hay vacantes cargadas para este trabajo.</p>}
+
+      <h2>Búscalo también en otras bolsas</h2>
+      <p className="nota">Se abre la búsqueda en cada página, con este trabajo{region ? ` en ${region}` : ''}. PURICHAMBA no guarda esos avisos.</p>
+      <ul className="lista-bolsas">
+        {enlacesBolsas(detalle.destino, region).map((b) => (
+          <li key={b.id}>
+            <a className="bolsa" href={b.url} target="_blank" rel="noreferrer">
+              {b.nombre}{b.nota ? <span className="bolsa__nota"> · {b.nota}</span> : null}
+            </a>
+          </li>
+        ))}
+      </ul>
 
       {avisos.length ? (
         <>
