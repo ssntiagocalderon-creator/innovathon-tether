@@ -5,7 +5,7 @@
 // Con QVAC, cada paso usa el modelo que mejor le calza (D-056, recomendación de Tether en la mentoría):
 //   - Voz a texto:         Parakeet.
 //   - Proponer competencias de la persona: modelo de decisión Laya (`decide`, pregunta `noul`),
-//                          o Qwen local si PROPUESTAS=llm.
+//                          Qwen local si PROPUESTAS=llm, o el servidor de Tether si PROPUESTAS=tether.
 //   - Equivalencias entre competencias de ocupaciones distintas: Laya juzga cada par
 //                          ("¿son la misma tarea?"), o EmbeddingGemma + umbral si EQUIVALENCIAS=embeddings.
 //   - Explicación en lenguaje simple: servidor de Tether (Qwen 3.8 27B), Qwen local o plantilla.
@@ -99,6 +99,7 @@ export const estadoIa = () => ({
     embeddings: config.modeloEmbeddings,
     llm: config.modeloLlm,
     voz: config.modeloVoz,
+    propuestas: config.propuestas === 'tether' ? `servidor de Tether${config.tether.modelo ? ` (${config.tether.modelo})` : ''}` : null,
     explicacion: config.explicacion === 'tether' ? `servidor de Tether${config.tether.modelo ? ` (${config.tether.modelo})` : ''}` : null,
   },
   necesarios: modelosNecesarios(),
@@ -120,6 +121,9 @@ export const precargarModelos = async () => {
   if (modelos.embeddings) await s.embed({ modelId: await modelo('embeddings'), text: conPrefijo('prueba') });
   if (config.explicacion === 'tether' && !tetherDisponible()) {
     console.log('  ⚠ EXPLICACION=tether pero falta TETHER_URL o TETHER_TOKEN: se usará la plantilla.');
+  }
+  if (config.propuestas === 'tether' && !tetherDisponible()) {
+    console.log('  ⚠ PROPUESTAS=tether pero falta TETHER_URL o TETHER_TOKEN: las preguntas saldrán de las reglas.');
   }
   // La voz es opcional: si no carga, la app sigue funcionando por texto.
   await precargarVoz().catch((error) => console.log(`  ⚠ Voz no disponible (${error.message}). La app sigue por texto.`));
@@ -284,15 +288,15 @@ export const partesDelRelato = (descripcion, maximo = CARACTERES_POR_PARTE) => {
   return partes;
 };
 
-const proponerConLlm = async (descripcion, competencias) => {
+// Lee el relato por partes con el modelo que se le pase y junta lo que reconoce en cada una.
+const proponerPorPartes = async (descripcion, competencias, proponerParte) => {
   const propuestas = [];
-  for (const parte of partesDelRelato(descripcion)) propuestas.push(...await proponerParteConLlm(parte, competencias));
+  for (const parte of partesDelRelato(descripcion)) propuestas.push(...await proponerParte(parte, competencias));
   return propuestas;
 };
 
-const proponerParteConLlm = async (descripcion, competencias) => {
-  const s = await cargarSdk();
-  const modelId = await modelo('llm');
+// Las mismas instrucciones para Qwen local y para el servidor de Tether.
+const mensajesPropuesta = (descripcion, competencias) => {
   const lista = competencias
     .map((c) => `- ${c.id}${c.ocupacion ? ` (${c.ocupacion})` : ''}: ${textoCompetencia(c)}`)
     .join('\n');
@@ -304,6 +308,24 @@ const proponerParteConLlm = async (descripcion, competencias) => {
     'Para cada una copia literalmente la frase de la persona que la respalda.',
     'Si ninguna calza, devuelve una lista vacía. No inventes. /no_think',
   ].join(' ');
+  return [
+    { role: 'system', content: sistema },
+    { role: 'user', content: `Competencias:\n${lista}\n\nLo que cuenta la persona:\n${descripcion}` },
+  ];
+};
+
+// Respuesta cortada por el tope o JSON roto: se preguntan las tareas de su ocupación.
+const leerPropuestas = (texto) => {
+  try {
+    return JSON.parse(sinRazonamiento(texto)).propuestas ?? [];
+  } catch {
+    return [];
+  }
+};
+
+const proponerParteConLlm = async (descripcion, competencias) => {
+  const s = await cargarSdk();
+  const modelId = await modelo('llm');
   const run = s.completion({
     modelId,
     stream: false,
@@ -311,16 +333,20 @@ const proponerParteConLlm = async (descripcion, competencias) => {
     // Tope de tokens: 5 propuestas con su cita caben de sobra. Sin tope, con el catálogo entero Qwen3 4B
     // siguió generando más de 20 min en la laptop de César (29-10).
     generationParams: { temp: 0, predict: TOKENS_PROPUESTAS },
-    history: [
-      { role: 'system', content: sistema },
-      { role: 'user', content: `Competencias:\n${lista}\n\nLo que cuenta la persona:\n${descripcion}` },
-    ],
+    history: mensajesPropuesta(descripcion, competencias),
   });
-  try {
-    return JSON.parse(sinRazonamiento((await run.final).contentText)).propuestas;
-  } catch {
-    return []; // respuesta cortada por el tope: se preguntan las tareas de su ocupación
-  }
+  return leerPropuestas((await run.final).contentText);
+};
+
+// Con PROPUESTAS=tether lo que cuenta la persona sale de la máquina hacia el servidor de Tether (Qwen 3.8 27B).
+const proponerParteConTether = async (descripcion, competencias) => {
+  const { texto } = await chatTether({
+    messages: mensajesPropuesta(descripcion, competencias),
+    responseFormat: esquemaPropuestas,
+    maxTokens: TOKENS_PROPUESTAS,
+    temperature: 0,
+  });
+  return leerPropuestas(texto);
 };
 
 // ---------- Propuesta sin IA ----------
@@ -351,9 +377,19 @@ export const proponerCompetencias = async (descripcion, competencias) => {
   if (config.iaModo !== 'qvac') {
     crudas = proponerConReglas(descripcion, competencias);
     propuestaPor = 'reglas';
+  } else if (config.propuestas === 'tether') {
+    try {
+      crudas = await proponerPorPartes(descripcion, competencias, proponerParteConTether);
+      propuestaPor = 'ia';
+    } catch (error) {
+      // Sin conexión con Tether la persona igual recibe preguntas: las reglas leen lo que contó.
+      console.error(`⚠ No se pudo proponer con el servidor de Tether (${error.message}). Se usan las reglas.`);
+      crudas = proponerConReglas(descripcion, competencias);
+      propuestaPor = 'reglas';
+    }
   } else {
     crudas = config.propuestas === 'llm'
-      ? await proponerConLlm(descripcion, competencias)
+      ? await proponerPorPartes(descripcion, competencias, proponerParteConLlm)
       : await proponerConDecision(descripcion, competencias);
     propuestaPor = 'ia';
   }
