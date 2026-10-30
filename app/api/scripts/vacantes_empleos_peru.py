@@ -69,7 +69,9 @@ def main():
             for v in buscar(b):
                 titulo = re.sub(r'\s+', ' ', v.get('positionTitle') or '').strip()
                 t = titulo.lower()
-                if not any(r in t for r in raices) or any(re.search(r'\b' + d, t) for d in descartar):
+                # 'caja' va como palabra entera: si no, también calza en 'Cajamarca'.
+                if not any(re.search(r'\b' + re.escape(r) + (r'\b' if r == 'caja' else ''), t) for r in raices) \
+                        or any(re.search(r'\b' + d, t) for d in descartar):
                     continue
                 if patron and not re.search(patron[0], f"{t} {(v.get('companyName') or '').lower()}"):
                     continue
