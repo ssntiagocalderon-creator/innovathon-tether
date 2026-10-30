@@ -261,8 +261,36 @@ const esquemaPropuestas = {
 };
 
 const TOKENS_PROPUESTAS = 400;
+// Qwen tiene 4096 tokens de contexto: un relato largo se lee por partes de unos 2500 caracteres (~800 tokens), para
+// que entren la lista de competencias, el relato y la respuesta.
+const CARACTERES_POR_PARTE = 2500;
+
+/** Corta el relato en partes que entran en el contexto de Qwen, sin partir frases. */
+export const partesDelRelato = (descripcion, maximo = CARACTERES_POR_PARTE) => {
+  const partes = [];
+  let actual = '';
+  for (const frase of descripcion.match(/[^.!?\n]+[.!?\n]*/g) || []) {
+    if (actual && actual.length + frase.length > maximo) {
+      partes.push(actual);
+      actual = '';
+    }
+    actual += frase;
+    while (actual.length > maximo) { // una frase larguísima sin puntos
+      partes.push(actual.slice(0, maximo));
+      actual = actual.slice(maximo);
+    }
+  }
+  if (actual.trim()) partes.push(actual);
+  return partes;
+};
 
 const proponerConLlm = async (descripcion, competencias) => {
+  const propuestas = [];
+  for (const parte of partesDelRelato(descripcion)) propuestas.push(...await proponerParteConLlm(parte, competencias));
+  return propuestas;
+};
+
+const proponerParteConLlm = async (descripcion, competencias) => {
   const s = await cargarSdk();
   const modelId = await modelo('llm');
   const lista = competencias
