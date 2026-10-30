@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.78 |
+| Versión | 0.79 |
 | Última actualización | 29-10-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 3: desarrollo (26 al 29-10).** Alcance reenfocado en las transiciones entre ocupaciones (v0.22). Base técnica decidida (D-049, v0.33) |
@@ -785,8 +785,8 @@ Conclusiones:
   - A pedido de Santiago (27-10), la pantalla 2 de los dos mockups usa, junto al texto de la cajera de ejemplo, el texto con el que él probó la app (C-80): dos oficios que el catálogo reconoce y uno sin perfil oficial, que la app dice como tal (D-011, D-063)
 
 ### Fase 4: Demo Day (vie 30-10)
-- [ ] Pitch y demo
-- [ ] Registrar resultado y aprendizajes en este plan
+- [x] Pitch y demo (30-10): **segundo puesto**. Hubo una segunda ronda, en la que el equipo contó cómo funciona la app
+- [x] Registrar resultado y aprendizajes en este plan (30-10, versión 0.79)
 - [ ] Después del 30-10, bajar de Vercel la hoja del equipo y el mockup (R8)
 
 ---
@@ -1269,3 +1269,4 @@ Este registro únicamente documenta la revisión solicitada. No modifica las dec
 | 0.76 | 29-10-2026 | El color principal de la app pasa a rojo (D-075): encabezado, botones, enlaces y título de la pestaña. El nombre queda PURICHAMBA, como dice D-072 | César (con Claude) |
 | 0.77 | 29-10-2026 | Se juntan con main las dos ramas de César (las 5 preguntas, y la región con el color rojo). Sus decisiones pasan a D-073, D-074 y D-075, porque D-067, D-068 y D-072 ya existían, y el nombre queda PURICHAMBA (D-072). Pruebas: 37 de la API y 14 de la web. Recorrido completo en la Mac de Santiago con QVAC y Qwen3 8B: propone las 2 tareas del cajero con su cita, el mapa dice "2 de 3 tareas" y, como en Lima no hay vacantes de cajero de banco, el detalle lo avisa y muestra las de otras regiones | Santiago y Claude |
 | 0.78 | 30-10-2026 | Consulta de las 9:45 del Demo Day: apareció una vacante de cajero en Lima, de Caja Huancayo en Jesús María [C-99]. Se cargó en la app sin reiniciarla (`npm run datos:cargar`), y el mockup y la hoja del jurado la muestran. El script de vacantes ya no confunde "caja" con "Cajamarca" | Santiago y Claude |
+| 0.79 | 30-10-2026 | **Resultado: segundo puesto** en el Innovathon Ulima x Tether. El jurado, que estaba en España, no pudo entrar a la app en la primera ronda: la Mac se durmió al cerrar la tapa sin cargador, y el wifi del evento bloqueaba ngrok, que con los datos del celular sí funcionó a ratos. En la segunda ronda el equipo contó cómo funciona la app. Aprendizajes: para una demo remota, la máquina debe tener cargador, la tapa abierta y una red que deje pasar el túnel, que se prueba antes; y siempre hay que tener un respaldo, como el PDF con capturas de la app real y el mockup | Santiago y Claude |
