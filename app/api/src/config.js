@@ -17,10 +17,10 @@ export const config = {
   iaModo,
 
   // Qué hace cada paso con IA_MODO=qvac (D-056, recomendación de Tether: modelos de decisión).
-  //   propuestas:    'decision' (Laya, rápido) | 'llm' (Qwen local)
+  //   propuestas:    'decision' (Laya, rápido) | 'llm' (Qwen local) | 'tether' (servidor de Tether)
   //   equivalencias: 'decision' (Laya juzga cada par) | 'embeddings' (EmbeddingGemma + umbral)
   //   explicacion:   'tether' (servidor de Tether) | 'local' (Qwen local) | 'plantilla'
-  propuestas: opcion(process.env.PROPUESTAS, ['decision', 'llm'], 'decision'),
+  propuestas: opcion(process.env.PROPUESTAS, ['decision', 'llm', 'tether'], 'decision'),
   equivalencias: opcion(process.env.EQUIVALENCIAS, ['decision', 'embeddings'], 'decision'),
   explicacion: opcion(process.env.EXPLICACION, ['tether', 'local', 'plantilla'], process.env.TETHER_URL ? 'tether' : 'plantilla'),
 

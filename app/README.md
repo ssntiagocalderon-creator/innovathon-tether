@@ -91,7 +91,7 @@ El nombre del modelo que imprime va en `TETHER_MODELO`. Con `EXPLICACION=tether`
 
 | Variable | Opciones (la primera es la de por defecto) |
 |---|---|
-| `PROPUESTAS` | `decision` (Laya) · `llm` (Qwen3 local con JSON Schema) |
+| `PROPUESTAS` | `decision` (Laya) · `llm` (Qwen3 local con JSON Schema) · `tether` (servidor de Tether, Qwen 3.8 27B; el texto sale de la máquina) |
 | `EQUIVALENCIAS` | `decision` (Laya juzga cada par) · `embeddings` (EmbeddingGemma + umbral) |
 | `EXPLICACION` | `tether` si hay `TETHER_URL`, si no `plantilla` · `local` (Qwen3) |
 

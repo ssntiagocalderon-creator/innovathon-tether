@@ -85,18 +85,17 @@ export default function PantallaSabes({ ocupacion, ir, region }) {
 
       {!perfil ? (
         <>
-          <p className="ayuda">Cuéntalo con tus palabras, en pocas líneas. Por ejemplo, qué haces en un día normal.</p>
+          <p className="ayuda">Cuéntalo con tus palabras, con todo el detalle que quieras. Por ejemplo, qué haces en un día normal.</p>
           <label className="etiqueta" htmlFor="descripcion">Lo que haces en tu trabajo</label>
           <textarea
             id="descripcion"
             className="campo-texto"
             rows={5}
-            maxLength={2000}
             value={descripcion}
             onChange={(e) => setDescripcion(e.target.value)}
             placeholder="Ej.: atiendo a los clientes, cobro en efectivo y con tarjeta, y cuadro la caja al cerrar."
           />
-          <BotonVoz alTranscribir={(texto) => setDescripcion((d) => (d.trim() ? `${d.trim()} ${texto}` : texto).slice(0, 2000))} />
+          <BotonVoz alTranscribir={(texto) => setDescripcion((d) => (d.trim() ? `${d.trim()} ${texto}` : texto))} />
           <button type="button" className="boton-principal" onClick={proponer} disabled={cargando}>
             {descripcion.trim() ? 'Ver qué reconocemos' : 'Seguir sin escribir'}
           </button>
@@ -146,12 +145,11 @@ export default function PantallaSabes({ ocupacion, ir, region }) {
                 id="mas"
                 className="campo-texto"
                 rows={4}
-                maxLength={2000}
                 value={mas}
                 onChange={(e) => setMas(e.target.value)}
                 placeholder="Ej.: también ordeno la mercadería y hago el inventario."
               />
-              <BotonVoz alTranscribir={(texto) => setMas((d) => (d.trim() ? `${d.trim()} ${texto}` : texto).slice(0, 2000))} />
+              <BotonVoz alTranscribir={(texto) => setMas((d) => (d.trim() ? `${d.trim()} ${texto}` : texto))} />
               <button type="button" className="boton-secundario" onClick={contarMas} disabled={cargando || !mas.trim()}>
                 Buscar más preguntas
               </button>
