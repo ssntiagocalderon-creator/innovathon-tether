@@ -6,6 +6,13 @@ import PantallaDetalle from './pantallas/PantallaDetalle.jsx';
 import PantallaPasaporte from './pantallas/PantallaPasaporte.jsx';
 import PantallaEmpresaRegistro from './pantallas/PantallaEmpresaRegistro.jsx';
 import PantallaEmpresaPanel from './pantallas/PantallaEmpresaPanel.jsx';
+import PantallaCuenta from './pantallas/PantallaCuenta.jsx';
+import PantallaMiCuenta from './pantallas/PantallaMiCuenta.jsx';
+import PantallaMtpe from './pantallas/PantallaMtpe.jsx';
+import PantallaQr from './pantallas/PantallaQr.jsx';
+import PantallaCertificacion from './pantallas/PantallaCertificacion.jsx';
+import PantallaPrivacidad from './pantallas/PantallaPrivacidad.jsx';
+import { api } from './api.js';
 import { guardarRegion, regionGuardada } from './region.js';
 
 // Navegación simple con una pila de pantallas (sin librería de rutas).
@@ -18,7 +25,10 @@ const rutaDeLaUrl = () => {
   const panel = hash.match(/^#\/empresa\/([\w-]+)$/)?.[1];
   if (panel) return { tipo: 'panel', token: panel };
   if (hash === '#/empresa') return { tipo: 'registro' };
-  return null;
+  // Cuentas, panel del MTPE, QR, certificación y privacidad (D-077 a D-082).
+  const fijas = { '#/cuenta': 'cuenta', '#/cuenta/nueva': 'cuenta_nueva', '#/cuenta/recuperar': 'recuperar', '#/mi-cuenta': 'mi_cuenta',
+    '#/mtpe': 'mtpe', '#/qr': 'qr', '#/certificacion': 'certificacion', '#/privacidad': 'privacidad' };
+  return fijas[hash] ? { tipo: fijas[hash] } : null;
 };
 
 export default function App() {
@@ -31,6 +41,24 @@ export default function App() {
     guardarRegion(r);
   };
   const actual = pila.at(-1);
+  // Cuenta con sesión abierta, o null. undefined mientras se consulta.
+  const [usuario, setUsuario] = useState(undefined);
+  useEffect(() => {
+    api.yo().then((d) => setUsuario(d.usuario)).catch(() => setUsuario(null));
+  }, []);
+  const alEntrar = (u) => {
+    setUsuario(u);
+    window.location.hash = u.rol === 'persona' ? '#/mi-cuenta' : '#/mtpe';
+  };
+  const alSalir = () => {
+    setUsuario(null);
+    window.location.hash = '';
+    setPila([{ pantalla: 'ocupacion' }]);
+  };
+  const abrirPerfil = (p) => {
+    window.location.hash = '';
+    setPila([{ pantalla: 'ocupacion' }, { pantalla: 'mapa', ocupacion: { id: p.ocupacion_id, nombre_simple: p.ocupacion }, perfilId: p.id }]);
+  };
 
   useEffect(() => {
     const alCambiar = () => setRuta(rutaDeLaUrl());
@@ -54,9 +82,21 @@ export default function App() {
   if (ruta?.tipo === 'pasaporte') contenido = <PantallaPasaporte token={ruta.token} />;
   else if (ruta?.tipo === 'registro') contenido = <PantallaEmpresaRegistro />;
   else if (ruta?.tipo === 'panel') contenido = <PantallaEmpresaPanel token={ruta.token} />;
+  else if (['cuenta', 'cuenta_nueva', 'recuperar'].includes(ruta?.tipo)) {
+    const modo = { cuenta: 'entrar', cuenta_nueva: 'crear', recuperar: 'recuperar' }[ruta.tipo];
+    contenido = usuario ? <PantallaMiCuenta alSalir={alSalir} alCambiarUsuario={setUsuario} abrirPerfil={abrirPerfil} />
+      : <PantallaCuenta key={modo} modoInicial={modo} alEntrar={alEntrar} />;
+  } else if (ruta?.tipo === 'mi_cuenta') {
+    contenido = usuario === undefined ? null
+      : usuario ? <PantallaMiCuenta alSalir={alSalir} alCambiarUsuario={setUsuario} abrirPerfil={abrirPerfil} />
+        : <PantallaCuenta modoInicial="entrar" alEntrar={alEntrar} />;
+  } else if (ruta?.tipo === 'mtpe') contenido = usuario === undefined ? null : <PantallaMtpe usuario={usuario} />;
+  else if (ruta?.tipo === 'qr') contenido = <PantallaQr />;
+  else if (ruta?.tipo === 'certificacion') contenido = <PantallaCertificacion />;
+  else if (ruta?.tipo === 'privacidad') contenido = <PantallaPrivacidad />;
   else if (actual.pantalla === 'ocupacion') contenido = <PantallaOcupacion ir={ir} region={region} cambiarRegion={cambiarRegion} />;
   else if (actual.pantalla === 'sabes') contenido = <PantallaSabes {...actual} ir={ir} region={region} />;
-  else if (actual.pantalla === 'mapa') contenido = <PantallaMapa {...actual} ir={ir} />;
+  else if (actual.pantalla === 'mapa') contenido = <PantallaMapa {...actual} ir={ir} usuario={usuario} />;
   else if (actual.pantalla === 'detalle') contenido = <PantallaDetalle {...actual} ir={ir} region={region} />;
 
   return (
@@ -71,11 +111,18 @@ export default function App() {
             <button type="button" className="enlace-volver" onClick={volver} aria-label="Volver">← Volver</button>
           ) : null}
           <button type="button" className="nombre-app" onClick={inicio}>PURICHAMBA</button>
+          <a className="enlace-cuenta" href={usuario ? (usuario.rol === 'persona' ? '#/mi-cuenta' : '#/mtpe') : '#/cuenta'}>
+            {usuario ? (usuario.nombre || 'Mi cuenta') : 'Entrar'}
+          </a>
         </div>
       </header>
       <main className="contenido">{contenido}</main>
       <footer className="pie">
         Datos: Matriz de Estándares de Competencia Laboral del MTPE (04-09-2026). La IA propone; tú decides. Nada aquí es una certificación.
+        <nav className="pie__enlaces" aria-label="Más">
+          <a href="#/certificacion">Certifica lo que sabes</a> · <a href="#/qr">Comparte con un QR</a> · <a href="#/privacidad">Privacidad</a>
+          {' · '}<a href="#/empresa">Para empresas</a>
+        </nav>
       </footer>
     </div>
   );

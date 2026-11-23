@@ -16,6 +16,20 @@ export const config = {
   accesoClave: process.env.ACCESO_CLAVE || '',
   iaModo,
 
+  // Cuentas (D-077). Dirección pública de la app: la usa el QR (D-081) y los mensajes de recuperación.
+  urlPublica: (process.env.URL_PUBLICA || '').replace(/\/+$/, ''),
+  sesionHoras: num(process.env.SESION_HORAS, 24 * 7),
+  // Secure en la cookie: obligatorio detrás de https (ngrok, producción). En http://localhost se deja en no.
+  cookieSegura: process.env.COOKIE_SEGURA === 'si',
+  // consola | demo | webhook (ver notificador.js). 'demo' muestra el código de recuperación en pantalla.
+  notificador: {
+    modo: opcion(process.env.NOTIFICADOR, ['consola', 'demo', 'webhook'], 'consola'),
+    url: process.env.NOTIFICADOR_URL || '',
+    token: process.env.NOTIFICADOR_TOKEN || '',
+  },
+  // si: a las personas solo se les muestran avisos de empresas verificadas por el MTPE (D-080).
+  soloEmpresasVerificadas: process.env.SOLO_EMPRESAS_VERIFICADAS === 'si',
+
   // Qué hace cada paso con IA_MODO=qvac (D-056, recomendación de Tether: modelos de decisión).
   //   propuestas:    'decision' (Laya, rápido) | 'llm' (Qwen local) | 'tether' (servidor de Tether)
   //   equivalencias: 'decision' (Laya juzga cada par) | 'embeddings' (EmbeddingGemma + umbral)

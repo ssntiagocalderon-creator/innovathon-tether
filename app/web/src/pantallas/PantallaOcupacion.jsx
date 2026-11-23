@@ -30,7 +30,9 @@ export default function PantallaOcupacion({ ir, region, cambiarRegion }) {
             >
               <span className="opcion__nombre">{o.nombre_simple}</span>
               <span className="opcion__detalle">
-                {o.sin_perfil ? 'Pronto: aún no tiene perfil oficial' : `Perfil oficial: ${o.nombre}`}
+                {o.sin_perfil ? 'Pronto: aún no tiene perfil oficial'
+                  : o.codigo_perfil?.startsWith('CNO') ? 'Perfil referencial del INEI (el MTPE aún no tiene su perfil)'
+                    : `Perfil oficial: ${o.nombre}`}
               </span>
             </button>
           </li>

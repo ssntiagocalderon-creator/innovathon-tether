@@ -59,8 +59,8 @@ export default async function rutasPerfiles(app) {
     try {
       await cliente.query('BEGIN');
       const { rows: [perfil] } = await cliente.query(
-        'INSERT INTO perfiles (ocupacion_id, descripcion, region) VALUES ($1, $2, $3) RETURNING id',
-        [ocupacion.id, descripcion || null, region],
+        'INSERT INTO perfiles (ocupacion_id, descripcion, region, usuario_id) VALUES ($1, $2, $3, $4) RETURNING id',
+        [ocupacion.id, descripcion || null, region, req.usuario?.id || null],
       );
       await guardarPreguntas(cliente, perfil.id, preguntas, propuestaPor);
       await cliente.query('COMMIT');

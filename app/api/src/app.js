@@ -13,6 +13,9 @@ import rutasPerfiles from './rutas/perfiles.js';
 import rutasVacantes from './rutas/vacantes.js';
 import rutasVoz from './rutas/voz.js';
 import rutasEmpresas from './rutas/empresas.js';
+import rutasCuentas from './rutas/cuentas.js';
+import rutasAdmin from './rutas/admin.js';
+import { registrarSesiones } from './sesion.js';
 
 const WEB_DIST = fileURLToPath(new URL('../../web/dist', import.meta.url));
 
@@ -23,6 +26,9 @@ export const crearApp = async ({ logger = true } = {}) => {
 
   // Todas las rutas de datos bajo /api
   await app.register(async (api) => {
+    registrarSesiones(api);
+    // Datos públicos para la web: la dirección que va en el QR (D-081).
+    api.get('/config', async () => ({ url_publica: config.urlPublica || null }));
     api.get('/salud', async () => {
       await consulta('SELECT 1');
       return { ok: true, ia: estadoIa() };
@@ -33,6 +39,8 @@ export const crearApp = async ({ logger = true } = {}) => {
     await api.register(rutasVacantes);
     await api.register(rutasVoz);
     await api.register(rutasEmpresas);
+    await api.register(rutasCuentas);
+    await api.register(rutasAdmin);
   }, { prefix: '/api' });
 
   // Si existe el build de la web, la API también la sirve (un solo proceso para la demo).

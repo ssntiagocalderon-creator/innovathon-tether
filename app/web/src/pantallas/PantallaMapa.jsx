@@ -2,10 +2,31 @@ import { useEffect, useState } from 'react';
 import { api } from '../api.js';
 import Estado from '../componentes/Estado.jsx';
 import MapaRadial from '../componentes/MapaRadial.jsx';
+import { recordarPerfilPendiente } from '../sesion.js';
+
+// Guardar el pasaporte en la cuenta (D-077). Opcional: sin cuenta, todo sigue funcionando.
+function GuardarEnCuenta({ perfilId, usuario }) {
+  const [guardado, setGuardado] = useState(false);
+  if (!perfilId || usuario === undefined) return null;
+  if (usuario) {
+    return guardado ? <p className="estado estado--ok">Guardado en tu cuenta.</p> : (
+      <button type="button" className="boton-secundario" onClick={() => api.guardarPerfilEnCuenta(perfilId).then(() => setGuardado(true))}>
+        Guardar este pasaporte en mi cuenta
+      </button>
+    );
+  }
+  return (
+    <p className="caja-cuenta">
+      ¿Quieres verlo después desde otro celular?{' '}
+      <a href="#/cuenta/nueva" onClick={() => recordarPerfilPendiente(perfilId)}>Crea tu cuenta</a> con tu celular o correo, o{' '}
+      <a href="#/cuenta" onClick={() => recordarPerfilPendiente(perfilId)}>entra</a>.
+    </p>
+  );
+}
 
 // Pantalla 3: tu mapa de transiciones.
 // Con perfil: cuenta lo que la persona confirmó. Sin perfil: compara ocupación con ocupación.
-export default function PantallaMapa({ ocupacion, perfilId, ir }) {
+export default function PantallaMapa({ ocupacion, perfilId, ir, usuario }) {
   const [transiciones, setTransiciones] = useState(null);
   const [error, setError] = useState(null);
 
@@ -46,6 +67,8 @@ export default function PantallaMapa({ ocupacion, perfilId, ir }) {
         </>
       ) : null}
       {transiciones && !transiciones.length ? <p className="estado">Aún no hay transiciones calculadas.</p> : null}
+      <GuardarEnCuenta perfilId={perfilId} usuario={usuario} />
+      <p className="nota"><a href="#/certificacion">¿Cómo certifico lo que sé hacer?</a></p>
     </section>
   );
 }

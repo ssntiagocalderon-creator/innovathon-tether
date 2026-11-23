@@ -101,6 +101,16 @@ Modelos por defecto: Laya multilingüe 322M (`LAYA_MULTILINGUAL_322M_Q8_0`), Par
 
 **Qué cuenta como "ya la tienes"** (Plan, D-057, confirmada por Santiago): solo lo que la persona confirmó y las equivalencias validadas a mano (`datos/equivalencias.csv` y los "sí" de `datos/pares_marcados.csv`). Laya, EmbeddingGemma y cualquier umbral solo sugieren: la persona decide. Lo que falta para el cajero de banco son las operaciones propias del banco (D-058), y eso se cuenta por tareas (issue #6).
 
+## Cuentas, panel del MTPE y QR (D-077 a D-081, plan v0.80)
+
+- **Cuenta opcional** (`#/cuenta`): celular o correo + clave. «Mi cuenta» (`#/mi-cuenta`) muestra los pasaportes, el QR para el empleador, los datos editables, cambiar clave, descargar mis datos y borrar la cuenta.
+- **Recuperar la cuenta**: código de 6 dígitos. Con `NOTIFICADOR=demo` el código se muestra en pantalla (solo para demos); `consola` lo guarda en `mensajes_salientes`; `webhook` lo manda a la pasarela del MTPE.
+- **Panel del MTPE** (`#/mtpe`): crear la cuenta oficial con `CLAVE_NUEVA='<clave>' npm run cuenta:mtpe -- <correo> verificador|admin`. Verifica o rechaza empresas; opcionalmente con el padrón de SUNAT: `npm run padron:importar -- padron_reducido_ruc.txt --solo-20`.
+- **QR**: `#/qr` (afiche imprimible) y `npm run qr -- https://<dirección pública>` (SVG y PNG en `docs/gobierno/qr`).
+- **Auxiliar administrativo**: habilitado con perfil referencial del CNO 2015 (D-078).
+- Después de actualizar el código: `npm run db:esquema` (aplica `sql/002_cuentas.sql` sin borrar datos) y `npm run datos:cargar`.
+- Documentación para el Ministerio: `docs/gobierno/`.
+
 ## Qué hace la IA y qué no
 
 | Paso | Quién decide |

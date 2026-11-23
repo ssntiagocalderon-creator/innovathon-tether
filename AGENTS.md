@@ -20,6 +20,10 @@ Todo cambio relevante (idea, alcance, arquitectura, datos, cronograma, equipo, r
 6. Idioma del proyecto: español (código, comentarios y textos de interfaz).
 7. **Commits solo con los archivos propios.** Codex y Claude pueden trabajar en paralelo en esta carpeta: se agregan rutas explícitas (`git add <ruta>`), nunca `git add -A`, y se revisa `git status` antes de cada commit.
 
+## Agentes y habilidades del proyecto
+
+En `.claude/agents/` hay agentes especializados (`migracion-android`, `arquitecto-gobierno`, `legal-datos-peru`, `costos-sector-publico`, `seguridad-appsec`, `qa-accesibilidad`, `guardian-plan`) y en `.claude/skills/` sus habilidades (`migrar-android`, `verificar-cifras`, `actualizar-plan`, `revision-gobierno`). Todos siguen estas mismas reglas. El paquete para el Ministerio está en `docs/gobierno/`.
+
 ## QVAC: lo que ya sabemos (SDK v0.22)
 
 - Corre en Node.js/Bare (Mac, Linux, Windows) y en Android/iOS vía Expo (solo dispositivo físico, no emulador). No corre en el navegador: el front web habla con un backend Node.

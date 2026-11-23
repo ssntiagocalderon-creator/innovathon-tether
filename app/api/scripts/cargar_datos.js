@@ -27,6 +27,18 @@ try {
       if (!r.vigente_al_2026_10_20) console.warn(`⚠ ${codigo} no está vigente al 20-10-2026`);
       return r;
     });
+    // Perfil referencial (D-078): ocupaciones sin perfil del MTPE con tareas de otra fuente oficial (p. ej. CNO 2015).
+    const referencial = o.referencial;
+    if (referencial) {
+      if (!referencial.fuente || !referencial.fuente_url) throw new Error(`${o.id}: el perfil referencial necesita fuente y enlace`);
+      for (const c of referencial.competencias) {
+        registros.push({
+          codigo_ecl: c.id, descripcion_ecl: c.descripcion, nivel_competencia: referencial.nivel || null,
+          puestos_asociados: referencial.puestos || null, texto_simple: c.texto_simple,
+          fuente: referencial.fuente, fuente_url: referencial.fuente_url,
+        });
+      }
+    }
     const nombre = o.nombre
       || registros[0]?.perfil_ocupacional?.replace(/^Perfil Ocupacional de /i, '')
       || o.nombre_simple;
@@ -46,8 +58,8 @@ try {
          ON CONFLICT (id) DO UPDATE SET ocupacion_id = EXCLUDED.ocupacion_id, descripcion = EXCLUDED.descripcion,
            texto_simple = EXCLUDED.texto_simple, nivel = EXCLUDED.nivel, puestos = EXCLUDED.puestos,
            fuente = EXCLUDED.fuente, fuente_url = EXCLUDED.fuente_url`,
-        [r.codigo_ecl, o.id, r.descripcion_ecl, textosSimples.get(r.codigo_ecl) || null,
-          r.nivel_competencia, r.puestos_asociados, FUENTE, matriz.fuente.url],
+        [r.codigo_ecl, o.id, r.descripcion_ecl, textosSimples.get(r.codigo_ecl) || r.texto_simple || null,
+          r.nivel_competencia, r.puestos_asociados, r.fuente || FUENTE, r.fuente_url || matriz.fuente.url],
       );
     }
   }
