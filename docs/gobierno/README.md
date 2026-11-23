@@ -33,5 +33,6 @@ PURICHAMBA ayuda a las personas a reconocer lo que ya saben hacer, traducirlo a 
 | Explicación técnica | Documento 07 |
 | Estructura, arquitectura, legal, costos | Documentos 01–04 |
 | Agentes para continuar (p. ej. Android) | `.claude/agents/` y `.claude/skills/` (D-083) |
+| Agente y skill de diseño de páginas laborales | `disenador-paginas-laborales` y `diseno-paginas-laborales` (plan v0.81) |
 
 **Importante:** "gob.pe" en la cabecera es parte del prototipo de concurso; no es un sitio oficial hasta que el MTPE lo adopte.

@@ -22,7 +22,7 @@ Todo cambio relevante (idea, alcance, arquitectura, datos, cronograma, equipo, r
 
 ## Agentes y habilidades del proyecto
 
-En `.claude/agents/` hay agentes especializados (`migracion-android`, `arquitecto-gobierno`, `legal-datos-peru`, `costos-sector-publico`, `seguridad-appsec`, `qa-accesibilidad`, `guardian-plan`) y en `.claude/skills/` sus habilidades (`migrar-android`, `verificar-cifras`, `actualizar-plan`, `revision-gobierno`). Todos siguen estas mismas reglas. El paquete para el Ministerio está en `docs/gobierno/`.
+En `.claude/agents/` hay agentes especializados (`migracion-android`, `arquitecto-gobierno`, `legal-datos-peru`, `costos-sector-publico`, `seguridad-appsec`, `qa-accesibilidad`, `guardian-plan`, `disenador-paginas-laborales`) y en `.claude/skills/` sus habilidades (`migrar-android`, `verificar-cifras`, `actualizar-plan`, `revision-gobierno`, `diseno-paginas-laborales`). Todos siguen estas mismas reglas. El paquete para el Ministerio está en `docs/gobierno/`.
 
 ## QVAC: lo que ya sabemos (SDK v0.22)
 

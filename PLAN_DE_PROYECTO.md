@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.80 |
+| Versión | 0.81 |
 | Última actualización | 23-11-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 3: desarrollo (26 al 29-10).** Alcance reenfocado en las transiciones entre ocupaciones (v0.22). Base técnica decidida (D-049, v0.33) |
@@ -1284,3 +1284,4 @@ Este registro únicamente documenta la revisión solicitada. No modifica las dec
 | 0.78 | 30-10-2026 | Consulta de las 9:45 del Demo Day: apareció una vacante de cajero en Lima, de Caja Huancayo en Jesús María [C-99]. Se cargó en la app sin reiniciarla (`npm run datos:cargar`), y el mockup y la hoja del jurado la muestran. El script de vacantes ya no confunde "caja" con "Cajamarca" | Santiago y Claude |
 | 0.79 | 30-10-2026 | «Búscalo también en otras bolsas» en el detalle (D-076): enlaces de búsqueda a Empleos Perú, Computrabajo, Bumeran, Indeed y LinkedIn con el trabajo y la región, en `web/src/bolsas.js`, con 4 pruebas. LinkedIn pide iniciar sesión. Revisado en el navegador en pantalla de celular | César (con Claude) |
 | 0.80 | 23-11-2026 | Preparación para presentar al MTPE. **App:** cuenta opcional con celular o correo, login, «Mi cuenta» con mis datos, mis pasaportes y su QR, descarga y borrado de datos (D-077); auxiliar administrativo habilitado con perfil referencial del CNO 2015 (D-078); recuperación de cuenta con código (D-079); cuentas oficiales del MTPE y verificación de empresas con el padrón de SUNAT, cifras agregadas y auditoría (D-080); QR de la app y del pasaporte (D-081); ruta de certificación (D-082); aviso de privacidad borrador. Esquema `sql/002_cuentas.sql`; `aplicar_esquema.js` aplica todos los `sql/NNN_*.sql`. 8 pruebas nuevas (48 en total) y prueba de punta a punta de 31 pasos con base aparte. **Documentos:** `docs/gobierno/` 01 a 08 con capturas (D-083), cifras C-100 a C-104. **Agentes:** `.claude/agents/` y `.claude/skills/` (D-083). Decisiones por confirmar con Santiago | César (con Claude) |
+| 0.81 | 23-11-2026 | Agente `disenador-paginas-laborales` y habilidad `diseno-paginas-laborales` en `.claude/` (D-083): diseño de pantallas de empleo para celulares sencillos, lenguaje simple (D-043), requisitos por tareas, solo empleo formal (D-068), WCAG 2.2 y lista de verificación por pantalla con las clases de `estilos.css`. Registrados en `AGENTS.md` y `docs/gobierno/README.md` | César (con Claude) |
