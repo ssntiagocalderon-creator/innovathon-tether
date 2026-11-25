@@ -112,6 +112,10 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 .vacante__detalle { font-size: 0.82rem; color: var(--texto-suave); }
 
 .vacante__cobertura { font-weight: 600; color: var(--verde); font-size: 0.92rem; }
+.lista-bolsas { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.bolsa { display: block; padding: 12px; min-height: 44px; border: 2px solid var(--borde); border-radius: 8px; background: var(--blanco); font-weight: 600; text-decoration: none; }
+.bolsa:hover, .bolsa:focus-visible { border-color: var(--primario); }
+.bolsa__nota { font-weight: 400; font-size: 0.82rem; color: var(--texto-suave); }
 .formulario { display: flex; flex-direction: column; gap: 4px; }
 .formulario .etiqueta { margin-top: 10px; }
 .grupo { border: 0; padding: 0; margin: 10px 0 0; display: flex; flex-direction: column; gap: 8px; }
@@ -133,3 +137,37 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 .region__gps { flex: 1 1 160px; width: auto; margin-top: 0; }
 .region .nota { margin: 6px 0 0; }
 .nota--error { color: #a3261f; }
+
+/* Cuentas, panel del MTPE, QR y certificación (D-077 a D-082) */
+.encabezado__titulo .enlace-cuenta { margin-left: auto; font-weight: 600; text-decoration: none; padding: 6px 10px; border: 2px solid var(--primario); border-radius: 8px; font-size: 0.9rem; }
+.boton-enlace { background: none; border: 0; padding: 10px 0; color: var(--primario); text-decoration: underline; text-align: left; min-height: 44px; }
+.boton-peligro { width: 100%; background: var(--blanco); color: #a11; border: 2px solid #a11; border-radius: var(--radio); padding: 12px; font-weight: 600; margin-top: 10px; }
+.boton-chico { background: var(--blanco); color: var(--primario); border: 2px solid var(--primario); border-radius: 8px; padding: 8px 12px; font-weight: 600; min-height: 44px; }
+.boton-chico--peligro { color: #a11; border-color: #a11; }
+.acciones-fila { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 6px !important; }
+.estado--ok { color: var(--verde); font-weight: 600; }
+.campo-codigo { font-size: 1.6rem; letter-spacing: 0.4em; text-align: center; }
+.caja-cuenta { background: var(--primario-claro); border-radius: 8px; padding: 12px; margin-top: 16px; }
+.pie__enlaces { margin-top: 8px; }
+.qr { margin: 12px auto; display: flex; flex-direction: column; align-items: center; }
+.qr__imagen svg { width: 100%; height: 100%; display: block; }
+.qr-caja { border: 2px solid var(--borde); border-radius: var(--radio); padding: 12px; margin-top: 8px; }
+.afiche { text-align: center; }
+.cifras { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 12px 0; }
+.cifras div { background: var(--fondo); border-radius: 8px; padding: 10px; }
+.cifras dt { font-size: 0.8rem; color: var(--texto-suave); }
+.cifras dd { margin: 0; font-size: 1.5rem; font-weight: 700; }
+.pestanas { display: flex; gap: 6px; margin: 12px 0; flex-wrap: wrap; }
+.pestana { background: var(--blanco); border: 2px solid var(--borde); border-radius: 999px; padding: 8px 14px; min-height: 44px; }
+.pestana--activa { border-color: var(--primario); color: var(--primario); font-weight: 600; }
+.escalones { list-style: none; padding: 0; margin: 0; }
+.escalon { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--borde); }
+.escalon p { margin: 0; }
+.escalon__numero { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--primario); color: var(--blanco); display: grid; place-items: center; font-weight: 700; }
+.escalon__titulo { font-weight: 700; }
+.escalon__estado { font-weight: 400; font-size: 0.8rem; color: var(--texto-suave); }
+.texto-legal ul { padding-left: 20px; }
+@media print {
+  .encabezado, .pie, .no-imprimir { display: none !important; }
+  .marco { max-width: none; }
+}

@@ -11,11 +11,24 @@
     {
       "id": "auxiliar_administrativo",
       "nombre_simple": "Auxiliar administrativo",
-      "codigo_perfil": null,
+      "nombre": "Auxiliar administrativo (perfil referencial CNO 2015, grupo 4417)",
+      "codigo_perfil": "CNO-4417",
       "es_origen": true,
-      "sin_perfil": true,
-      "nota": "No tiene perfil propio en la matriz; el MTPE mencionó un mapa funcional (Plan, sección 16, pregunta 17). Pendiente.",
-      "ecl": []
+      "nota": "Perfil referencial (D-078): no hay perfil ni estándar de competencia del MTPE para auxiliar administrativo en la matriz del 04-09-2026. Se usan las tareas oficiales del grupo 4417 del Clasificador Nacional de Ocupaciones 2015 del INEI (p. 224), que lista 'Auxiliar administrativo'. No es certificable hasta que el MTPE apruebe su perfil ocupacional (mapa funcional).",
+      "ecl": [],
+      "referencial": {
+        "fuente": "INEI - Clasificador Nacional de Ocupaciones 2015, grupo primario 4417 (p. 224)",
+        "fuente_url": "https://www.inei.gob.pe/media/Clasificador_Nacional_de_Ocupaciones_2015_publicado.pdf",
+        "nivel": "referencial",
+        "puestos": "Auxiliar administrativo, auxiliar contable, auxiliar de gerencia, auxiliar de tesorería, auxiliar legal",
+        "competencias": [
+          { "id": "CNO4417-1", "descripcion": "Mantener completos los registros de todas las transacciones financieras realizadas, en función de los principios generales de la contabilidad, con la orientación de contadores.", "texto_simple": "Llevar al día el registro de pagos, cobros y gastos" },
+          { "id": "CNO4417-2", "descripcion": "Verificar la exactitud de documentos y expedientes relativos a los pagos, recibos y otras operaciones financieras.", "texto_simple": "Revisar que facturas, recibos y comprobantes estén bien" },
+          { "id": "CNO4417-3", "descripcion": "Preparar estados financieros e informes sobre períodos determinados.", "texto_simple": "Preparar reportes del mes o de un periodo" },
+          { "id": "CNO4417-4", "descripcion": "Tramitar expedientes (gasto, contratos, personal, certificados, etc.).", "texto_simple": "Hacer trámites y armar expedientes: contratos, personal, certificados" },
+          { "id": "CNO4417-5", "descripcion": "Realiza funciones de apoyo al resto de miembros de las unidades administrativas, contables o legales en las que presten servicio.", "texto_simple": "Apoyar a la oficina: archivar, atender, ordenar documentos" }
+        ]
+      }
     },
     {
       "id": "almacen",

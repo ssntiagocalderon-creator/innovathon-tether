@@ -45,6 +45,22 @@ export const api = {
   postulantes: (token, avisoId) => pedir(`/empresas/${encodeURIComponent(token)}/avisos/${avisoId}/postulantes`),
   avisos: (ocupacion, perfilId) =>
     pedir(`/avisos?ocupacion=${encodeURIComponent(ocupacion)}${perfilId ? `&perfil=${perfilId}` : ''}`),
+  // Cuentas (D-077 a D-079)
+  config: () => pedir('/config'),
+  crearCuenta: (datos) => pedir('/cuentas', { method: 'POST', body: datos }),
+  entrar: (identificador, clave, perfilId) => pedir('/sesion', { method: 'POST', body: { identificador, clave, perfil_id: perfilId } }),
+  salir: () => pedir('/sesion', { method: 'DELETE' }),
+  yo: () => pedir('/cuentas/yo'),
+  actualizarYo: (datos) => pedir('/cuentas/yo', { method: 'PUT', body: datos }),
+  cambiarClave: (actual, nueva) => pedir('/cuentas/yo/clave', { method: 'PUT', body: { actual, nueva } }),
+  guardarPerfilEnCuenta: (perfilId) => pedir('/cuentas/yo/perfiles', { method: 'POST', body: { perfil_id: perfilId } }),
+  borrarCuenta: (clave) => pedir('/cuentas/yo', { method: 'DELETE', body: { clave } }),
+  pedirCodigo: (identificador) => pedir('/recuperacion', { method: 'POST', body: { identificador } }),
+  recuperar: (identificador, codigo, clave) => pedir('/recuperacion/confirmar', { method: 'POST', body: { identificador, codigo, clave } }),
+  // Panel del MTPE (D-080)
+  adminEmpresas: (estado) => pedir(`/admin/empresas?estado=${encodeURIComponent(estado)}`),
+  verificarEmpresa: (id, estado, nota) => pedir(`/admin/empresas/${id}/verificacion`, { method: 'POST', body: { estado, nota } }),
+  adminResumen: () => pedir('/admin/resumen'),
   postular: (avisoId, perfilId, contacto) =>
     pedir(`/avisos/${avisoId}/postular`, { method: 'POST', body: { perfil_id: perfilId, contacto } }),
 };

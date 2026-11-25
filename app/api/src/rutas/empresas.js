@@ -3,6 +3,8 @@ import { consulta, pool } from '../db.js';
 import { rotulo } from '../cobertura.js';
 import { cargarPares, competenciasDe, competenciasPorId, obtenerOcupacion } from '../repositorio.js';
 import { errorDeRuc } from '../ruc.js';
+import { config } from '../config.js';
+import { activoYHabido, consultarPadron } from '../padron.js';
 import { coberturaDeEstandares, textosDeUnidades } from '../tareas.js';
 
 // Lado de la empresa (D-071, por confirmar). La empresa no busca personas: publica lo que necesita y la persona
@@ -17,7 +19,7 @@ const texto = (valor, maximo) => {
 const empresaPorToken = async (token) =>
   (await consulta('SELECT * FROM empresas WHERE token_panel = $1', [String(token)])).rows[0] || null;
 
-const sinToken = ({ token_panel: _token, ...empresa }) => empresa;
+const sinToken = ({ token_panel: _token, verificada_por: _quien, ...empresa }) => empresa;
 
 // Solo cuenta lo que la persona confirmó con "Sí, lo hago" (igual que en perfiles.js).
 const confirmadasDe = async (perfilId) =>
@@ -63,6 +65,12 @@ export default async function rutasEmpresas(app) {
     );
     // No se devuelve el enlace de otra empresa ya registrada con ese RUC.
     if (!empresa) return reply.code(409).send({ error: 'Ese RUC ya está registrado. Usa el enlace de tu panel.' });
+    // Evidencia para la persona verificadora del MTPE (D-080): la decisión sigue siendo suya.
+    const padron = await consultarPadron(ruc);
+    if (padron) {
+      await consulta('UPDATE empresas SET verificacion_fuente = $2 WHERE id = $1',
+        [empresa.id, `Padrón SUNAT al registrarse: ${padron.estado} / ${padron.condicion}${activoYHabido(padron) ? '' : ' (no cumple activo y habido)'}`]);
+    }
     return { token };
   });
 
@@ -85,6 +93,9 @@ export default async function rutasEmpresas(app) {
   app.post('/empresas/:token/avisos', async (req, reply) => {
     const empresa = await empresaPorToken(req.params.token);
     if (!empresa) return reply.code(404).send({ error: 'Panel no encontrado' });
+    if (empresa.verificacion_estado === 'rechazada') {
+      return reply.code(403).send({ error: 'El MTPE no pudo verificar tu empresa, así que no puedes publicar. Revisa el motivo en tu panel.' });
+    }
     const cuerpo = req.body || {};
     const ocupacion = await obtenerOcupacion(cuerpo.ocupacion_id);
     if (!ocupacion || ocupacion.sin_perfil) return reply.code(400).send({ error: 'Ocupación no válida' });
@@ -161,7 +172,8 @@ export default async function rutasEmpresas(app) {
     const { rows: avisos } = await consulta(
       `SELECT a.id, a.titulo, a.region, a.sueldo, a.url, a.creado_en, e.razon_social AS empresa, e.ruc, e.verificada
          FROM avisos a JOIN empresas e ON e.id = a.empresa_id
-        WHERE a.ocupacion_id = $1 AND a.activo ORDER BY a.creado_en DESC LIMIT 10`,
+        WHERE a.ocupacion_id = $1 AND a.activo AND e.verificacion_estado <> 'rechazada'
+          ${config.soloEmpresasVerificadas ? "AND e.verificacion_estado = 'verificada'" : ''} ORDER BY a.creado_en DESC LIMIT 10`,
       [ocupacion],
     );
     if (avisos.length === 0) return [];

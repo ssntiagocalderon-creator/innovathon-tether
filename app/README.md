@@ -91,7 +91,7 @@ El nombre del modelo que imprime va en `TETHER_MODELO`. Con `EXPLICACION=tether`
 
 | Variable | Opciones (la primera es la de por defecto) |
 |---|---|
-| `PROPUESTAS` | `decision` (Laya) · `llm` (Qwen3 local con JSON Schema) |
+| `PROPUESTAS` | `decision` (Laya) · `llm` (Qwen3 local con JSON Schema) · `tether` (servidor de Tether, Qwen 3.8 27B; el texto sale de la máquina) |
 | `EQUIVALENCIAS` | `decision` (Laya juzga cada par) · `embeddings` (EmbeddingGemma + umbral) |
 | `EXPLICACION` | `tether` si hay `TETHER_URL`, si no `plantilla` · `local` (Qwen3) |
 
@@ -100,6 +100,16 @@ Modelos por defecto: Laya multilingüe 322M (`LAYA_MULTILINGUAL_322M_Q8_0`), Par
 **Por qué el SDK y no `qvac serve --openai` (D-055):** es un proceso menos que mantener vivo en la demo y QVAC no se expone; lo único accesible es la API, con clave. Las dos vías garantizan el JSON de las propuestas: el SDK con `responseFormat` y el servidor con `response_format: { type: 'json_schema' }` ([documentación oficial](https://docs.qvac.tether.io/cli/http-server/)). Con modelos que razonan (Qwen3), hay que desactivar el razonamiento (`/no_think` o `reasoning_budget: false`) o dar suficiente `max_tokens`, o la respuesta puede salir vacía.
 
 **Qué cuenta como "ya la tienes"** (Plan, D-057, confirmada por Santiago): solo lo que la persona confirmó y las equivalencias validadas a mano (`datos/equivalencias.csv` y los "sí" de `datos/pares_marcados.csv`). Laya, EmbeddingGemma y cualquier umbral solo sugieren: la persona decide. Lo que falta para el cajero de banco son las operaciones propias del banco (D-058), y eso se cuenta por tareas (issue #6).
+
+## Cuentas, panel del MTPE y QR (D-077 a D-081, plan v0.81)
+
+- **Cuenta opcional** (`#/cuenta`): celular o correo + clave. «Mi cuenta» (`#/mi-cuenta`) muestra los pasaportes, el QR para el empleador, los datos editables, cambiar clave, descargar mis datos y borrar la cuenta.
+- **Recuperar la cuenta**: código de 6 dígitos. Con `NOTIFICADOR=demo` el código se muestra en pantalla (solo para demos); `consola` lo guarda en `mensajes_salientes`; `webhook` lo manda a la pasarela del MTPE.
+- **Panel del MTPE** (`#/mtpe`): crear la cuenta oficial con `CLAVE_NUEVA='<clave>' npm run cuenta:mtpe -- <correo> verificador|admin`. Verifica o rechaza empresas; opcionalmente con el padrón de SUNAT: `npm run padron:importar -- padron_reducido_ruc.txt --solo-20`.
+- **QR**: `#/qr` (afiche imprimible) y `npm run qr -- https://<dirección pública>` (SVG y PNG en `docs/gobierno/qr`).
+- **Auxiliar administrativo**: habilitado con perfil referencial del CNO 2015 (D-078).
+- Después de actualizar el código: `npm run db:esquema` (aplica `sql/002_cuentas.sql` sin borrar datos) y `npm run datos:cargar`.
+- Documentación para el Ministerio: `docs/gobierno/`.
 
 ## Qué hace la IA y qué no
 
@@ -141,5 +151,6 @@ Funciona de punta a punta en modo sin IA: elegir ocupación, escribir, confirmar
 - **Voz:** botón "Prefiero hablar" en la pantalla 2, solo con `IA_MODO=qvac`. El navegador graba, convierte a PCM 16 kHz mono y lo manda a `POST /api/voz`; Parakeet transcribe en memoria (el audio no se guarda) y el texto queda en el campo para que la persona lo corrija. Sin micrófono o sin el modelo, el botón no aparece o avisa, y todo sigue por texto. `npm run voz:probar` mide la voz con los audios ficticios del spike. En una laptop Windows (Core Ultra 9, sin GPU dedicada), con los otros modelos cargados: WER 5,1 % y 4,3 %, como en la Mac; unos 3,5 s para 12 s de audio y 8–12 s para 40 s. Falta probar con voces reales y acento peruano.
 - **Lado de la empresa (D-071, confirmada el 29-10: en la demo solo se usa con una empresa real; si no la hay, se muestra con el mockup):** en la pantalla 1, «¿Eres una empresa formal? Publica un empleo» lleva a `#/empresa`. La empresa se registra con su RUC (11 dígitos con dígito verificador de SUNAT; activo y habido queda pendiente) y recibe un enlace privado a su panel (`#/empresa/<token>`), sin contraseña. Publica avisos con la ocupación, los estándares que pide, sueldo, planilla y seguro social (sin eso no se publica, D-068). La persona ve esos avisos en el detalle con su «Tienes X de Y tareas» y decide si postula dejando un teléfono o correo. No se carga ninguna empresa de antemano (D-059).
 - **Región (D-074):** en la pantalla 1, lista de los 25 departamentos (Lima por defecto) y botón "Usar mi ubicación". El celular convierte el GPS a departamento con `web/src/datos/departamentos.json` (geoBoundaries, dominio público, cargado solo al usar el botón) y descarta las coordenadas: al servidor solo llega la región. Las vacantes de esa región salen primero; si no hay, se avisa y se muestran otras. **El GPS solo funciona en `https` o `localhost`:** con ngrok sí; por `http://<IP>` en la red local, el botón avisa y queda la lista. Pruebas: `npm test` en `web/` (12 ciudades, fuera del Perú y los 25 departamentos).
+- **Otras bolsas (D-076):** debajo de las vacantes, enlaces que abren la búsqueda del trabajo y la región en Empleos Perú, Computrabajo, Bumeran, Indeed y LinkedIn (`web/src/bolsas.js`). La app no copia ni guarda esos avisos.
 - **Vacantes, cursos y certificación:** ya hay 13 vacantes reales de Empleos Perú, 12 cursos gratuitos de CAPACITA-T y, en `datos/cursos.csv`, dónde certificarse en Lima para 22 de los 24 estándares (Plan, C-72, C-73 y C-78). Falta revisar con el equipo qué curso va con qué competencia.
 - **Estilo gob.pe:** colores provisionales; ajustar a la guía oficial (Plan, sección 10.1).

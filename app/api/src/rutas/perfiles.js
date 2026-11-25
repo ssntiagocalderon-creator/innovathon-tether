@@ -8,8 +8,8 @@ import { detalleTransicion } from './transiciones.js';
 import { coberturaPorTareas } from '../tareas.js';
 
 const RESPUESTAS = new Set(['si', 'a_veces', 'no', 'no_seguro']);
-const LIMITE_DESCRIPCION = 2000;
-const LIMITE_TOTAL = 6000; // lo que se junta al contar más varias veces
+// La persona cuenta su experiencia sin límite de largo (César, 29-10). Solo se cuida que el pedido no pase de 1 MB.
+const CUERPO_RELATO = { bodyLimit: 1024 * 1024 };
 
 const sinTextosInternos = ({ ocupacion_id: _o, ...c }) => c;
 
@@ -46,11 +46,10 @@ export default async function rutasPerfiles(app) {
   // Pantalla 2: la persona elige su ocupación y escribe brevemente qué sabe hacer.
   // Devuelve hasta 5 preguntas de su ocupación: primero lo que la IA o las reglas reconocen, con su cita, y luego
   // las demás tareas de su ocupación (ver preguntas.js).
-  app.post('/perfiles', async (req, reply) => {
+  app.post('/perfiles', CUERPO_RELATO, async (req, reply) => {
     const { ocupacion_id: ocupacionId, descripcion = '', region = null } = req.body || {};
     const ocupacion = await obtenerOcupacion(ocupacionId);
     if (!ocupacion) return reply.code(400).send({ error: 'Ocupación no válida' });
-    if (descripcion.length > LIMITE_DESCRIPCION) return reply.code(400).send({ error: 'Descripción demasiado larga' });
 
     const candidatas = await candidatasDe(ocupacion);
     const { propuestas, propuesta_por: propuestaPor } = await proponerCompetencias(descripcion, candidatas);
@@ -60,8 +59,8 @@ export default async function rutasPerfiles(app) {
     try {
       await cliente.query('BEGIN');
       const { rows: [perfil] } = await cliente.query(
-        'INSERT INTO perfiles (ocupacion_id, descripcion, region) VALUES ($1, $2, $3) RETURNING id',
-        [ocupacion.id, descripcion || null, region],
+        'INSERT INTO perfiles (ocupacion_id, descripcion, region, usuario_id) VALUES ($1, $2, $3, $4) RETURNING id',
+        [ocupacion.id, descripcion || null, region, req.usuario?.id || null],
       );
       await guardarPreguntas(cliente, perfil.id, preguntas, propuestaPor);
       await cliente.query('COMMIT');
@@ -82,14 +81,12 @@ export default async function rutasPerfiles(app) {
   // "Cuéntanos más": la persona agrega lo que siente que le faltó. La IA recibe todo lo que contó y vuelve a mirar su
   // ocupación: marca con su cita las preguntas que ahora reconoce y agrega las que aún no se le hicieron (hasta 5).
   // Las respuestas que ya dio no cambian.
-  app.post('/perfiles/:id/mas', async (req, reply) => {
+  app.post('/perfiles/:id/mas', CUERPO_RELATO, async (req, reply) => {
     const perfil = await obtenerPerfil(req.params.id);
     if (!perfil) return reply.code(404).send({ error: 'Perfil no encontrado' });
     const extra = typeof req.body?.descripcion === 'string' ? req.body.descripcion.trim() : '';
     if (!extra) return reply.code(400).send({ error: 'Cuéntanos algo más para buscar otras tareas' });
-    if (extra.length > LIMITE_DESCRIPCION) return reply.code(400).send({ error: 'Descripción demasiado larga' });
     const descripcion = [perfil.descripcion, extra].filter(Boolean).join('\n');
-    if (descripcion.length > LIMITE_TOTAL) return reply.code(400).send({ error: 'Ya contaste bastante: responde las preguntas que tienes' });
 
     const previas = (await consulta(
       'SELECT competencia_id, cita FROM perfil_competencia WHERE perfil_id = $1', [perfil.id],
