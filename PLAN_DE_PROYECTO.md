@@ -2,8 +2,8 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.84 |
-| Última actualización | 24-11-2026 |
+| Versión | 0.85 |
+| Última actualización | 25-11-2026 |
 | Responsable del documento | Santiago Calderón |
 | Estado del proyecto | **Fase 3: desarrollo (26 al 29-10).** Alcance reenfocado en las transiciones entre ocupaciones (v0.22). Base técnica decidida (D-049, v0.33) |
 | Repositorio | `ssntiagocalderon-creator/innovathon-tether` (privado) |
@@ -713,6 +713,18 @@ Conclusiones:
 4. **Cambio tras la mentoría (D-066):** las equivalencias y las propuestas pasan al modelo de decisión Laya, y la explicación, al servidor de Tether, con `<think>` filtrado. `npm run qvac:probar` ahora mide Laya en los 250 pares y en los de calibración, y lo compara con EmbeddingGemma; `npm run tether:probar` mide el servidor. **Falta correr las dos en la laptop** y anotar los resultados aquí.
 5. **Resultados del 28-10** [C-87] [C-88]. Laya da por equivalentes 246 de 250 pares, con mediana 0,948, así que no sirve para decidir equivalencias, y la demo volvió a EmbeddingGemma con umbral 0,85. El servidor de Tether responde en 2 a 3 s y respeta `json_schema` si se le desactiva el razonamiento (`enable_thinking=false`). Contar como "ya la tienes" lo que pasa un umbral choca con D-057: ver D-066.
 
+
+### 12.5 La versión para el MTPE con QVAC en la Mac (25-11)
+
+César probó la versión para el MTPE solo sin IA (versión 0.81). El 25-11 se probó en la Mac de Santiago con la misma configuración de la demo (Qwen3 8B propone, Laya precalcula, Parakeet transcribe), contra una base de prueba aparte y sin tocar la demo. El recorrido es `app/api/scripts/probar_recorrido.js` y su resultado, `app/api/resultados/recorrido-qvac-mac-2026-11-25.txt` [C-105].
+
+1. **Funciona con QVAC lo nuevo de César:** cuenta con celular, «Mi cuenta», pasaporte compartido por QR, recuperación con código y las preguntas del auxiliar administrativo, con su cita. Pasan 15 de los 16 pasos.
+2. **Tiempos:** proponer las preguntas con Qwen3 8B toma unos 6 a 7 s; un relato de 3 554 caracteres, unos 17 s, porque se lee por partes; la voz transcribe 41 s de audio en menos de medio segundo [C-105].
+3. **El auxiliar administrativo no lleva a ningún trabajo.** La persona confirma sus tareas, pero el mapa dice «Aún no hay transiciones calculadas»: ningún par revisado de `app/datos/pares_marcados.csv` incluye las tareas del CNO 4417 (D-078), y solo cuenta lo validado (D-057). Falta marcar esos pares.
+4. **En el relato largo se pierden citas:** salió 1 de 3 preguntas con cita, frente a 3 de 3 con el relato corto. Las otras dos igual se preguntan y la persona decide, pero la IA reconoce menos.
+5. **La explicación sale de la plantilla.** La Mac nunca tuvo `TETHER_URL`, y el token de Tether era solo por 7 días desde el 27-10 [C-94]. Para el MTPE conviene `EXPLICACION=plantilla` (o `local`).
+6. **Laya sigue sin separar los pares:** al precalcular dio por equivalentes 363 de 370 [C-105], como en C-87. No cambia ningún porcentaje, porque el cálculo solo usa los pares revisados.
+
 ---
 
 ## 13. Plan de trabajo
@@ -796,10 +808,12 @@ El MTPE pidió ver la solución completa (D-077). Fecha de la presentación: **p
 - [x] Cuentas, recuperación, verificación de empresas, QR, ruta de certificación y paquete `docs/gobierno/` (23-11, César, versiones 0.81 y 0.82)
 - [x] Juntar las ramas abiertas en main: PR #15 a #18 (24-11, versión 0.83)
 - [x] Confirmar D-076 a D-083 (24-11, Santiago, versión 0.84)
-- [ ] Probar la versión para el MTPE con QVAC en la Mac (César solo la probó sin IA)
+- [x] Probar la versión para el MTPE con QVAC en la Mac (25-11, versión 0.85, sección 12.5): 15 de 16 pasos; falla el mapa del auxiliar administrativo
 - [ ] Poner valores de referencia con fuente a los supuestos de `docs/gobierno/03_COSTOS.md` (hoy solo tiene fórmulas)
-- [ ] Rehacer las capturas 07 y 11 de `docs/gobierno/capturas/`: la empresa ficticia usa un RUC real y el QR apunta a una dirección local
-- [ ] Verificar el texto de la norma de PIDE (C-102)
+- [x] Rehacer las capturas 07, 11 y 12 de `docs/gobierno/capturas/`: la empresa ficticia usaba el RUC del BCP y los QR apuntaban a una dirección local (25-11, versión 0.85)
+- [x] Verificar el texto de la norma de PIDE (C-102): lo dice el DL 1246, art. 2 (25-11, versión 0.85)
+- [ ] Marcar pares de tareas para el auxiliar administrativo (CNO 4417), para que su mapa muestre transiciones (sección 12.5)
+- [ ] Elegir `EXPLICACION=plantilla` o `local` para la presentación: el token de Tether ya venció (sección 12.5)
 - [ ] Definir con el equipo la fecha y quién presenta
 
 ---
@@ -1152,9 +1166,10 @@ Fecha de consulta: **20-10-2026**, salvo C-31 a C-33 (**21-10-2026**) y C-34 a C
 | C-99 | Vacantes de caja en entidades financieras en Empleos Perú vigentes el 30-10 (consulta del 30-10-2026, 9:45): 3, una en Lima. Caja Huancayo, auxiliar de operaciones en la agencia Jesús María (publicada el 29-10, vence el 03-11, plazo indeterminado; pide estar desde el VII ciclo de la universidad o ser egresado técnico). Siguen las de Juliaca y Acomayo [C-95] | 3 vacantes, 1 en Lima | Empleos Perú, búsqueda pública y detalle de cada aviso | `app/datos/vacantes.csv`, aviso `jobId=0e218db6cd5d43a48f1191af7d386e8d`. El script ahora busca "caja" como palabra entera: antes calzaba en "Cajamarca" y traía asesores de créditos |
 | C-100 | UIT 2026 | S/ 5 500 | DS 301-2025-EF | [El Peruano](https://busquedas.elperuano.pe/dispositivo/NL/2469116-1) (consulta 23-11-2026) |
 | C-101 | Contratos menores: hasta 8 UIT, bajo supervisión del OECE (Ley 32069) | 8 UIT = S/ 44 000 (cálculo: 8 × C-100) | OECE | [Gestionar contratos menores](https://www.gob.pe/institucion/oece/pages/70088-gestionar-contratos-menores) (consulta 23-11-2026) |
-| C-102 | PIDE: publicar y consumir datos entre entidades sin costo | S/ 0 | PCM / gob.pe | [Ficha PIDE](https://www.gob.pe/741-plataforma-de-interoperabilidad-del-estado-pide) (consulta 23-11-2026; texto de la norma por verificar) |
+| C-102 | PIDE: las entidades de la Administración Pública se dan la información entre ellas «de manera gratuita, a través de la interoperabilidad» | S/ 0 | Decreto Legislativo 1246, art. 2 (citado en la ficha PIDE de gob.pe) | [DL 1246 en gob.pe](https://cdn.www.gob.pe/uploads/document/file/104808/_1246_-_14-11-2016_11_54_32_-Dec._Legislativo_N__1246.pdf?v=1643315764), página 2 del PDF, artículo 2; enlazado desde la [ficha PIDE](https://www.gob.pe/741-plataforma-de-interoperabilidad-del-estado-pide). Consulta 25-11-2026 (la ficha sola no dice "gratuito"; lo dice la norma) |
 | C-103 | Padrón reducido del RUC: descarga pública | S/ 0 | SUNAT | [Orientación SUNAT](https://orientacion.sunat.gob.pe/padron-reducido-del-ruc-para-descarga) (consulta 23-11-2026) |
 | C-104 | Modelos de QVAC: corren en el propio servidor, sin pago por consulta | S/ 0 por consulta | Documentación QVAC | [docs.qvac.tether.io](https://docs.qvac.tether.io) (sección 12 del Plan) |
+| C-105 | Recorrido de la versión para el MTPE con QVAC en la Mac de Santiago (25-11): 15 de 16 pasos bien (falla el mapa del auxiliar administrativo); propuestas con Qwen3 8B en 6–7 s; relato de 3 554 caracteres en 17 s con 1 de 3 citas; voz: 40,9 s de audio en 0,3–0,5 s; Laya: 363 de 370 pares "equivalentes" al precalcular | 15 de 16 pasos | Resultados propios (**medición**) | `node scripts/probar_recorrido.js`; `app/api/resultados/recorrido-qvac-mac-2026-11-25.txt` |
 
 ---
 
@@ -1301,3 +1316,4 @@ Este registro únicamente documenta la revisión solicitada. No modifica las dec
 | 0.82 | 23-11-2026 | (Era la 0.81 de la rama de César.) Agente `disenador-paginas-laborales` y habilidad `diseno-paginas-laborales` en `.claude/` (D-083): diseño de pantallas de empleo para celulares sencillos, lenguaje simple (D-043), requisitos por tareas, solo empleo formal (D-068), WCAG 2.2 y lista de verificación por pantalla con las clases de `estilos.css`. Registrados en `AGENTS.md` y `docs/gobierno/README.md` | César (con Claude) |
 | 0.83 | 24-11-2026 | Se juntan las dos ramas que seguían abiertas, a pedido de Santiago: el PR #15 (resultado del Demo Day, 0.79) se fusionó en main y la rama de César para el MTPE (PR #18, que ya traía los PR #16 y #17) se juntó con main. Las dos ramas tenían una 0.79 distinta: se queda la del Demo Day, que ya estaba en main y en la copia pública, y las de César pasan de 0.79, 0.80 y 0.81 a 0.80, 0.81 y 0.82, también en `app/README.md`, `app/api/sql/002_cuentas.sql` y `docs/gobierno/` (los mensajes de commit y el título del PR conservan la numeración original). Pasan las 48 pruebas de la API y las 18 de la web, y la web compila | Claude, a pedido de Santiago |
 | 0.84 | 24-11-2026 | Santiago confirma D-076 a D-083: enlaces a otras bolsas, cuenta opcional, auxiliar administrativo con perfil referencial, recuperación con código, verificación de empresas por el MTPE, QR, ruta de certificación y paquete para el Ministerio. Nueva Fase 5 en el plan de trabajo (sección 13) con lo que falta para presentar al MTPE | Santiago (decisiones); Claude (registro) |
+| 0.85 | 25-11-2026 | **La versión para el MTPE, probada con QVAC en la Mac** (sección 12.5, C-105): 15 de 16 pasos con `app/api/scripts/probar_recorrido.js`; el auxiliar administrativo no tiene transiciones porque no hay pares revisados con sus tareas, el relato largo pierde citas y la explicación sale de la plantilla (el token de Tether venció). **Capturas 07, 11 y 12 rehechas** con RUC inventados (20999999990 y 20999999981; la empresa ficticia usaba el 20100047218, que es del BCP) y la dirección de ejemplo `https://purichamba.example`; script en `docs/gobierno/capturas/rehacer_07_11_12.mjs`. El QR del pasaporte en «Mi cuenta» ahora usa `URL_PUBLICA`, como el QR de la app (D-081). **C-102 verificada** en el texto del DL 1246, art. 2. Dos tareas nuevas en la Fase 5 | Claude, a pedido de Santiago |

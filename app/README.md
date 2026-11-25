@@ -106,7 +106,8 @@ Modelos por defecto: Laya multilingüe 322M (`LAYA_MULTILINGUAL_322M_Q8_0`), Par
 - **Cuenta opcional** (`#/cuenta`): celular o correo + clave. «Mi cuenta» (`#/mi-cuenta`) muestra los pasaportes, el QR para el empleador, los datos editables, cambiar clave, descargar mis datos y borrar la cuenta.
 - **Recuperar la cuenta**: código de 6 dígitos. Con `NOTIFICADOR=demo` el código se muestra en pantalla (solo para demos); `consola` lo guarda en `mensajes_salientes`; `webhook` lo manda a la pasarela del MTPE.
 - **Panel del MTPE** (`#/mtpe`): crear la cuenta oficial con `CLAVE_NUEVA='<clave>' npm run cuenta:mtpe -- <correo> verificador|admin`. Verifica o rechaza empresas; opcionalmente con el padrón de SUNAT: `npm run padron:importar -- padron_reducido_ruc.txt --solo-20`.
-- **QR**: `#/qr` (afiche imprimible) y `npm run qr -- https://<dirección pública>` (SVG y PNG en `docs/gobierno/qr`).
+- **QR**: `#/qr` (afiche imprimible; el QR del pasaporte en «Mi cuenta» también usa `URL_PUBLICA`) y `npm run qr -- https://<dirección pública>` (SVG y PNG en `docs/gobierno/qr`).
+- **Recorrido de punta a punta por la API** (con IA o sin IA): `node scripts/probar_recorrido.js [puerto]`. Crea perfiles y una cuenta, así que va contra una base de prueba; resultado del 25-11 con QVAC en `resultados/recorrido-qvac-mac-2026-11-25.txt`.
 - **Auxiliar administrativo**: habilitado con perfil referencial del CNO 2015 (D-078).
 - Después de actualizar el código: `npm run db:esquema` (aplica `sql/002_cuentas.sql` sin borrar datos) y `npm run datos:cargar`.
 - Documentación para el Ministerio: `docs/gobierno/`.

@@ -66,9 +66,11 @@ export default function PantallaMiCuenta({ alSalir, alCambiarUsuario, abrirPerfi
     alSalir();
   };
 
+  // Como el QR de la app (#/qr, D-081): URL_PUBLICA si está configurada; si no, la dirección desde la que se abrió.
   const verQr = async (p) => {
     const token = p.token_publico || (await api.compartir(p.id)).token;
-    setQrDe({ ...p, enlace: `${window.location.origin}/#/p/${token}` });
+    const base = await api.config().then((c) => c.url_publica || window.location.origin).catch(() => window.location.origin);
+    setQrDe({ ...p, enlace: `${base}/#/p/${token}` });
   };
 
   return (
