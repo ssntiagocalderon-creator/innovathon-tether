@@ -1,6 +1,6 @@
 # 01 · Estructura y arquitectura de PURICHAMBA para el MTPE
 
-> Versión 1.0 · 23-11-2026 · Plan de Proyecto v0.80 (D-077 a D-083). Documento para la presentación al Ministerio de Trabajo y Promoción del Empleo (MTPE).
+> Versión 1.0 · 23-11-2026 · Plan de Proyecto v0.81 (D-077 a D-083). Documento para la presentación al Ministerio de Trabajo y Promoción del Empleo (MTPE).
 > Estado: **prototipo funcional**. Lo marcado como *producción* es la propuesta para operar como servicio del Estado y se ajusta con la Oficina General de Tecnologías de la Información (OGETIC) del MTPE.
 
 ## 1. Qué es, en una línea

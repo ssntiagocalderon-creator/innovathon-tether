@@ -1,6 +1,6 @@
 # PURICHAMBA · Paquete para el Ministerio de Trabajo y Promoción del Empleo
 
-> 23-11-2026 · Plan de Proyecto v0.80. Equipo Innovathon Ulima x Tether 2026.
+> 23-11-2026 · Plan de Proyecto v0.81. Equipo Innovathon Ulima x Tether 2026.
 
 PURICHAMBA ayuda a las personas a reconocer lo que ya saben hacer, traducirlo a las competencias oficiales del MTPE y ver a qué otros trabajos formales pueden pasar, qué les falta y dónde certificarse.
 
@@ -33,6 +33,6 @@ PURICHAMBA ayuda a las personas a reconocer lo que ya saben hacer, traducirlo a 
 | Explicación técnica | Documento 07 |
 | Estructura, arquitectura, legal, costos | Documentos 01–04 |
 | Agentes para continuar (p. ej. Android) | `.claude/agents/` y `.claude/skills/` (D-083) |
-| Agente y skill de diseño de páginas laborales | `disenador-paginas-laborales` y `diseno-paginas-laborales` (plan v0.81) |
+| Agente y skill de diseño de páginas laborales | `disenador-paginas-laborales` y `diseno-paginas-laborales` (plan v0.82) |
 
 **Importante:** "gob.pe" en la cabecera es parte del prototipo de concurso; no es un sitio oficial hasta que el MTPE lo adopte.

@@ -1,4 +1,4 @@
--- Cuentas, sesiones, recuperación de cuenta, verificación de empresas y auditoría (D-077 a D-081, plan v0.80).
+-- Cuentas, sesiones, recuperación de cuenta, verificación de empresas y auditoría (D-077 a D-081, plan v0.81).
 -- Se aplica después de 001_esquema.sql con: npm run db:esquema   (desde app/api). Es idempotente.
 --
 -- Principios (Ley 29733 y su reglamento, DS 016-2024-JUS; ver docs/gobierno/02_MARCO_LEGAL.md):
