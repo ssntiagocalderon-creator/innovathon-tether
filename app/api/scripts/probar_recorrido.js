@@ -5,8 +5,9 @@
 // Uso (con la app corriendo):  node scripts/probar_recorrido.js [puerto]     (por defecto, PUERTO de .env o 3000)
 // La recuperación muestra el código solo con NOTIFICADOR=demo.
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
-const RAIZ = new URL('../../../', import.meta.url).pathname;
+const RAIZ = fileURLToPath(new URL('../../../', import.meta.url));
 const BASE = `http://127.0.0.1:${process.argv[2] || process.env.PUERTO || 3000}/api`;
 let cookie = '';
 const pasos = [];
