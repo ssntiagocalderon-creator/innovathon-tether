@@ -50,7 +50,7 @@ function Aviso({ aviso, perfilId }) {
 
 // Pantalla 4: detalle de una transición. Lo que ya tienes, lo que te falta y cómo conseguirlo,
 // vacantes reales y compartir el pasaporte (D-041, D-050).
-export default function PantallaDetalle({ ocupacion, perfilId, destino }) {
+export default function PantallaDetalle({ ocupacion, perfilId, destino, region }) {
   const [detalle, setDetalle] = useState(null);
   const [vacantes, setVacantes] = useState([]);
   const [avisos, setAvisos] = useState([]);
@@ -62,9 +62,9 @@ export default function PantallaDetalle({ ocupacion, perfilId, destino }) {
   useEffect(() => {
     const pedido = perfilId ? api.detallePerfil(perfilId, destino) : api.detalleOcupacion(ocupacion.id, destino);
     pedido.then(setDetalle).catch((e) => setError(e.message));
-    api.vacantes(destino).then(setVacantes).catch(() => setVacantes([]));
+    api.vacantes(destino, region).then(setVacantes).catch(() => setVacantes([]));
     api.avisos(destino, perfilId).then(setAvisos).catch(() => setAvisos([]));
-  }, [perfilId, ocupacion.id, destino]);
+  }, [perfilId, ocupacion.id, destino, region]);
 
   const explicar = async () => {
     setExplicando(true);
@@ -143,7 +143,10 @@ export default function PantallaDetalle({ ocupacion, perfilId, destino }) {
         </ul>
       ) : <p className="nota">Ya haces todas las tareas que pide.</p>}
 
-      <h2>Vacantes para ti</h2>
+      <h2>Vacantes para ti en {region}</h2>
+      {vacantes.length && !vacantes.some((v) => v.en_region) ? (
+        <p className="nota">No encontramos vacantes en {region} para este trabajo. Estas son de otras regiones.</p>
+      ) : null}
       {vacantes.length ? (
         <ul className="lista-vacantes">
           {vacantes.map((v) => (

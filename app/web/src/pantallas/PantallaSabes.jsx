@@ -11,19 +11,50 @@ const OPCIONES = [
 ];
 
 // Pantalla 2: ¿Qué sabes hacer? La persona escribe algo breve; la IA propone y la persona confirma (D-004, D-012).
-export default function PantallaSabes({ ocupacion, ir }) {
+export default function PantallaSabes({ ocupacion, ir, region }) {
   const [descripcion, setDescripcion] = useState('');
   const [perfil, setPerfil] = useState(null);
   const [respuestas, setRespuestas] = useState({});
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState(null);
+  const [mas, setMas] = useState('');
+  const [contandoMas, setContandoMas] = useState(false);
+  const [avisoMas, setAvisoMas] = useState(null);
 
   const proponer = async () => {
     setCargando(true);
     setError(null);
     try {
-      setPerfil(await api.crearPerfil(ocupacion.id, descripcion.trim(), null));
+      setPerfil(await api.crearPerfil(ocupacion.id, descripcion.trim(), region));
       setRespuestas({});
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setCargando(false);
+    }
+  };
+
+  // "Cuéntanos más": la IA recibe todo lo que contó y marca lo que ahora reconoce; las respuestas se mantienen.
+  const contarMas = async () => {
+    setCargando(true);
+    setError(null);
+    setAvisoMas(null);
+    try {
+      const { competencias, reconocidas } = await api.contarMas(perfil.perfil_id, mas.trim());
+      const citas = new Map(reconocidas.map((r) => [r.id, r.cita]));
+      setPerfil((p) => ({
+        ...p,
+        competencias: [
+          ...p.competencias.map((c) => (citas.has(c.id) ? { ...c, propuesta: true, cita: citas.get(c.id) } : c)),
+          ...competencias,
+        ],
+      }));
+      setMas('');
+      setContandoMas(false);
+      const total = competencias.length + reconocidas.length;
+      setAvisoMas(total
+        ? `Con lo que contaste reconocimos ${total} ${total === 1 ? 'tarea más' : 'tareas más'}: están marcadas arriba.`
+        : 'No encontramos otras tareas en lo que contaste. Puedes intentarlo con otras palabras.');
     } catch (e) {
       setError(e.message);
     } finally {
@@ -87,7 +118,9 @@ export default function PantallaSabes({ ocupacion, ir }) {
                   </p>
                 ) : null}
                 <p className="competencia__texto">{c.texto_simple || c.descripcion}</p>
-                <p className="competencia__codigo">Estándar {c.id} · MTPE</p>
+                <p className="competencia__codigo">
+                  Estándar {c.id} · MTPE
+                </p>
                 <fieldset className="respuestas">
                   <legend className="sr-only">¿Lo haces?</legend>
                   {OPCIONES.map((o) => (
@@ -106,6 +139,29 @@ export default function PantallaSabes({ ocupacion, ir }) {
               </li>
             ))}
           </ul>
+          {contandoMas ? (
+            <div className="contar-mas">
+              <label className="etiqueta" htmlFor="mas">¿Qué más haces?</label>
+              <textarea
+                id="mas"
+                className="campo-texto"
+                rows={4}
+                maxLength={2000}
+                value={mas}
+                onChange={(e) => setMas(e.target.value)}
+                placeholder="Ej.: también ordeno la mercadería y hago el inventario."
+              />
+              <BotonVoz alTranscribir={(texto) => setMas((d) => (d.trim() ? `${d.trim()} ${texto}` : texto).slice(0, 2000))} />
+              <button type="button" className="boton-secundario" onClick={contarMas} disabled={cargando || !mas.trim()}>
+                Buscar más preguntas
+              </button>
+            </div>
+          ) : (
+            <button type="button" className="boton-secundario" onClick={() => setContandoMas(true)}>
+              ¿Sientes que faltó algo? Cuéntanos más
+            </button>
+          )}
+          {avisoMas ? <p className="nota" aria-live="polite">{avisoMas}</p> : null}
           <button type="button" className="boton-principal" onClick={verMapa} disabled={cargando || respondidas === 0}>
             Ver mi mapa de trabajos
           </button>

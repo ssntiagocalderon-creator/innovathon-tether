@@ -6,6 +6,7 @@ import PantallaDetalle from './pantallas/PantallaDetalle.jsx';
 import PantallaPasaporte from './pantallas/PantallaPasaporte.jsx';
 import PantallaEmpresaRegistro from './pantallas/PantallaEmpresaRegistro.jsx';
 import PantallaEmpresaPanel from './pantallas/PantallaEmpresaPanel.jsx';
+import { guardarRegion, regionGuardada } from './region.js';
 
 // Navegación simple con una pila de pantallas (sin librería de rutas).
 // Rutas con URL propia: #/p/<token>, el pasaporte compartido; #/empresa, el registro de empresas;
@@ -23,6 +24,12 @@ const rutaDeLaUrl = () => {
 export default function App() {
   const [pila, setPila] = useState([{ pantalla: 'ocupacion' }]);
   const [ruta, setRuta] = useState(rutaDeLaUrl);
+  // Región donde la persona busca trabajo: se usa para el perfil y para filtrar vacantes.
+  const [region, setRegion] = useState(regionGuardada);
+  const cambiarRegion = (r) => {
+    setRegion(r);
+    guardarRegion(r);
+  };
   const actual = pila.at(-1);
 
   useEffect(() => {
@@ -47,10 +54,10 @@ export default function App() {
   if (ruta?.tipo === 'pasaporte') contenido = <PantallaPasaporte token={ruta.token} />;
   else if (ruta?.tipo === 'registro') contenido = <PantallaEmpresaRegistro />;
   else if (ruta?.tipo === 'panel') contenido = <PantallaEmpresaPanel token={ruta.token} />;
-  else if (actual.pantalla === 'ocupacion') contenido = <PantallaOcupacion ir={ir} />;
-  else if (actual.pantalla === 'sabes') contenido = <PantallaSabes {...actual} ir={ir} />;
+  else if (actual.pantalla === 'ocupacion') contenido = <PantallaOcupacion ir={ir} region={region} cambiarRegion={cambiarRegion} />;
+  else if (actual.pantalla === 'sabes') contenido = <PantallaSabes {...actual} ir={ir} region={region} />;
   else if (actual.pantalla === 'mapa') contenido = <PantallaMapa {...actual} ir={ir} />;
-  else if (actual.pantalla === 'detalle') contenido = <PantallaDetalle {...actual} ir={ir} />;
+  else if (actual.pantalla === 'detalle') contenido = <PantallaDetalle {...actual} ir={ir} region={region} />;
 
   return (
     <div className="marco">

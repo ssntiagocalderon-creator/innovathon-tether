@@ -24,6 +24,7 @@ export const api = {
   ocupacionesOrigen: () => pedir('/ocupaciones?origen=true'),
   crearPerfil: (ocupacionId, descripcion, region) =>
     pedir('/perfiles', { method: 'POST', body: { ocupacion_id: ocupacionId, descripcion, region } }),
+  contarMas: (perfilId, descripcion) => pedir(`/perfiles/${perfilId}/mas`, { method: 'POST', body: { descripcion } }),
   guardarRespuestas: (perfilId, respuestas) =>
     pedir(`/perfiles/${perfilId}/respuestas`, { method: 'PUT', body: { respuestas } }),
   transicionesPerfil: (perfilId) => pedir(`/perfiles/${perfilId}/transiciones`),
