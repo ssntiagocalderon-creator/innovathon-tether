@@ -9,6 +9,12 @@ const iaModo = process.env.IA_MODO === 'qvac' ? 'qvac' : 'sin_ia';
 
 export const config = {
   databaseUrl: process.env.DATABASE_URL || 'postgres://postgres:dev@localhost:5432/pasaporte',
+  // Neon: la app usa la URL con pooler (DATABASE_URL, host "-pooler"); las migraciones, la directa
+  // (DATABASE_URL_UNPOOLED, la escribe `neon deploy`). Solo se usa la directa si DATABASE_URL es el pooler de Neon,
+  // para que la demo local (demo.ps1 fija su propio DATABASE_URL) nunca aplique el esquema en Neon por error.
+  databaseUrlDirecta: /-pooler\./.test(process.env.DATABASE_URL || '') && process.env.DATABASE_URL_UNPOOLED
+    ? process.env.DATABASE_URL_UNPOOLED
+    : process.env.DATABASE_URL || 'postgres://postgres:dev@localhost:5432/pasaporte',
   puerto: num(process.env.PUERTO, 3000),
   // 127.0.0.1 por defecto. Para probar desde un celular en la misma red: HOST=0.0.0.0
   host: process.env.HOST || '127.0.0.1',
