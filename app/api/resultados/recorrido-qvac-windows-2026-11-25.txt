@@ -1,0 +1,18 @@
+✔ Cajero, relato corto: preguntas (4.9 s) · 3 preguntas, 0 con cita; propuesta_por=ia; G2347002-1, G2347002-2, G2347002-3
+✔ Cuéntanos más (6 s) · 0 preguntas nuevas, 0 reconocidas ahora; propuesta_por=ia
+✔ Respuestas «Sí» a todas (0 s) · 3 confirmadas
+✔ Mapa de transiciones (0 s) · caja_financiera: Tienes 2 de 3 tareas · 67 %
+✔ Detalle cajero → caja_financiera (0 s) · 1 tarea(s) por aprender, 2 curso(s) sugeridos
+✔ Explicación (0 s) · generada_por=plantilla · Lo que haces como Cajero de tienda también se pide en Cajero de banco o financiera: 2 tareas en común según los perfiles oficiales del MTPE. Te falta 1 tarea pa
+✔ Relato largo (3554 caracteres) (46.8 s) · 3 preguntas, 2 con cita; propuesta_por=ia
+✔ Auxiliar administrativo: preguntas (3.6 s) · 5 preguntas, 3 con cita; CNO4417-5 [cita], CNO4417-1 [cita], CNO4417-2 [cita], CNO4417-3, CNO4417-4
+✘ Auxiliar administrativo: mapa (0.1 s) · 0 transiciones; 
+✔ Voz (Parakeet) (8.8 s) · 40.9 s de audio en 8.78 s · "Hola, me llamo John, tengo 34 años. Hace nueve años trabajo en una galería en San Juan del…" (guion: "Hola, me llamo Jhon, tengo treinta y cuatro años. Hace nueve…")
+✔ Crear cuenta con celular (0.1 s) · usuario creado
+✔ Mi cuenta (0 s) · 1 pasaporte(s) vinculados
+✔ Compartir pasaporte (QR) (0 s) · token ok
+✔ Ver pasaporte compartido (0 s) · ocupación Cajero de tienda
+✔ Pedir código de recuperación (0 s) · código mostrado (modo demo)
+✔ Confirmar código y nueva clave (0.1 s) · clave cambiada y sesión abierta
+
+15 de 16 pasos bien

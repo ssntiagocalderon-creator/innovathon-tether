@@ -14,12 +14,18 @@ import PantallaCertificacion from './pantallas/PantallaCertificacion.jsx';
 import PantallaPrivacidad from './pantallas/PantallaPrivacidad.jsx';
 import { api } from './api.js';
 import { guardarRegion, regionGuardada } from './region.js';
+import { guardarPila, pilaGuardada } from './progreso.js';
+import Icono from './componentes/Icono.jsx';
+import Estado from './componentes/Estado.jsx';
 
 // Navegación simple con una pila de pantallas (sin librería de rutas).
 // Rutas con URL propia: #/p/<token>, el pasaporte compartido; #/empresa, el registro de empresas;
 // y #/empresa/<token>, el panel privado de la empresa (D-071).
 const rutaDeLaUrl = () => {
   const { hash } = window.location;
+  // #/m/<perfil>: el enlace que manda Puri por WhatsApp para abrir el mapa de esa persona en cualquier celular.
+  const perfil = hash.match(/^#\/m\/([0-9a-f-]{36})$/i)?.[1];
+  if (perfil) return { tipo: 'abrir_perfil', id: perfil };
   const pasaporte = hash.match(/^#\/p\/([\w-]+)$/)?.[1];
   if (pasaporte) return { tipo: 'pasaporte', token: pasaporte };
   const panel = hash.match(/^#\/empresa\/([\w-]+)$/)?.[1];
@@ -31,8 +37,33 @@ const rutaDeLaUrl = () => {
   return fijas[hash] ? { tipo: fijas[hash] } : null;
 };
 
+// El recorrido (ocupación → sabes → mapa → detalle) vive en el historial del navegador: cada paso tiene su #/…
+// y su pila de pantallas en history.state. Así el botón Atrás del celular vuelve al paso anterior en vez de salir
+// de la app, y recargar la página no la manda al inicio (la pila también se guarda en sessionStorage).
+const INICIAL = [{ pantalla: 'ocupacion' }];
+const PASOS_RECORRIDO = ['sabes', 'mapa', 'detalle'];
+const hashDe = (pantalla) => (pantalla === 'ocupacion' ? '#/' : `#/${pantalla}`);
+const pasoDelHash = (hash) => {
+  if (['', '#', '#/'].includes(hash)) return 'ocupacion';
+  const paso = hash.replace(/^#\//, '');
+  return PASOS_RECORRIDO.includes(paso) ? paso : null;
+};
+
+// StrictMode corre los efectos dos veces en desarrollo: el historial se rearma una sola vez.
+let historialListo = false;
+
+const pilaAlAbrir = () => {
+  const guardada = pilaGuardada();
+  const paso = pasoDelHash(window.location.hash);
+  if (paso === 'ocupacion') return INICIAL;
+  if (!guardada) return INICIAL;
+  if (!paso) return guardada; // rutas fijas (#/cuenta, #/qr…): se conserva el recorrido para volver a él
+  const hasta = guardada.map((p) => p.pantalla).lastIndexOf(paso);
+  return hasta >= 0 ? guardada.slice(0, hasta + 1) : INICIAL;
+};
+
 export default function App() {
-  const [pila, setPila] = useState([{ pantalla: 'ocupacion' }]);
+  const [pila, setPila] = useState(pilaAlAbrir);
   const [ruta, setRuta] = useState(rutaDeLaUrl);
   // Región donde la persona busca trabajo: se usa para el perfil y para filtrar vacantes.
   const [region, setRegion] = useState(regionGuardada);
@@ -50,20 +81,63 @@ export default function App() {
     setUsuario(u);
     window.location.hash = u.rol === 'persona' ? '#/mi-cuenta' : '#/mtpe';
   };
+  // Lleva el recorrido a una pila nueva y deja una entrada en el historial.
+  const navegar = (nueva) => {
+    window.history.pushState({ pila: nueva }, '', hashDe(nueva.at(-1).pantalla));
+    setRuta(null);
+    setPila(nueva);
+  };
   const alSalir = () => {
     setUsuario(null);
-    window.location.hash = '';
-    setPila([{ pantalla: 'ocupacion' }]);
+    navegar(INICIAL);
   };
   const abrirPerfil = (p) => {
-    window.location.hash = '';
-    setPila([{ pantalla: 'ocupacion' }, { pantalla: 'mapa', ocupacion: { id: p.ocupacion_id, nombre_simple: p.ocupacion }, perfilId: p.id }]);
+    navegar([...INICIAL, { pantalla: 'mapa', ocupacion: { id: p.ocupacion_id, nombre_simple: p.ocupacion }, perfilId: p.id }]);
   };
+
+  // Enlace #/m/<perfil>: se busca la ocupación del perfil y se abre su mapa; Atrás lleva al inicio.
+  useEffect(() => {
+    if (ruta?.tipo !== 'abrir_perfil') return;
+    api.resumenPerfil(ruta.id)
+      .then((p) => {
+        window.history.replaceState({ pila: INICIAL }, '', hashDe('ocupacion'));
+        abrirPerfil(p);
+      })
+      .catch(() => setRuta({ tipo: 'perfil_no_encontrado' }));
+  }, [ruta]);
+
+  // Al abrir: si se recuperó un recorrido (recarga), se rearma el historial paso a paso para que Atrás funcione.
+  useEffect(() => {
+    if (historialListo) return;
+    historialListo = true;
+    if (ruta) {
+      window.history.replaceState({ pila }, '');
+      return;
+    }
+    window.history.replaceState({ pila: pila.slice(0, 1) }, '', hashDe(pila[0].pantalla));
+    for (let i = 2; i <= pila.length; i += 1) {
+      window.history.pushState({ pila: pila.slice(0, i) }, '', hashDe(pila[i - 1].pantalla));
+    }
+  }, []);
+
+  useEffect(() => {
+    guardarPila(pila);
+  }, [pila]);
 
   useEffect(() => {
     const alCambiar = () => setRuta(rutaDeLaUrl());
+    // Atrás/adelante del navegador, y también los enlaces #/… (el navegador dispara popstate al cambiar el #).
+    const alMoverse = (e) => {
+      if (e.state?.pila) setPila(e.state.pila);
+      else if (pasoDelHash(window.location.hash) === 'ocupacion') setPila(INICIAL);
+      setRuta(rutaDeLaUrl());
+    };
     window.addEventListener('hashchange', alCambiar);
-    return () => window.removeEventListener('hashchange', alCambiar);
+    window.addEventListener('popstate', alMoverse);
+    return () => {
+      window.removeEventListener('hashchange', alCambiar);
+      window.removeEventListener('popstate', alMoverse);
+    };
   }, []);
 
   // Llaves obligatorias: en Chrome reciente scrollTo devuelve una promesa, y React la tomaría como limpieza.
@@ -71,12 +145,9 @@ export default function App() {
     window.scrollTo(0, 0);
   }, [pila.length]);
 
-  const ir = (pantalla, datos = {}) => setPila((p) => [...p, { pantalla, ...datos }]);
-  const volver = () => setPila((p) => (p.length > 1 ? p.slice(0, -1) : p));
-  const inicio = () => {
-    if (ruta) window.location.hash = '';
-    setPila([{ pantalla: 'ocupacion' }]);
-  };
+  const ir = (pantalla, datos = {}) => navegar([...pila, { pantalla, ...datos }]);
+  const volver = () => window.history.back();
+  const inicio = () => navegar(INICIAL);
 
   let contenido;
   if (ruta?.tipo === 'pasaporte') contenido = <PantallaPasaporte token={ruta.token} />;
@@ -94,6 +165,10 @@ export default function App() {
   else if (ruta?.tipo === 'qr') contenido = <PantallaQr />;
   else if (ruta?.tipo === 'certificacion') contenido = <PantallaCertificacion />;
   else if (ruta?.tipo === 'privacidad') contenido = <PantallaPrivacidad />;
+  else if (ruta?.tipo === 'abrir_perfil') contenido = <Estado cargando mensaje="Abriendo tu mapa…" />;
+  else if (ruta?.tipo === 'perfil_no_encontrado') {
+    contenido = <Estado error="ese enlace ya no existe. Toca PURICHAMBA, arriba, para empezar de nuevo." />;
+  }
   else if (actual.pantalla === 'ocupacion') contenido = <PantallaOcupacion ir={ir} region={region} cambiarRegion={cambiarRegion} />;
   else if (actual.pantalla === 'sabes') contenido = <PantallaSabes {...actual} ir={ir} region={region} />;
   else if (actual.pantalla === 'mapa') contenido = <PantallaMapa {...actual} ir={ir} usuario={usuario} />;
@@ -108,7 +183,9 @@ export default function App() {
         </div>
         <div className="encabezado__titulo">
           {pila.length > 1 && !ruta ? (
-            <button type="button" className="enlace-volver" onClick={volver} aria-label="Volver">← Volver</button>
+            <button type="button" className="enlace-volver" onClick={volver}>
+              <Icono nombre="atras" tamaño={20} /> Volver
+            </button>
           ) : null}
           <button type="button" className="nombre-app" onClick={inicio}>PURICHAMBA</button>
           <a className="enlace-cuenta" href={usuario ? (usuario.rol === 'persona' ? '#/mi-cuenta' : '#/mtpe') : '#/cuenta'}>

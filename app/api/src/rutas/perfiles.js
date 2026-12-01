@@ -189,6 +189,14 @@ export default async function rutasPerfiles(app) {
     return { token };
   });
 
+  // Abrir el mapa desde un enlace (el que manda Puri por WhatsApp, #/m/<id>): solo la ocupación, sin datos personales.
+  app.get('/perfiles/:id/resumen', async (req, reply) => {
+    const perfil = await obtenerPerfil(req.params.id);
+    if (!perfil) return reply.code(404).send({ error: 'Perfil no encontrado' });
+    const ocupacion = await obtenerOcupacion(perfil.ocupacion_id);
+    return { id: perfil.id, ocupacion_id: ocupacion.id, ocupacion: ocupacion.nombre_simple };
+  });
+
   // Pasaporte público: solo competencias confirmadas, sin datos personales ni la descripción.
   app.get('/pasaporte/:token', async (req, reply) => {
     const { rows: [perfil] } = await consulta(
