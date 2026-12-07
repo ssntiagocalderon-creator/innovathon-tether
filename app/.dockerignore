@@ -1,0 +1,10 @@
+# Nunca entran a la imagen: credenciales, dependencias de Windows y resultados locales.
+**/.env
+**/.env.*
+**/.neon
+**/node_modules
+web/dist
+api/resultados
+.demo
+docker-compose.yml
+demo.sh
