@@ -50,7 +50,7 @@ sequenceDiagram
 ## 5. Cuentas y sesiones (nuevo)
 
 - `POST /api/cuentas` crea la cuenta (celular o correo + clave + consentimiento) y abre sesión.
-- `POST /api/sesion` entra; `DELETE /api/sesion` sale. La sesión vive en la cookie `purichamba_sesion` (HttpOnly, SameSite=Strict, Path=/api).
+- `POST /api/sesion` entra; `DELETE /api/sesion` sale. La sesión vive en la cookie `__session` (el único nombre que deja pasar Firebase Hosting, D-088; HttpOnly, SameSite=Strict, Path=/api).
 - `GET/PUT /api/cuentas/yo`, `PUT /api/cuentas/yo/clave`, `GET /api/cuentas/yo/datos`, `DELETE /api/cuentas/yo`.
 - `POST /api/recuperacion` y `POST /api/recuperacion/confirmar`: código de un solo uso.
 - Un hook de Fastify (`sesion.js`) pone `req.usuario` en cada pedido; `requerir('verificador','admin')` protege el panel.

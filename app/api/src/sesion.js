@@ -4,7 +4,9 @@ import { config } from './config.js';
 import { consulta } from './db.js';
 import { nuevoToken, sha256 } from './claves.js';
 
-export const COOKIE = 'purichamba_sesion';
+// Se llama `__session` porque Firebase Hosting, que pone el dominio delante de Cloud Run (D-088), borra toda cookie
+// con otro nombre antes de pasar la visita a la API.
+export const COOKIE = '__session';
 
 /** Lee una cookie de la cabecera Cookie. */
 export const leerCookie = (cabecera, nombre) => {
