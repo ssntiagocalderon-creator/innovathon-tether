@@ -1,0 +1,25 @@
+# Recorrido de la versión para el MTPE (plan v0.82) con IA_MODO=qvac en la Mac de Santiago (Apple M5, 16 GB), 25-11-2026
+# Configuración: PROPUESTAS=llm (QWEN3_8B_INST_Q4_K_M), EQUIVALENCIAS=decision (LAYA_MULTILINGUAL_322M_Q8_0), EXPLICACION=tether sin TETHER_URL (cae a la plantilla), voz PARAKEET_TDT_0_6B_V3_Q8_0, NOTIFICADOR=demo, base de prueba aparte.
+# Carga de modelos (/api/salud, segundos): {'decision': 1.7, 'llm': 7.6, 'voz': 2.6}
+# npm run datos:precalcular con QVAC (misma base, 25-11):
+#   ✓ 370 pares juzgados por Laya en 34.4 s
+#   ✓ 370 pares comparados · 363 equivalentes · 72 transiciones
+
+✔ Cajero, relato corto: preguntas (6 s) · 3 preguntas, 3 con cita; propuesta_por=ia; G2347002-1 [cita], G2347002-2 [cita], G2347002-3 [cita]
+✔ Cuéntanos más (5.7 s) · 0 preguntas nuevas, 0 reconocidas ahora; propuesta_por=ia
+✔ Respuestas «Sí» a todas (0 s) · 3 confirmadas
+✔ Mapa de transiciones (0 s) · caja_financiera: Tienes 2 de 3 tareas · 67 %
+✔ Detalle cajero → caja_financiera (0 s) · 1 tarea(s) por aprender, 2 curso(s) sugeridos
+✔ Explicación (0 s) · generada_por=plantilla · Lo que haces como Cajero de tienda también se pide en Cajero de banco o financiera: 2 tareas en común según los perfiles oficiales del MTPE. Te falta 1 tarea pa
+✔ Relato largo (3554 caracteres) (17.3 s) · 3 preguntas, 1 con cita; propuesta_por=ia
+✔ Auxiliar administrativo: preguntas (6.8 s) · 5 preguntas, 3 con cita; CNO4417-2 [cita], CNO4417-4 [cita], CNO4417-1 [cita], CNO4417-3, CNO4417-5
+✘ Auxiliar administrativo: mapa (0 s) · 0 transiciones; 
+✔ Voz (Parakeet) (0.5 s) · 40.9 s de audio en 0.45 s · "Hola, me llamo John, tengo 34 años. Hace nueve años trabajo en una galería en San Juan del…" (guion: "Hola, me llamo Jhon, tengo treinta y cuatro años. Hace nueve…")
+✔ Crear cuenta con celular (0 s) · usuario creado
+✔ Mi cuenta (0 s) · 1 pasaporte(s) vinculados
+✔ Compartir pasaporte (QR) (0 s) · token ok
+✔ Ver pasaporte compartido (0 s) · ocupación Cajero de tienda
+✔ Pedir código de recuperación (0 s) · código mostrado (modo demo)
+✔ Confirmar código y nueva clave (0 s) · clave cambiada y sesión abierta
+
+15 de 16 pasos bien

@@ -1,6 +1,6 @@
 # 06 · Funcionalidades de la app (con capturas)
 
-> Capturas tomadas el 23-11-2026 de la app corriendo en modo `sin_ia` (reglas, sin descargar modelos), en un celular de 390 px de ancho. Todas las personas y empresas son **ficticias**. Para rehacerlas: ver §4.
+> Capturas tomadas el 23-11-2026 de la app corriendo en modo `sin_ia` (reglas, sin descargar modelos), en un celular de 390 px de ancho. Todas las personas y empresas son **ficticias**. Las capturas 07, 11 y 12 se rehicieron el 25-11-2026: la empresa ficticia usaba el RUC de una empresa real y los QR apuntaban a una dirección local. Ahora los RUC son inventados y la dirección es `https://purichamba.example`, un nombre reservado para ejemplos; el MTPE pone la suya con `URL_PUBLICA`. Para rehacerlas: ver §4.
 
 ## 1. Lo que ya estaba
 
@@ -42,3 +42,5 @@
 ## 4. Rehacer las capturas
 
 Con la app corriendo (`npm run demo` en `app/api`, con `NOTIFICADOR=demo` para ver el código de recuperación) y una cuenta MTPE creada con `npm run cuenta:mtpe`, el agente `qa-accesibilidad` de `.claude/agents/` sabe recorrer las pantallas y volver a tomarlas.
+
+Las capturas 07, 11 y 12 también se pueden rehacer sin el agente con `capturas/rehacer_07_11_12.mjs` (Chrome sin ventana con `playwright-core`); el archivo explica cómo.
