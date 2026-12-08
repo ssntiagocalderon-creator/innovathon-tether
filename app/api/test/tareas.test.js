@@ -24,6 +24,19 @@ test('el destino se mide con su puesto de entrada', () => {
 });
 
 test('un estándar sin tareas en el detalle cuenta entero', () => {
-  assert.deepEqual(unidadesDe(['H2452004-1']), ['H2452004-1']);
+  assert.deepEqual(unidadesDe(['H2452004-2']), ['H2452004-2']);
+  // H2452004-1 ya tiene sus dos tareas, transcritas del perfil escaneado (plan C-124).
+  assert.deepEqual(unidadesDe(['H2452004-1']), ['H2452004-1/E1', 'H2452004-1/E2']);
   assert.equal(unidadesDe(['K2764001-1']).length, 3);
+});
+
+test('auxiliar administrativo a auxiliar de compras: 1 de 2 tareas, falta visitar proveedores (pares A01 a A03)', () => {
+  const COMPRAS = ['H2452004-1', 'H2452004-2', 'H2452004-3', 'H2452004-4'];
+  const r = coberturaPorTareas(['CNO4417-4'], 'compras', COMPRAS);
+  assert.equal(r.tiene, 1);
+  assert.equal(r.total, 2);
+  assert.deepEqual(r.compartidas.map((c) => c.destino), ['H2452004-1/E1']);
+  assert.deepEqual(r.faltantes, ['H2452004-1/E2']);
+  // Revisar comprobantes y cuadrar la caja quedó como "no sé" (A04): no cuenta.
+  assert.equal(coberturaPorTareas(['CNO4417-2'], 'cajero', ['G2347002-1']).tiene, 0);
 });

@@ -115,3 +115,14 @@ X01,M2981001-1/E2,S3497002-2/E2,si,"Claude (IA), por revisar",Las dos limpian: �
 X02,S3497002-2/E2,I2555002-1/E2,si,"Claude (IA), por revisar",Las dos limpian: una casa o las áreas de un hotel,0.7995,0.8545
 X03,G2347002-1/E2,K2764001-1/E2,no,Santiago (26-10),"Comparten la base de recibir y contar dinero, pero las operaciones del banco cuentan como lo que falta (decisión de Santiago, D-058)",0.7884,0.8018
 X04,M2981001-1/E1,S3497002-2/E1,si,"Claude (IA), por revisar",Las dos preparan equipos y productos de limpieza antes de limpiar,0.7918,0.8467
+# Pares del auxiliar administrativo (CNO 4417, D-078): Claude (IA) a pedido de Santiago, 08-12, por revisar por Santiago (D-056). Misma regla: sí solo si es la misma acción sobre lo mismo, aunque cambie el lugar. Sin puntajes de similitud.
+A01,CNO4417-4,H2452004-1/E1,si,"Claude (IA), por revisar","Tramitar expedientes y hacer trámites administrativos son la misma tarea en otra área; el criterio 2 pide registrar el ingreso y egreso de expedientes (perfil de compras, p. 2)",,
+A02,CNO4417-5,H2452004-1/E1,si,"Claude (IA), por revisar","Apoyar a la oficina (archivar, atender, ordenar documentos) es lo que piden los criterios 5 y 7 de los trámites de compras: atender a proveedores y archivar la documentación (p. 2)",,
+A03,CNO4417-4,H2452004-1/E2,no,"Claude (IA), por revisar","Visitar proveedores y recoger muestras es trabajo de campo, no un trámite de oficina",,
+A04,CNO4417-2,G2347002-1/E3,no_se,"Claude (IA), por revisar","Las dos verifican que los pagos cuadren, pero una revisa comprobantes y la otra cuenta el dinero de la caja: que lo decida Santiago",,
+A05,CNO4417-2,K2764001-1/E3,no_se,"Claude (IA), por revisar","Igual que A04, con la caja de un banco o financiera: revisar comprobantes no es contar y cerrar la caja",,
+A06,CNO4417-1,G2347002-1/E2,no,"Claude (IA), por revisar",Registrar pagos y cobros en la contabilidad no es cobrar en la caja de una tienda,,
+A07,CNO4417-1,K2764001-1/E2,no,"Claude (IA), por revisar",Llevar los registros contables no es atender las operaciones de caja en la ventanilla,,
+A08,CNO4417-5,H2452001-1/E1,no,"Claude (IA), por revisar","Recepcionar mercadería en el almacén no es apoyo de oficina, aunque se revisen guías",,
+A09,CNO4417-5,G2347008-1/E1,no,"Claude (IA), por revisar",Asistir al cliente en una venta no es apoyar a las áreas de una oficina,,
+A10,CNO4417-3,G2347002-3/E1,no,"Claude (IA), por revisar","Preparar estados financieros no es elaborar los indicadores de gestión de la caja, que además es un puesto de jefatura",,
