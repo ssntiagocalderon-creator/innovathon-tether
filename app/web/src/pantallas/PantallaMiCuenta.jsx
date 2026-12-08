@@ -132,13 +132,18 @@ export default function PantallaMiCuenta({ alSalir, alCambiarUsuario, abrirPerfi
         Por la Ley 29733 puedes ver, corregir y borrar tus datos. <a href="/api/cuentas/yo/datos" download>Descargar todos mis datos</a> ·{' '}
         <a href="#/privacidad">Aviso de privacidad</a>
       </p>
-      <form className="formulario" onSubmit={borrarCuenta}>
-        <label className="etiqueta" htmlFor="mc-borrar">Para borrar tu cuenta, escribe tu clave</label>
-        <input id="mc-borrar" className="campo-texto" type="password" required value={borrar} onChange={(e) => setBorrar(e.target.value)} />
-        <button type="submit" className="boton-peligro">Borrar mi cuenta y mis pasaportes</button>
-      </form>
-
       <button type="button" className="boton-secundario" onClick={salir}>Salir de mi cuenta</button>
+
+      {/* Cerrado por defecto: borrar la cuenta no se puede deshacer y no debe estar a un toque por error. */}
+      <details className="zona-peligro">
+        <summary>Borrar mi cuenta</summary>
+        <form className="formulario" onSubmit={borrarCuenta}>
+          <p className="nota">Se borran tu cuenta y tus pasaportes. No se puede deshacer.</p>
+          <label className="etiqueta" htmlFor="mc-borrar">Para borrar tu cuenta, escribe tu clave</label>
+          <input id="mc-borrar" className="campo-texto" type="password" required value={borrar} onChange={(e) => setBorrar(e.target.value)} />
+          <button type="submit" className="boton-peligro">Borrar mi cuenta y mis pasaportes</button>
+        </form>
+      </details>
     </section>
   );
 }

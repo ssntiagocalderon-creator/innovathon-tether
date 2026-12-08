@@ -27,6 +27,7 @@ export const api = {
   contarMas: (perfilId, descripcion) => pedir(`/perfiles/${perfilId}/mas`, { method: 'POST', body: { descripcion } }),
   guardarRespuestas: (perfilId, respuestas) =>
     pedir(`/perfiles/${perfilId}/respuestas`, { method: 'PUT', body: { respuestas } }),
+  resumenPerfil: (perfilId) => pedir(`/perfiles/${perfilId}/resumen`),
   transicionesPerfil: (perfilId) => pedir(`/perfiles/${perfilId}/transiciones`),
   transicionesOcupacion: (origen) => pedir(`/transiciones?origen=${encodeURIComponent(origen)}`),
   detallePerfil: (perfilId, destino) => pedir(`/perfiles/${perfilId}/transiciones/${destino}`),

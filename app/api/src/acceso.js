@@ -24,6 +24,9 @@ export const protegerConClave = (app, clave) => {
   if (!clave) return;
   app.addHook('onRequest', async (req, reply) => {
     if (claveValida(req.headers.authorization, clave)) return;
+    // Twilio y Meta no pueden mandar la clave: sus webhooks se protegen con su firma y, en Meta, con el token de
+    // verificación (rutas/whatsapp.js y rutas/whatsapp-meta.js).
+    if (['/api/whatsapp', '/api/whatsapp/meta'].includes(req.url.split('?')[0])) return;
     reply
       .code(401)
       .header('WWW-Authenticate', 'Basic realm="PURICHAMBA (prototipo)", charset="UTF-8"')

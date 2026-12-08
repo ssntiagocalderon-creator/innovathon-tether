@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Innovathon – Arquitectura con QVAC</title>
+<!-- Fuente del PDF docs/arquitectura/Arquitectura_con_QVAC_Cesar.pdf. Para regenerarlo:
+     chrome --headless --print-to-pdf=Arquitectura_con_QVAC_Cesar.pdf --no-pdf-header-footer arquitectura_con_qvac.html -->
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  :root { --rojo: #b3121f; --tinta: #1d1d1f; --gris: #5f6368; --linea: #d9d9de; --fondo: #f6f6f8; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Inter, Arial, sans-serif; color: var(--tinta); font-size: 10.5pt; line-height: 1.45; margin: 0; background: #fff; }
+  h1 { font-size: 22pt; margin: 0 0 4px; }
+  h2 { font-size: 14pt; margin: 22px 0 8px; color: var(--rojo); break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 14px 0 6px; break-after: avoid; }
+  p { margin: 6px 0; }
+  .meta { color: var(--gris); margin-bottom: 14px; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9pt; background: var(--fondo); padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, "Cascadia Mono", monospace; font-size: 8.6pt; background: var(--fondo); padding: 8px 10px; border-radius: 6px; white-space: pre-wrap; break-inside: avoid; margin: 6px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9.2pt; }
+  th, td { border: 1px solid var(--linea); padding: 4px 6px; vertical-align: top; text-align: left; }
+  th { background: var(--fondo); font-weight: 600; }
+  tr { break-inside: avoid; }
+  .nota { border-left: 3px solid var(--rojo); background: #fdf3f3; padding: 6px 10px; margin: 8px 0; break-inside: avoid; }
+  .formula { text-align: center; font-family: "Cambria Math", Cambria, serif; font-size: 12pt; margin: 8px 0; }
+  ul { margin: 4px 0 6px 18px; padding: 0; }
+  li { margin: 2px 0; }
+  .ok { color: #137333; font-weight: 600; }
+  .no { color: #a50e0e; font-weight: 600; }
+  .pend { color: #8a5a00; font-weight: 600; }
+  svg text { font-family: "Segoe UI", Arial, sans-serif; }
+  .salto { break-before: page; }
+  .pie { color: var(--gris); font-size: 8.5pt; }
+</style>
+</head>
+<body>
+
+<h1>Innovathon – Arquitectura con QVAC</h1>
+<div class="meta">Versión 2 · 25-11-2026 · César · Plan de Proyecto v0.86 · Reemplaza la versión del 23-10-2026</div>
+
+<h2>Resumen</h2>
+<p><b>PURICHAMBA</b> es una web pensada para el celular. La persona cuenta en sus palabras, hablando o escribiendo, lo que sabe hacer. La IA le <b>propone</b> qué tareas oficiales del MTPE describe, <b>ella confirma</b> cada una, y la app le muestra a qué otros trabajos puede pasar («Tienes 2 de 3 tareas · 67 %»), qué le falta, dónde capacitarse y certificarse, y empleos formales de empresas verificadas.</p>
+<p>Toda la IA corre con QVAC (<code>@qvac/sdk</code>) <b>dentro del propio servidor</b>: el relato y la voz no salen de la máquina. La única excepción es el modo opcional <code>tether</code>, que usa el servidor de Tether y no se usa con datos reales.</p>
+<div class="nota"><b>Regla de diseño (sin cambios):</b> el porcentaje lo calcula una fórmula fija y verificable, no la IA. La IA solo propone y explica; nunca certifica (D-052, D-004, D-012).</div>
+
+<h3>Qué cambió desde la versión del 23-10</h3>
+<table>
+<tr><th style="width:24%">Tema</th><th style="width:38%">23-10</th><th>Hoy (25-11)</th></tr>
+<tr><td>Comparar tareas entre ocupaciones</td><td>EmbeddingGemma + umbral de similitud</td><td><b>Laya</b>, un modelo de decisión, juzga cada par («¿son la misma tarea?»). EmbeddingGemma queda como opción (D-066)</td></tr>
+<tr><td>Proponer lo que la persona sabe hacer</td><td>Qwen3 4B con salida JSON</td><td>Tres opciones: <b>Laya</b> (por defecto, rápida), <b>Qwen3 8B local</b> o <b>servidor de Tether</b> (Qwen 3.8 27B). Hasta 5 preguntas, con cita, y «Cuéntanos más» (D-073)</td></tr>
+<tr><td>Qué se cuenta</td><td>Competencias, con equivalencias por umbral</td><td><b>Tareas</b> (elementos de competencia), y solo pares <b>validados</b> por el equipo (D-057, D-070)</td></tr>
+<tr><td>Ocupaciones</td><td>5 de partida</td><td>5 de partida + 4 de destino. El auxiliar administrativo usa el perfil referencial CNO 4417 (D-078)</td></tr>
+<tr><td>Lado de la empresa</td><td>Visión para el pitch (fase 2)</td><td><b>Implementado</b>: registro con RUC, avisos formales, postulaciones y verificación por el MTPE (D-071, D-080)</td></tr>
+<tr><td>Cuentas</td><td>No había</td><td>Cuenta opcional con celular o correo + clave, «Mi cuenta», recuperación con código y borrado de datos (D-077, D-079)</td></tr>
+<tr><td>Base de datos</td><td>8 tablas</td><td>18 tablas (<code>001_esquema.sql</code> + <code>002_cuentas.sql</code>)</td></tr>
+<tr><td>Otros</td><td>—</td><td>Región por GPS o lista (D-074), «Búscalo también en otras bolsas» (D-076), QR imprimible (D-081), ruta de certificación (D-082), clave de acceso para ngrok</td></tr>
+</table>
+
+<h2>Dónde usamos QVAC</h2>
+<p>Usamos tres modelos de QVAC y, opcionalmente, un cuarto. Todos se cargan con el SDK dentro de la API, no con <code>qvac serve</code>: es un proceso menos y QVAC no queda expuesto (D-055). Las llamadas están en <code>app/api/src/ia.js</code> y los modelos se cargan una sola vez, antes de abrir el puerto. Cada paso usa el modelo que mejor le calza (D-066, recomendación de Tether en la mentoría).</p>
+<table>
+<tr><th style="width:17%">Paso</th><th style="width:25%">Modelo</th><th>Qué hace</th><th style="width:17%">Llamada</th><th style="width:13%">Variable</th></tr>
+<tr><td>Voz a texto</td><td><code>PARAKEET_TDT_0_6B_V3_Q8_0</code></td><td>La persona cuenta su trabajo hablando y corrige el texto antes de seguir. El audio llega en PCM 16 kHz mono, se transcribe en memoria y no se guarda</td><td><code>transcribe()</code> desde <code>POST /api/voz</code></td><td>—</td></tr>
+<tr><td>Proponer tareas</td><td><code>LAYA_MULTILINGUAL_322M_Q8_0</code> (por defecto)</td><td>Para cada tarea de la ocupación, Laya da la probabilidad de que el relato la describa (pregunta <code>noul</code>). Se preguntan hasta 5, con la frase del relato que la respalda</td><td><code>decide()</code></td><td><code>PROPUESTAS=decision</code></td></tr>
+<tr><td>Proponer tareas (alternativa)</td><td><code>QWEN3_8B_INST_Q4_K_M</code> local, o Qwen 3.8 27B en el servidor de Tether</td><td>Lee el relato y devuelve tareas del catálogo en JSON, cada una con su cita literal. La API descarta la propuesta si la cita no está en el relato</td><td><code>completion()</code> con <code>json_schema</code></td><td><code>PROPUESTAS=llm</code> o <code>tether</code></td></tr>
+<tr><td>Tareas equivalentes entre ocupaciones</td><td><code>LAYA_MULTILINGUAL_322M_Q8_0</code></td><td>Juzga una vez cada par de tareas de ocupaciones distintas («¿son la misma tarea?») al precalcular. Sirve para proponer pares al equipo; el porcentaje solo usa los pares validados</td><td><code>decide()</code> en <code>precalcular.js</code></td><td><code>EQUIVALENCIAS=decision</code></td></tr>
+<tr><td>Equivalencias (alternativa)</td><td><code>EMBEDDINGGEMMA_300M_Q8_0</code> (768 dim.)</td><td>Similitud coseno con umbral, como en la versión del 23-10</td><td><code>embed()</code></td><td><code>EQUIVALENCIAS=embeddings</code></td></tr>
+<tr><td>Explicación en lenguaje simple</td><td>Qwen3 8B local, Qwen 3.8 27B de Tether o plantilla</td><td>Explica en 2 o 3 frases cada transición, solo con los datos de la fórmula</td><td><code>completion()</code></td><td><code>EXPLICACION=local</code>, <code>tether</code> o <code>plantilla</code></td></tr>
+</table>
+<p>Con <code>IA_MODO=sin_ia</code> la app funciona sin descargar modelos: propone con reglas y similitud léxica. <b>No implementado:</b> RAG (el sustento sale de la base de datos), texto a voz y OCR.</p>
+
+<h3>Cómo se calcula «Tienes X de Y»</h3>
+<p>Es una fórmula fija, sin IA, en <code>app/api/src/cobertura.js</code>:</p>
+<div class="formula">cobertura(O, D) = |{ d ∈ D : ∃ o ∈ O, equivalente(o, d) }| / |D|</div>
+<p><i>O</i> son las tareas que la persona confirmó con «Sí, lo hago» y <i>D</i> las tareas que pide el destino. Dos tareas son equivalentes solo si son la misma o si el equipo marcó el par como «sí» en <code>app/datos/pares_marcados.csv</code> (D-057, D-070). La probabilidad de Laya <b>no</b> cambia ningún porcentaje: al precalcular dio por equivalentes 361 de 370 pares, así que se usa para ordenar los pares que el equipo debe revisar. Todas las tareas pesan igual, para que «2 de 3» y «67 %» coincidan.</p>
+
+<h2>Arquitectura y flujo de datos</h2>
+<svg viewBox="0 0 760 380" width="100%" role="img" aria-label="Diagrama de arquitectura de PURICHAMBA">
+  <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5f6368"/></marker></defs>
+  <!-- Celular -->
+  <rect x="10" y="20" width="170" height="150" rx="10" fill="#f6f6f8" stroke="#d9d9de"/>
+  <text x="95" y="42" text-anchor="middle" font-size="12" font-weight="600">Celular</text>
+  <text x="95" y="62" text-anchor="middle" font-size="10">Web PURICHAMBA</text>
+  <text x="95" y="76" text-anchor="middle" font-size="10">React 19 + Vite</text>
+  <text x="95" y="96" text-anchor="middle" font-size="9.5" fill="#5f6368">persona · empresa</text>
+  <text x="95" y="109" text-anchor="middle" font-size="9.5" fill="#5f6368">verificador MTPE</text>
+  <text x="95" y="130" text-anchor="middle" font-size="9.5" fill="#5f6368">audio → PCM 16 kHz</text>
+  <text x="95" y="143" text-anchor="middle" font-size="9.5" fill="#5f6368">en el navegador</text>
+  <!-- ngrok -->
+  <rect x="215" y="65" width="90" height="56" rx="8" fill="#fff" stroke="#d9d9de" stroke-dasharray="4 3"/>
+  <text x="260" y="88" text-anchor="middle" font-size="10.5" font-weight="600">ngrok</text>
+  <text x="260" y="103" text-anchor="middle" font-size="9" fill="#5f6368">HTTPS + clave</text>
+  <text x="260" y="114" text-anchor="middle" font-size="9" fill="#5f6368">(demo)</text>
+  <line x1="180" y1="93" x2="213" y2="93" stroke="#5f6368" marker-end="url(#f)"/>
+  <!-- Servidor -->
+  <rect x="335" y="10" width="415" height="250" rx="12" fill="#fff" stroke="#b3121f" stroke-width="1.5"/>
+  <text x="542" y="30" text-anchor="middle" font-size="12" font-weight="600" fill="#b3121f">Un solo servidor (laptop o servidor del MTPE)</text>
+  <rect x="350" y="45" width="170" height="120" rx="8" fill="#f6f6f8" stroke="#d9d9de"/>
+  <text x="435" y="65" text-anchor="middle" font-size="11.5" font-weight="600">API Node.js + Fastify</text>
+  <text x="435" y="83" text-anchor="middle" font-size="9.5">sirve la web compilada</text>
+  <text x="435" y="98" text-anchor="middle" font-size="9.5">perfiles · transiciones · voz</text>
+  <text x="435" y="113" text-anchor="middle" font-size="9.5">cuentas · empresas · panel MTPE</text>
+  <text x="435" y="133" text-anchor="middle" font-size="9.5" fill="#b3121f">fórmula «X de Y» (sin IA)</text>
+  <text x="435" y="150" text-anchor="middle" font-size="9.5" fill="#5f6368">cobertura.js · texto.js</text>
+  <line x1="305" y1="93" x2="348" y2="93" stroke="#5f6368" marker-end="url(#f)"/>
+  <rect x="545" y="45" width="190" height="120" rx="8" fill="#fdf3f3" stroke="#b3121f"/>
+  <text x="640" y="65" text-anchor="middle" font-size="11.5" font-weight="600">QVAC (@qvac/sdk)</text>
+  <text x="640" y="80" text-anchor="middle" font-size="9" fill="#5f6368">en el mismo proceso</text>
+  <text x="640" y="99" text-anchor="middle" font-size="9.5">Parakeet · voz a texto</text>
+  <text x="640" y="114" text-anchor="middle" font-size="9.5">Laya · propone y juzga pares</text>
+  <text x="640" y="129" text-anchor="middle" font-size="9.5">Qwen3 8B · propone y explica</text>
+  <text x="640" y="144" text-anchor="middle" font-size="9.5">EmbeddingGemma · opcional</text>
+  <line x1="520" y1="105" x2="543" y2="105" stroke="#5f6368" marker-end="url(#f)"/>
+  <rect x="350" y="180" width="170" height="68" rx="8" fill="#f6f6f8" stroke="#d9d9de"/>
+  <text x="435" y="200" text-anchor="middle" font-size="11.5" font-weight="600">PostgreSQL 16 + pgvector</text>
+  <text x="435" y="216" text-anchor="middle" font-size="9.5">18 tablas</text>
+  <text x="435" y="231" text-anchor="middle" font-size="9" fill="#5f6368">Docker, o PGlite en la laptop</text>
+  <line x1="435" y1="165" x2="435" y2="178" stroke="#5f6368" marker-end="url(#f)"/>
+  <rect x="545" y="180" width="190" height="68" rx="8" fill="#f6f6f8" stroke="#d9d9de"/>
+  <text x="640" y="200" text-anchor="middle" font-size="11" font-weight="600">Ingesta (una vez)</text>
+  <text x="640" y="216" text-anchor="middle" font-size="9.5">npm run preparar</text>
+  <text x="640" y="231" text-anchor="middle" font-size="9" fill="#5f6368">carga datos · Laya precalcula pares</text>
+  <line x1="545" y1="214" x2="522" y2="214" stroke="#5f6368" marker-end="url(#f)"/>
+  <!-- Externos -->
+  <rect x="10" y="285" width="740" height="85" rx="10" fill="#fff" stroke="#d9d9de" stroke-dasharray="4 3"/>
+  <text x="20" y="303" font-size="11" font-weight="600">Fuera del servidor</text>
+  <text x="20" y="322" font-size="9.5">• Servidor de Tether (Qwen 3.8 27B): solo con PROPUESTAS/EXPLICACION=tether; el relato sale de la máquina. Su token venció.</text>
+  <text x="20" y="338" font-size="9.5">• Enlaces que abre la persona: Empleos Perú, Computrabajo, Bumeran, Indeed, LinkedIn (D-076), CAPACITA-T y Certifícate.</text>
+  <text x="20" y="354" font-size="9.5">• Propuestos para producción: PIDE (RUC en SUNAT), pasarela de SMS/correo (NOTIFICADOR=webhook), ID GOB.PE (fase 2).</text>
+  <line x1="640" y1="260" x2="640" y2="283" stroke="#5f6368" stroke-dasharray="3 3" marker-end="url(#f)"/>
+</svg>
+<p>La web solo envía a la API el audio, ya convertido a PCM 16 kHz en el navegador, o el relato escrito. Parakeet transcribe en memoria, Laya (o Qwen) propone las tareas con su cita, la persona confirma, y la fórmula calcula «X de Y» con las transiciones precalculadas. La ingesta corre una sola vez: carga el catálogo y hace que Laya juzgue los 370 pares de tareas.</p>
+
+<h2 class="salto">Modelo de datos</h2>
+<p>Dieciocho tablas en PostgreSQL con pgvector. Las del catálogo se cargan con <code>npm run preparar</code>. No se guardan DNI, dirección, foto ni audio. Los datos personales que existen son el celular o correo y el nombre opcional (<code>usuarios</code>), el relato (<code>perfiles.descripcion</code>) y el contacto que la persona deja al postular.</p>
+<table>
+<tr><th style="width:18%">Grupo</th><th style="width:34%">Tablas</th><th>Para qué sirven</th></tr>
+<tr><td>Catálogo<br><span class="pie">001_esquema.sql</span></td><td><code>ocupaciones</code>, <code>competencias</code>, <code>coincidencias</code>, <code>transiciones</code>, <code>cursos</code>, <code>vacantes</code></td><td>9 ocupaciones (5 de partida y 4 de destino), sus tareas oficiales con texto simple, los pares juzgados por Laya o validados, el grafo precalculado, cursos y vacantes reales de Empleos Perú</td></tr>
+<tr><td>La persona</td><td><code>perfiles</code>, <code>perfil_competencia</code></td><td>Lo que contó, su región, el token de su pasaporte, y por cada tarea la cita, quién la propuso (<code>ia</code> o <code>reglas</code>) y lo que respondió. Solo cuenta lo que confirma</td></tr>
+<tr><td>Empresas<br><span class="pie">001_esquema.sql</span></td><td><code>empresas</code>, <code>avisos</code>, <code>aviso_competencia</code>, <code>postulaciones</code></td><td>Registro con RUC, estado de verificación, avisos formales con las tareas que piden, y las postulaciones que la persona decide hacer</td></tr>
+<tr><td>Cuentas y control<br><span class="pie">002_cuentas.sql</span></td><td><code>usuarios</code>, <code>sesiones</code>, <code>recuperaciones</code>, <code>mensajes_salientes</code>, <code>padron_sunat</code>, <code>auditoria</code></td><td>Cuenta con clave (scrypt), sesiones (solo el SHA-256 del token), códigos de recuperación como hash, mensajes enviados, padrón reducido de SUNAT y bitácora de verificaciones, roles y borrados</td></tr>
+</table>
+
+<h2>Endpoints de la API</h2>
+<p>Todas las rutas van bajo <code>/api</code> y la misma API sirve la web. La columna QVAC indica qué modelo interviene.</p>
+<table>
+<tr><th style="width:42%">Método y ruta</th><th>Qué hace</th><th style="width:15%">QVAC</th></tr>
+<tr><th colspan="3">Recorrido de la persona</th></tr>
+<tr><td><code>GET /ocupaciones</code>, <code>GET /ocupaciones/:id</code></td><td>Ocupaciones y sus tareas oficiales</td><td>—</td></tr>
+<tr><td><code>POST /voz</code></td><td>Audio PCM 16 kHz mono → texto para corregir; el audio no se guarda</td><td>Parakeet</td></tr>
+<tr><td><code>POST /perfiles</code></td><td>Ocupación, relato y región → perfil con hasta 5 preguntas, cada una con su cita</td><td>Laya o Qwen3</td></tr>
+<tr><td><code>POST /perfiles/:id/mas</code></td><td>«Cuéntanos más»: suma relato y propone tareas nuevas</td><td>Laya o Qwen3</td></tr>
+<tr><td><code>PUT /perfiles/:id/respuestas</code></td><td>Sí / A veces / No / No estoy seguro por tarea</td><td>—</td></tr>
+<tr><td><code>GET /perfiles/:id/transiciones</code>, <code>…/:destino</code></td><td>Mapa y detalle con lo que la persona confirmó: «Tienes X de Y», lo que falta y cursos</td><td>— (fórmula)</td></tr>
+<tr><td><code>GET /transiciones</code>, <code>GET /transiciones/:origen/:destino</code></td><td>Transiciones por ocupación, sin perfil</td><td>— (fórmula)</td></tr>
+<tr><td><code>POST /transiciones/:origen/:destino/explicar</code></td><td>Explicación en 2 o 3 frases</td><td>Qwen3 o plantilla</td></tr>
+<tr><td><code>GET /vacantes</code></td><td>Vacantes reales por ocupación y región</td><td>—</td></tr>
+<tr><td><code>POST /perfiles/:id/compartir</code>, <code>GET /pasaporte/:token</code></td><td>Pasaporte de solo lectura (enlace y QR), «identificadas», nunca «certificadas»</td><td>—</td></tr>
+<tr><th colspan="3">Cuentas (D-077, D-079)</th></tr>
+<tr><td><code>POST /cuentas</code>, <code>POST /sesion</code>, <code>DELETE /sesion</code></td><td>Crear cuenta con celular o correo, entrar y salir (cookie HttpOnly, SameSite=Strict)</td><td>—</td></tr>
+<tr><td><code>GET|PUT|DELETE /cuentas/yo</code>, <code>PUT /cuentas/yo/clave</code>, <code>POST /cuentas/yo/perfiles</code>, <code>GET /cuentas/yo/datos</code></td><td>Mi cuenta: ver y editar datos, cambiar la clave, vincular pasaportes, descargar todo y borrar la cuenta (derechos ARCO)</td><td>—</td></tr>
+<tr><td><code>POST /recuperacion</code>, <code>POST /recuperacion/confirmar</code></td><td>Código de 6 dígitos por SMS o correo (en la demo, en pantalla)</td><td>—</td></tr>
+<tr><th colspan="3">Empresas y MTPE (D-071, D-080)</th></tr>
+<tr><td><code>POST /empresas</code>, <code>GET /empresas/:token</code>, <code>POST /empresas/:token/avisos</code>, <code>GET /empresas/:token/avisos/:id/postulantes</code></td><td>Registro con RUC, enlace privado al panel, avisos formales y postulantes</td><td>—</td></tr>
+<tr><td><code>GET /avisos</code>, <code>POST /avisos/:id/postular</code></td><td>Avisos de empresas verificadas y postulación de la persona</td><td>—</td></tr>
+<tr><td><code>GET /admin/empresas</code>, <code>POST /admin/empresas/:id/verificacion</code>, <code>GET /admin/resumen</code>, <code>GET /admin/auditoria</code></td><td>Panel <code>#/mtpe</code>: verificar o rechazar empresas con evidencia de SUNAT, cifras agregadas y bitácora (rol <code>verificador</code> o <code>admin</code>)</td><td>—</td></tr>
+<tr><th colspan="3">Sistema</th></tr>
+<tr><td><code>GET /salud</code>, <code>GET /config</code></td><td>Modo de la IA, estado y tiempo de carga de cada modelo; <code>URL_PUBLICA</code> para los QR</td><td>—</td></tr>
+</table>
+
+<h3>Roles</h3>
+<table>
+<tr><th style="width:22%">Rol</th><th style="width:30%">Cómo se obtiene</th><th>Qué puede hacer</th></tr>
+<tr><td>Visitante</td><td>Sin cuenta</td><td>Todo el recorrido: ocupación, contar, confirmar, mapa, pasaporte, postular</td></tr>
+<tr><td>Persona</td><td>Crea su cuenta</td><td>Lo anterior y ver sus pasaportes desde otro celular, editar, descargar y borrar sus datos</td></tr>
+<tr><td>Empresa</td><td>Registro con RUC → enlace privado</td><td>Publicar avisos formales y ver a quienes postularon</td></tr>
+<tr><td>Verificador / admin MTPE</td><td><code>npm run cuenta:mtpe</code></td><td>Verificar empresas, ver cifras agregadas; el admin además ve la auditoría</td></tr>
+</table>
+
+<h2>Pantallas de la web</h2>
+<p><code>app/web/src/pantallas/</code>: Ocupación (con región por GPS o lista) → ¿Qué sabes hacer? (voz o texto, hasta 5 preguntas) → Mapa → Detalle (lo que falta, cursos, vacantes y otras bolsas) → Pasaporte. Además: Cuenta, Mi cuenta, Certificación, Privacidad, QR, Registro y Panel de empresa, y Panel MTPE.</p>
+
+<h2 class="salto">Estructura de carpetas</h2>
+<pre>innovathon-tether/
+├─ app/
+│  ├─ web/src/              React + Vite: pantallas/, componentes/ (BotonVoz, MapaRadial, SelectorRegion, CodigoQr)
+│  ├─ api/
+│  │  ├─ src/               Node.js + Fastify
+│  │  │  ├─ ia.js           QVAC por SDK (Parakeet, Laya, Qwen3, EmbeddingGemma)
+│  │  │  ├─ tether.js       servidor de Tether (opcional)
+│  │  │  ├─ cobertura.js    fórmula «X de Y» (sin IA)
+│  │  │  ├─ texto.js        verifica que cada cita esté en el relato
+│  │  │  ├─ claves.js, sesion.js, limite.js, notificador.js, padron.js, ruc.js, acceso.js
+│  │  │  └─ rutas/          ocupaciones, perfiles, transiciones, vacantes, voz, cuentas, empresas, admin
+│  │  ├─ sql/               001_esquema.sql, 002_cuentas.sql
+│  │  ├─ scripts/           preparar, precalcular, probar_recorrido, cuenta:mtpe, padron, qr
+│  │  ├─ resultados/        mediciones de QVAC, voz y recorridos
+│  │  └─ test/              48 pruebas de la API (npm test)
+│  ├─ datos/                ocupaciones, tareas, pares_marcados, vacantes, cursos
+│  └─ docker-compose.yml    solo Postgres + pgvector
+├─ datos/fuentes/           documentos oficiales sin editar (MTPE, INEI)
+├─ docs/gobierno/           paquete para el MTPE (arquitectura, costos, seguridad, certificación)
+└─ spike-qvac/              pruebas iniciales de QVAC (desechable)</pre>
+
+<h2>Cómo se corre</h2>
+<p>Un repositorio, dos procesos: la API (sirve la web y carga QVAC) y Postgres. QVAC requiere Node.js 22.17 o superior y no va en Docker, porque en Mac Docker no usa la GPU de Apple.</p>
+<table>
+<tr><th style="width:22%">Dónde</th><th>Cómo</th></tr>
+<tr><td>Mac / Linux</td><td><code>docker compose up -d</code> en <code>app/</code>, luego <code>npm run preparar</code> y <code>npm run demo</code> en <code>app/api</code>; o <code>app/demo.sh</code></td></tr>
+<tr><td>Laptop Windows (César)</td><td><code>demo.ps1</code>, fuera del repositorio: Postgres con PGlite en el puerto 5440 (el 5432 lo usa Docker de otros proyectos), app en el 3000 y túnel de ngrok con clave (<code>-SinClave</code> para compañeros). <code>-Preparar</code> recarga los datos y <code>-Apagar</code> lo apaga en orden</td></tr>
+<tr><td>Producción propuesta</td><td>2 VM para la API, 1 servidor con GPU para QVAC, PostgreSQL gestionado con réplica, WAF y balanceador. Detalle y costos en <code>docs/gobierno/01_ARQUITECTURA.md</code> y <code>03_COSTOS.md</code></td></tr>
+</table>
+
+<h2>Rendimiento medido</h2>
+<table>
+<tr><th style="width:34%">Paso</th><th>Mac de Santiago (Apple M5, 16 GB) [C-105]</th><th>Laptop de César (Intel Arc integrada, 31 GB), 25-11</th></tr>
+<tr><td>Proponer preguntas con Qwen3 8B</td><td>6–7 s</td><td>84 s</td></tr>
+<tr><td>Explicación con Qwen3 8B</td><td>—</td><td>59 s</td></tr>
+<tr><td>Relato de 3 554 caracteres con Qwen3 8B</td><td>17 s</td><td>más de 5 min (se cortó)</td></tr>
+<tr><td>Proponer preguntas con Laya</td><td>—</td><td>4,9 s (relato largo: 46,8 s)</td></tr>
+<tr><td>Voz: 40,9 s de audio con Parakeet</td><td>0,45 s</td><td>8,8 s</td></tr>
+<tr><td>Laya juzga 370 pares (precalcular)</td><td>34,4 s</td><td>130–148 s</td></tr>
+<tr><td>Recorrido de punta a punta</td><td>15 de 16 pasos</td><td>15 de 16 pasos</td></tr>
+</table>
+<p>Conclusión: con GPU (Mac M5) se puede usar Qwen3 8B. En una laptop sin GPU dedicada conviene el modo rápido (Laya + explicación de plantilla). El paso que falla en los dos es el mapa del auxiliar administrativo, que no tiene pares validados. Resultados en <code>app/api/resultados/recorrido-qvac-mac-2026-11-25.txt</code> y <code>recorrido-qvac-windows-2026-11-25.txt</code>.</p>
+
+<h2>Pendientes</h2>
+<ul>
+<li><span class="pend">Datos:</span> marcar pares de tareas del auxiliar administrativo (CNO 4417) para que su mapa muestre transiciones.</li>
+<li><span class="pend">Configuración:</span> elegir <code>EXPLICACION=plantilla</code> o <code>local</code> para la presentación al MTPE; el token de Tether venció.</li>
+<li><span class="pend">Calidad de la IA:</span> con relatos largos, Qwen3 reconoce menos tareas con cita (1 de 3 frente a 3 de 3); Laya no separa los pares (361 de 370 «equivalentes»).</li>
+<li><span class="pend">Producción:</span> PIDE con convenio MTPE–SUNAT, pasarela de SMS/correo, WAF, cifrado en reposo y pruebas de penetración (<code>docs/gobierno/04_SEGURIDAD_PRIVACIDAD.md</code>).</li>
+</ul>
+
+<h2>Fuentes</h2>
+<ul>
+<li>QVAC – documentación oficial: <code>https://docs.qvac.tether.io</code></li>
+<li>Plan de Proyecto v0.86: decisiones D-052 a D-083, cifra C-105 y sección 12.5</li>
+<li><code>docs/gobierno/01_ARQUITECTURA.md</code> (v1.0, 23-11-2026)</li>
+<li>Código: <code>app/api/src/ia.js</code>, <code>cobertura.js</code>, <code>rutas/</code>, <code>sql/001_esquema.sql</code>, <code>sql/002_cuentas.sql</code></li>
+</ul>
+<p class="pie">Versión anterior: «Innovathon – Arquitectura con QVAC», 23-10-2026 (copias en <code>pdf-anteriores/</code>).</p>
+
+</body>
+</html>

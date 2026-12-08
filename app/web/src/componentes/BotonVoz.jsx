@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { api } from '../api.js';
 import { MAX_SEGUNDOS, aPcm16k, empezarGrabacion, vozSoportada } from '../voz.js';
+import Icono from './Icono.jsx';
+import Spinner from './Spinner.jsx';
 
 // "Prefiero hablar": graba, transcribe con Parakeet (QVAC) y deja el texto en el campo para que la
 // persona lo revise y lo corrija. Solo aparece si el navegador puede grabar y la API tiene la voz lista;
 // si no, la pantalla funciona igual por texto.
-export default function BotonVoz({ alTranscribir }) {
+// grande: la voz como primera opción (pantalla 2), con el separador «o escríbelo» debajo.
+export default function BotonVoz({ alTranscribir, grande = false }) {
   const [disponible, setDisponible] = useState(false);
   const [fase, setFase] = useState('lista'); // lista | grabando | transcribiendo
   const [segundos, setSegundos] = useState(0);
@@ -57,14 +60,15 @@ export default function BotonVoz({ alTranscribir }) {
   if (!disponible) return null;
 
   return (
-    <div className="voz">
+    <div className={`voz ${grande ? 'voz--grande' : ''}`}>
       {fase === 'grabando' ? (
         <button type="button" className="boton-voz boton-voz--grabando" onClick={terminar}>
-          ■ Terminar ({segundos} s)
+          <span className="boton-voz__pulso" aria-hidden="true" /> Terminar ({segundos} s)
         </button>
       ) : (
         <button type="button" className="boton-voz" onClick={empezar} disabled={fase === 'transcribiendo'}>
-          {fase === 'transcribiendo' ? 'Pasando tu voz a texto…' : '🎤 Prefiero hablar'}
+          {fase === 'transcribiendo' ? <><Spinner /> Pasando tu voz a texto…</>
+            : <><Icono nombre="microfono" tamaño={grande ? 26 : 22} /> Prefiero hablar</>}
         </button>
       )}
       <p className="nota">
@@ -73,6 +77,7 @@ export default function BotonVoz({ alTranscribir }) {
           : 'Tu voz se convierte en texto aquí mismo y no se guarda. Después puedes corregir lo que salga.'}
       </p>
       {error ? <p className="estado estado--error" role="alert">{error}</p> : null}
+      {grande ? <p className="voz__o"><span>o escríbelo</span></p> : null}
     </div>
   );
 }
