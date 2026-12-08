@@ -1,7 +1,8 @@
 """Arma app/datos/tareas.csv con las tareas (elementos de competencia) de los perfiles del MTPE (issue #6, D-058).
 
-Lee datos/procesados/mtpe_perfiles_detalle.csv (C-71) y, para el enlace, la página de gob.pe de cada perfil en
-datos/fuentes/mtpe_perfiles/FUENTES.md. Los textos simples de las tareas del ejemplo de la demo son los del mockup;
+Lee datos/procesados/mtpe_perfiles_detalle.csv (C-71), datos/procesados/mtpe_perfiles_detalle_ocr.csv (perfiles
+escaneados, transcritos con OCR y revisados contra la imagen, C-124) y, para el enlace, la página de gob.pe de cada
+perfil en datos/fuentes/mtpe_perfiles/FUENTES.md. Los textos simples de las tareas del ejemplo de la demo son los del mockup;
 las demás muestran el texto oficial.
 
 Uso (desde la raíz del repo): python3 -I app/api/scripts/tareas_desde_perfiles.py
@@ -10,6 +11,7 @@ import csv
 import re
 
 DETALLE = 'datos/procesados/mtpe_perfiles_detalle.csv'
+DETALLE_OCR = 'datos/procesados/mtpe_perfiles_detalle_ocr.csv'
 FUENTES = 'datos/fuentes/mtpe_perfiles/FUENTES.md'
 SALIDA = 'app/datos/tareas.csv'
 SIMPLES = {
@@ -29,7 +31,9 @@ def main():
         if m:
             paginas[m.group(1)] = m.group(2)
     filas = []
-    for r in csv.DictReader(open(DETALLE, encoding='utf-8')):
+    detalle = list(csv.DictReader(open(DETALLE, encoding='utf-8')))
+    detalle += list(csv.DictReader(open(DETALLE_OCR, encoding='utf-8')))
+    for r in detalle:
         if r['tipo'] != 'elemento':
             continue
         codigo = f"{r['ecl_codigo']}/E{r['elemento']}"

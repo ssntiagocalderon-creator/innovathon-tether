@@ -3,7 +3,8 @@
 //   - El destino se mide con las tareas de su puesto de entrada (datos/puestos_de_entrada.csv).
 //   - Una tarea cuenta como "ya la haces" si es la misma o si hay un par revisado "sí" (datos/pares_marcados.csv).
 //     Ningún umbral de similitud cuenta (D-057).
-//   - Un estándar sin tareas en el detalle (compras) se cuenta entero, solo con equivalencias validadas.
+//   - Un estándar sin tareas en el detalle (compras H2452004-2 a -4) se cuenta entero, solo con equivalencias validadas.
+//     H2452004-1 ya tiene sus dos tareas (perfil escaneado, transcrito con OCR el 08-12, plan C-124).
 import { readFileSync } from 'node:fs';
 import { calcularCobertura } from './cobertura.js';
 import { leerCsv } from './texto.js';

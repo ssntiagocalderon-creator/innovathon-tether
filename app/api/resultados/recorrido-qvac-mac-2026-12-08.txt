@@ -1,0 +1,24 @@
+# Recorrido de la versión en main (plan v0.92) con IA_MODO=qvac en la Mac de Santiago (Apple M5, 16 GB), 08-12-2026
+# Configuración igual a la de Cloud Run (D-087): PROPUESTAS=decision y EQUIVALENCIAS=decision (LAYA_MULTILINGUAL_322M_Q8_0), EXPLICACION=plantilla (D-089), voz PARAKEET_TDT_0_6B_V3_Q8_0; NOTIFICADOR=demo, base de prueba aparte.
+# Carga de modelos (/api/salud, segundos): {'decision': 1.5, 'voz': 1.7}
+# npm run preparar con IA_MODO=sin_ia (misma base, 08-12): 9 ocupaciones, 29 competencias · 370 pares comparados · 72 transiciones.
+#   El mapa solo usa pares revisados (D-057), así que el modo del precálculo no cambia los porcentajes.
+
+✔ Cajero, relato corto: preguntas (0.7 s) · 3 preguntas, 0 con cita; propuesta_por=ia; G2347002-1, G2347002-2, G2347002-3
+✔ Cuéntanos más (0.6 s) · 0 preguntas nuevas, 0 reconocidas ahora; propuesta_por=ia
+✔ Respuestas «Sí» a todas (0 s) · 3 confirmadas
+✔ Mapa de transiciones (0 s) · caja_financiera: Tienes 2 de 3 tareas · 67 %
+✔ Detalle cajero → caja_financiera (0 s) · 1 tarea(s) por aprender, 2 curso(s) sugeridos
+✔ Explicación (0 s) · generada_por=plantilla · Lo que haces como Cajero de tienda también se pide en Cajero de banco o financiera: 2 tareas en común según los perfiles oficiales del MTPE. Te falta 1 tarea pa
+✔ Relato largo (3554 caracteres) (6 s) · 3 preguntas, 3 con cita; propuesta_por=ia
+✔ Auxiliar administrativo: preguntas (0.6 s) · 5 preguntas, 3 con cita; CNO4417-5 [cita], CNO4417-1 [cita], CNO4417-2 [cita], CNO4417-3, CNO4417-4
+✔ Auxiliar administrativo: mapa (0 s) · 1 transiciones; compras: Tienes 1 de 2 tareas · 50 %
+✔ Voz (Parakeet) (0.2 s) · 40.9 s de audio en 0.23 s · "Hola, me llamo John, tengo 34 años. Hace nueve años trabajo en una galería en San Juan del…" (guion: "Hola, me llamo Jhon, tengo treinta y cuatro años. Hace nueve…")
+✔ Crear cuenta con celular (0 s) · usuario creado
+✔ Mi cuenta (0 s) · 1 pasaporte(s) vinculados
+✔ Compartir pasaporte (QR) (0 s) · token ok
+✔ Ver pasaporte compartido (0 s) · ocupación Cajero de tienda
+✔ Pedir código de recuperación (0 s) · código mostrado (modo demo)
+✔ Confirmar código y nueva clave (0 s) · clave cambiada y sesión abierta
+
+16 de 16 pasos bien
